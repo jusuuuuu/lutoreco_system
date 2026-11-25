@@ -1,0 +1,116 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Environment / Secret files
+.env
+
+# ==================================================
+# LUTORECO DEPLOYMENT EXCLUSIONS
+# ==================================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+android/key.properties
+
+# Python virtual environments and caches
+.venv/
+.venv_old/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# YOLO training files
+lutoreco_dataset/
+raw_zips/
+runs/
+/yolo11n.pt
+
+# Private user uploads
+uploads/
+
+# Database backups
+*.backup
+*.dump
+
+# Compressed archives
+*.zip
+*.7z
+*.7z.*
+
+# Previous source-code backups
+*.bak
+lutoreco_*_backup*/
+lutoreco_*_backups*/
+
+# Completed installation scripts
+/lutoreco_admin_upgrade.py
+/lutoreco_captcha_otp_install.py
+/lutoreco_profile_upgrade.py
+/lutoreco_recipe_display_upgrade.py
+
+# Flutter generated files
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE settings
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+*.tmp

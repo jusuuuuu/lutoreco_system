@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+
+import 'app_theme.dart';
+import 'dish_image.dart';
+import 'dish_data.dart';
+import 'photo_background.dart';
+
+class RecipePage extends StatelessWidget {
+  final DishResult result;
+
+  const RecipePage({super.key, required this.result});
+
+  Widget _banner() {
+    final fallback = Container(
+      color: AppColors.chip,
+      alignment: Alignment.center,
+      child: Icon(result.dish.icon, size: 48, color: AppColors.primary),
+    );
+    final path = result.dish.image;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: AspectRatio(
+        aspectRatio: 16 / 7,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (path == null)
+              fallback
+            else
+              DishImage(
+                path,
+                fit: BoxFit.cover,
+                semanticLabel: result.dish.name,
+                errorBuilder: (context, error, stackTrace) => fallback,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionTitle(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.text,
+      ),
+    );
+  }
+
+  Widget _ingredientRow(String item) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 7),
+            child: Icon(Icons.circle, size: 7, color: AppColors.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              item,
+              style: TextStyle(
+                fontSize: 14,
+                color: AppColors.text,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stepRow(int number, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              '$number',
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.4,
+                  color: AppColors.text,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dish = result.dish;
+    final ingredients = dish.ingredientsRaw;
+    final steps = dish.steps;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(dish.name)),
+      body: PhotoBackground(
+        imagePath: AppImages.dashboardBackground,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _banner(),
+                const SizedBox(height: 14),
+                Text(
+                  dish.name,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _sectionTitle('Ingredients'),
+                const SizedBox(height: 8),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        if (ingredients.isEmpty)
+                          const Text('Full ingredient list unavailable.')
+                        else
+                          for (final item in ingredients) _ingredientRow(item),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _sectionTitle('Steps'),
+                const SizedBox(height: 8),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 2),
+                    child: Column(
+                      children: [
+                        if (steps.isEmpty)
+                          const Text('Cooking instructions unavailable.')
+                        else
+                          for (var i = 0; i < steps.length; i++)
+                            _stepRow(i + 1, steps[i]),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

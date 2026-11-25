@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+
+import 'app_theme.dart';
+import 'dish_image.dart';
+import 'dish_data.dart';
+import 'favorites.dart';
+import 'recipe_page.dart';
+
+class DishCard extends StatefulWidget {
+  final DishResult result;
+
+  const DishCard({super.key, required this.result});
+
+  @override
+  State<DishCard> createState() => _DishCardState();
+}
+
+class _DishCardState extends State<DishCard> {
+  DishResult get result => widget.result;
+
+  // Heart button: saved or not (the list is shared, see favorites.dart)
+  bool get _favorite => Favorites.isSaved(result.dish.name);
+
+  @override
+  void initState() {
+    super.initState();
+    Favorites.names.addListener(_refresh);
+  }
+
+  @override
+  void dispose() {
+    Favorites.names.removeListener(_refresh);
+    super.dispose();
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  // Photo on top. If there is no photo (or the file is missing), show the icon.
+  Widget _photo() {
+    final fallback = Container(
+      color: AppColors.chip,
+      alignment: Alignment.center,
+      child: Icon(result.dish.icon, size: 34, color: AppColors.primary),
+    );
+    final path = result.dish.image;
+
+    return AspectRatio(
+      aspectRatio: 16 / 10,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (path == null)
+            fallback
+          else
+            DishImage(
+              path,
+              fit: BoxFit.cover,
+              semanticLabel: result.dish.name,
+              errorBuilder: (context, error, stackTrace) => fallback,
+            ),
+          // Heart (favorite) button
+          Positioned(
+            top: 8,
+            left: 8,
+            child: Material(
+              color: AppColors.surface,
+              shape: const CircleBorder(),
+              elevation: 1,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => Favorites.toggle(result.dish.name, result: result),
+                child: SizedBox(
+                  width: 34,
+                  height: 34,
+                  child: Icon(
+                    _favorite ? Icons.favorite : Icons.favorite_border,
+                    size: 18,
+                    color: _favorite ? AppColors.primary : AppColors.text,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      margin: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _photo(),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Dish name
+                  Text(
+                    result.dish.name,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+
+                  const Spacer(),
+
+                  // Cook this button
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 36),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => RecipePage(result: result),
+                          ),
+                        );
+                      },
+                      child: const Text('Cook this'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Puts the dish cards side by side (3 on wide screens, 2 or 1 on small ones)
+class DishGrid extends StatelessWidget {
+  final List<DishResult> results;
+
+  const DishGrid({super.key, required this.results});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= 560 ? 3 : (width >= 360 ? 2 : 1);
+        final rows = <Widget>[];
+
+        for (var i = 0; i < results.length; i += columns) {
+          final children = <Widget>[];
+
+          for (var j = 0; j < columns; j++) {
+            if (j > 0) children.add(const SizedBox(width: 12));
+
+            final index = i + j;
+            children.add(
+              Expanded(
+                child: index < results.length
+                    ? DishCard(result: results[index])
+                    : const SizedBox(),
+              ),
+            );
+          }
+
+          rows.add(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Column(children: rows);
+      },
+    );
+  }
+}

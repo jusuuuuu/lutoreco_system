@@ -1,0 +1,537 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+import 'dish_data.dart';
+
+typedef JsonMap = Map<String, dynamic>;
+
+class PickedPhoto {
+  final Uint8List bytes;
+  final String filename;
+
+  const PickedPhoto({required this.bytes, required this.filename});
+}
+
+class AuthUser {
+  final int userId;
+  final String username;
+  final String email;
+  final String role;
+
+  const AuthUser({
+    required this.userId,
+    required this.username,
+    required this.email,
+    this.role = 'user',
+  });
+
+  factory AuthUser.fromJson(JsonMap json) {
+    return AuthUser(
+      userId: json['user_id'] as int,
+      username: json['username'] as String,
+      email: json['email'] as String,
+      role: (json['role'] as String?) ?? 'user',
+    );
+  }
+}
+
+class AdminRecipeItem {
+  final int dishId;
+  final String dishName;
+  final String category;
+  final String description;
+  final int? servings;
+  final String instructions;
+  final String? imageUrl;
+  final String mainIngredient;
+  final List<String> ingredientsRaw;
+
+  const AdminRecipeItem({
+    required this.dishId,
+    required this.dishName,
+    required this.category,
+    required this.description,
+    this.servings,
+    this.instructions = '',
+    this.imageUrl,
+    this.mainIngredient = '',
+    this.ingredientsRaw = const [],
+  });
+
+  factory AdminRecipeItem.fromJson(JsonMap json) {
+    return AdminRecipeItem(
+      dishId: json['dish_id'] as int,
+      dishName: json['dish_name'] as String,
+      category: (json['category'] as String?) ?? 'Main dish',
+      description: (json['description'] as String?) ?? '',
+      servings: json['servings'] as int?,
+      instructions: (json['instructions'] as String?) ?? '',
+      imageUrl: json['image_url'] as String?,
+      mainIngredient: (json['main_ingredient'] as String?) ?? '',
+      ingredientsRaw:
+          (json['ingredients_raw'] as List?)
+              ?.map((v) => v.toString())
+              .toList() ??
+          const [],
+    );
+  }
+}
+
+class AdminIngredientItem {
+  final int ingredientId;
+  final String ingredientName;
+  final String category;
+
+  const AdminIngredientItem({
+    required this.ingredientId,
+    required this.ingredientName,
+    required this.category,
+  });
+
+  factory AdminIngredientItem.fromJson(JsonMap json) {
+    return AdminIngredientItem(
+      ingredientId: json['ingredient_id'] as int,
+      ingredientName: json['ingredient_name'] as String,
+      category: (json['category'] as String?) ?? 'General',
+    );
+  }
+}
+
+class AdminUserItem {
+  final int userId;
+  final String username;
+  final String email;
+  final String role;
+  final int scanCount;
+  final bool isBanned;
+
+  const AdminUserItem({
+    required this.userId,
+    required this.username,
+    required this.email,
+    required this.role,
+    required this.scanCount,
+    this.isBanned = false,
+  });
+
+  factory AdminUserItem.fromJson(JsonMap json) {
+    return AdminUserItem(
+      userId: json['user_id'] as int,
+      username: json['username'] as String,
+      email: json['email'] as String,
+      role: (json['role'] as String?) ?? 'user',
+      scanCount: (json['scan_count'] as num?)?.toInt() ?? 0,
+      isBanned: json['is_banned'] == true,
+    );
+  }
+}
+
+class ApiClient {
+  ApiClient._();
+
+  static AuthUser? currentUser;
+  static String? _profileToken;
+  static List<String> _preferredMeals = [];
+  static List<String> get preferredMeals => List.unmodifiable(_preferredMeals);
+  static final ValueNotifier<int> profileRevision = ValueNotifier<int>(0);
+
+  static Future<void> updateUsername(String username, String currentPassword) =>
+      _saveProfile('/api/profile/username', {
+        'username': username,
+        'current_password': currentPassword,
+      });
+
+  static Future<void> saveMealPreferences(List<String> meals) =>
+      _saveProfile('/api/profile/preferences', {'meal_times': meals});
+
+  static Future<void> _saveProfile(String path, JsonMap body) async {
+    final token = _profileToken;
+    final user = currentUser;
+    if (token == null || user == null || user.role != 'user') {
+      throw Exception('Please log in again.');
+    }
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl$path'),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200) {
+      throw Exception(_extractError(response, 'Unable to save profile.'));
+    }
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    currentUser = AuthUser.fromJson(data['user'] as JsonMap);
+    _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+    profileRevision.value++;
+  }
+
+  static String? _adminToken;
+
+  static String get baseUrl {
+    const fromBuild = String.fromEnvironment('API_URL');
+    if (fromBuild.isNotEmpty) return fromBuild;
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return 'http://10.0.2.2:8000';
+    }
+    return 'http://localhost:8000';
+  }
+
+  static String _extractError(http.Response response, String fallback) {
+    try {
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      if (data is Map && data['detail'] != null) {
+        return data['detail'].toString();
+      }
+    } catch (_) {}
+    return fallback;
+  }
+
+  static Future<String> register({
+    required String username,
+    required String email,
+    required String password,
+  }) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/api/auth/register'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'username': username.trim(),
+            'email': email.trim(),
+            'password': password,
+          }),
+        )
+        .timeout(const Duration(seconds: 45));
+    if (response.statusCode != 200) {
+      throw Exception(
+        _extractError(response, 'Could not send verification code.'),
+      );
+    }
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    return data['challenge_id'] as String;
+  }
+
+  static Future<void> verifyRegistration({
+    required String challengeId,
+    required String otp,
+  }) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/api/auth/register/verify'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'challenge_id': challengeId, 'otp': otp}),
+        )
+        .timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw Exception(_extractError(response, 'Verification failed.'));
+    }
+  }
+
+  static Future<AuthUser> login({
+    required String identifier,
+    required String password,
+    required String captchaToken,
+  }) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/api/auth/login'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'identifier': identifier.trim(),
+            'password': password,
+            'captcha_token': captchaToken,
+          }),
+        )
+        .timeout(const Duration(seconds: 15));
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        _extractError(response, 'Invalid username/email or password.'),
+      );
+    }
+
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    final user = AuthUser.fromJson(data['user'] as JsonMap);
+    currentUser = user;
+    _adminToken = data['admin_token'] as String?;
+    _profileToken = data['profile_token'] as String?;
+    _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+    return user;
+  }
+
+  static Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = currentUser;
+
+    if (user == null) {
+      throw Exception('Please log in again.');
+    }
+
+    final http.Response response;
+
+    try {
+      response = await http
+          .post(
+            Uri.parse('$baseUrl/api/auth/change-password'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'user_id': user.userId,
+              'current_password': currentPassword,
+              'new_password': newPassword,
+            }),
+          )
+          .timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      throw Exception(
+        'Request timed out. Please try logging in to verify your password.',
+      );
+    } on http.ClientException {
+      throw Exception('Cannot connect to the server.');
+    }
+
+    if (response.statusCode != 200) {
+      throw Exception(_extractError(response, 'Password change failed.'));
+    }
+  }
+
+  static void logout() {
+    final token = _adminToken ?? _profileToken;
+    _adminToken = null;
+    _profileToken = null;
+    _preferredMeals = [];
+    currentUser = null;
+    if (token != null) {
+      unawaited(_revokeAdminToken(token));
+    }
+  }
+
+  static Future<void> _revokeAdminToken(String token) async {
+    try {
+      await http
+          .post(
+            Uri.parse('$baseUrl/api/auth/logout'),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      // Local logout is complete even if the network is unavailable.
+    }
+  }
+
+  static Future<dynamic> scanPhotos({
+    required List<PickedPhoto> photos,
+    int? userId,
+  }) async {
+    final effectiveUserId = userId ?? currentUser?.userId ?? 1;
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/api/scan?user_id=$effectiveUserId'),
+    );
+
+    for (final photo in photos) {
+      request.files.add(
+        http.MultipartFile.fromBytes(
+          'files',
+          photo.bytes,
+          filename: photo.filename,
+        ),
+      );
+    }
+
+    final streamed = await request.send().timeout(const Duration(seconds: 30));
+    final response = await http.Response.fromStream(streamed);
+
+    if (response.statusCode != 200) {
+      throw Exception('Scan failed (${response.statusCode}): ${response.body}');
+    }
+
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    final list = data['ingredients'] as List<dynamic>? ?? [];
+
+    final Map<String, double> detected = {};
+    for (final item in list) {
+      final map = item as JsonMap;
+      final name = map['ingredient'].toString();
+      final conf = (map['confidence'] as num).toDouble();
+      detected[name] = conf;
+    }
+    return detected;
+  }
+
+  static Future<List<DishResult>> recommend(List<String> ingredients) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/api/recommendations'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'ingredients': ingredients}),
+        )
+        .timeout(const Duration(seconds: 15));
+
+    if (response.statusCode != 200) {
+      throw Exception('Server error (${response.statusCode})');
+    }
+
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as List;
+    final results = data
+        .map((item) => DishResult.fromJson(item as JsonMap))
+        .toList();
+    final preferred = _preferredMeals.map((m) => m.toLowerCase()).toSet();
+    if (preferred.isEmpty) return results;
+    bool matches(DishResult r) =>
+        r.dish.mealTimes.any((m) => preferred.contains(m.toLowerCase()));
+    return [...results.where(matches), ...results.where((r) => !matches(r))];
+  }
+
+  // ===================================================
+  // ADMIN ENDPOINTS
+  // ===================================================
+
+  static Map<String, String> _adminHeaders() {
+    final token = _adminToken;
+    if (token == null) {
+      throw Exception('Please log in as an administrator.');
+    }
+    return {
+      'Authorization': 'Bearer $token',
+      'Content-Type': 'application/json',
+    };
+  }
+
+  static Future<dynamic> _adminRequest(
+    String method,
+    String path, {
+    JsonMap? body,
+  }) async {
+    final request = http.Request(method, Uri.parse('$baseUrl$path'));
+    request.headers.addAll(_adminHeaders());
+    if (body != null) request.body = jsonEncode(body);
+    final response = await (() async {
+      final client = http.Client();
+      try {
+        return await http.Response.fromStream(await client.send(request));
+      } finally {
+        client.close();
+      }
+    })().timeout(const Duration(seconds: 45));
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(_extractError(response, 'Admin request failed.'));
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes));
+  }
+
+  static Future<JsonMap> getAdminOverview() async =>
+      (await _adminRequest('GET', '/api/admin/overview')) as JsonMap;
+
+  static Future<List<AdminRecipeItem>> getAdminRecipes() async {
+    final data = await _adminRequest('GET', '/api/admin/recipes') as List;
+    return data.map((e) => AdminRecipeItem.fromJson(e as JsonMap)).toList();
+  }
+
+  static Future<void> createAdminRecipe({
+    required String dishName,
+    required String category,
+    required String description,
+    String? instructions,
+    required String mainIngredient,
+    required List<String> ingredientsRaw,
+    Uint8List? imageBytes,
+  }) async {
+    await _adminRequest(
+      'POST',
+      '/api/admin/recipes',
+      body: {
+        'dish_name': dishName,
+        'category': category,
+        'description': description,
+        'instructions': instructions,
+        'main_ingredient': mainIngredient,
+        'ingredients_raw': ingredientsRaw,
+        if (imageBytes != null) 'image_base64': base64Encode(imageBytes),
+      },
+    );
+  }
+
+  static Future<void> updateAdminRecipe({
+    required int dishId,
+    required String dishName,
+    required String category,
+    required String description,
+    String? instructions,
+    required String mainIngredient,
+    required List<String> ingredientsRaw,
+    Uint8List? imageBytes,
+  }) async {
+    await _adminRequest(
+      'PUT',
+      '/api/admin/recipes/$dishId',
+      body: {
+        'dish_name': dishName,
+        'category': category,
+        'description': description,
+        'instructions': instructions,
+        'main_ingredient': mainIngredient,
+        'ingredients_raw': ingredientsRaw,
+        if (imageBytes != null) 'image_base64': base64Encode(imageBytes),
+      },
+    );
+  }
+
+  static Future<void> deleteAdminRecipe(int dishId) async {
+    await _adminRequest('DELETE', '/api/admin/recipes/$dishId');
+  }
+
+  static Future<List<AdminUserItem>> getAdminUsers() async {
+    final data = await _adminRequest('GET', '/api/admin/users') as List;
+    return data.map((e) => AdminUserItem.fromJson(e as JsonMap)).toList();
+  }
+
+  static Future<JsonMap> getAdminReports() async =>
+      (await _adminRequest('GET', '/api/admin/reports')) as JsonMap;
+
+  static Future<void> setUserBanned(int userId, bool banned) async {
+    await _adminRequest(
+      'PATCH',
+      '/api/admin/users/$userId/ban',
+      body: {'banned': banned},
+    );
+  }
+
+  static Future<void> deleteUser(int userId) async {
+    await _adminRequest('DELETE', '/api/admin/users/$userId');
+  }
+
+  static Future<String> requestAdminPassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final data = await _adminRequest(
+      'POST',
+      '/api/admin/password/request',
+      body: {'current_password': currentPassword, 'new_password': newPassword},
+    ) as JsonMap;
+    return data['challenge_id'] as String;
+  }
+
+  static Future<void> verifyAdminPassword({
+    required String challengeId,
+    required String otp,
+  }) async {
+    await _adminRequest(
+      'POST',
+      '/api/admin/password/verify',
+      body: {'challenge_id': challengeId, 'otp': otp},
+    );
+  }
+}

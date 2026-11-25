@@ -1,0 +1,1394 @@
+{
+  "ingredients": [
+    {
+      "name": "chicken",
+      "category": "Meat & Poultry",
+      "in_master": true
+    },
+    {
+      "name": "pork",
+      "category": "Meat & Poultry",
+      "in_master": true
+    },
+    {
+      "name": "beef",
+      "category": "Meat & Poultry",
+      "in_master": true
+    },
+    {
+      "name": "milkfish",
+      "category": "Fish & Seafood",
+      "in_master": true
+    },
+    {
+      "name": "tilapia",
+      "category": "Fish & Seafood",
+      "in_master": true
+    },
+    {
+      "name": "shrimp",
+      "category": "Fish & Seafood",
+      "in_master": true
+    },
+    {
+      "name": "egg",
+      "category": "Dairy, Eggs & Grains",
+      "in_master": true
+    },
+    {
+      "name": "tofu",
+      "category": "Dairy, Eggs & Grains",
+      "in_master": true
+    },
+    {
+      "name": "eggplant",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    },
+    {
+      "name": "string beans",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    },
+    {
+      "name": "mung beans",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    },
+    {
+      "name": "squash",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    },
+    {
+      "name": "banana blossom",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    },
+    {
+      "name": "sayote",
+      "category": "Vegetables & Legumes",
+      "in_master": true
+    }
+  ],
+  "dishes": [
+    {
+      "name": "Tortang Talong",
+      "description": "Eggplant Omelette",
+      "category": "Egg & Breakfast Specialties",
+      "main_ingredient": "eggplant",
+      "meal_times": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "ingredients": [
+        "eggplant"
+      ],
+      "ingredients_raw": [
+        "2 long Chinese eggplants",
+        "2 eggs",
+        "2 cloves garlic (minced)",
+        "salt",
+        "cooking oil"
+      ],
+      "steps": [
+        "Grill or broil the eggplants over an open flame or in an oven until the skin is charred and the flesh is soft.",
+        "Peel off the charred skin while leaving the stem intact.",
+        "Flatten the eggplant using a fork, spreading out the flesh.",
+        "In a bowl, beat the eggs with minced garlic and a pinch of salt.",
+        "Dip the flattened eggplant into the egg mixture.",
+        "Pan-fry in a hot skillet with oil until golden brown on both sides. Serve hot."
+      ]
+    },
+    {
+      "name": "Tortang Giniling",
+      "description": "Ground Pork Omelette",
+      "category": "Egg & Breakfast Specialties",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 cup cooked ground pork",
+        "3 eggs",
+        "1 small potato (diced small)",
+        "1 small carrot (diced small)",
+        "2 cloves garlic",
+        "1 onion",
+        "salt and pepper",
+        "cooking oil"
+      ],
+      "steps": [
+        "Sauté garlic, onions, diced potatoes, and carrots until soft.",
+        "Add the ground pork, season with salt and pepper, and cook until fully browned. Remove from heat and let cool slightly.",
+        "Beat the eggs in a bowl and mix in the cooked ground pork mixture.",
+        "Pour portions of the mixture into a heated, oiled pan. Cook like an omelette until both sides are firm and golden."
+      ]
+    },
+    {
+      "name": "Scrambled Eggs with Tomatoes & Onions",
+      "description": null,
+      "category": "Egg & Breakfast Specialties",
+      "main_ingredient": "egg",
+      "meal_times": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "ingredients": [
+        "egg"
+      ],
+      "ingredients_raw": [
+        "4 eggs",
+        "2 ripe tomatoes (chopped)",
+        "1 small onion (sliced)",
+        "2 tbsp cooking oil",
+        "salt and pepper"
+      ],
+      "steps": [
+        "Heat oil in a pan, sauté onions and tomatoes until tomatoes are soft and juicy.",
+        "Crack the eggs directly into the pan or beat them first in a bowl.",
+        "Season with salt and pepper.",
+        "Stir gently until eggs are fluffy and fully cooked."
+      ]
+    },
+    {
+      "name": "Daing na Bangus",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "milkfish",
+      "meal_times": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "ingredients": [
+        "milkfish"
+      ],
+      "ingredients_raw": [
+        "1 whole milkfish (bangus, butterflied and cleaned)",
+        "1/2 cup vinegar",
+        "1 head garlic (crushed)",
+        "1 tbsp peppercorns",
+        "1 tsp salt",
+        "cooking oil"
+      ],
+      "steps": [
+        "Marinate the milkfish in vinegar, crushed garlic, peppercorns, and salt for at least 30 minutes.",
+        "Drain the fish and pat dry with paper towels.",
+        "Fry skin-side down in hot oil until crisp, then flip and fry the flesh side until golden brown."
+      ]
+    },
+    {
+      "name": "Pork Tocino",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "500g sliced pork shoulder or chicken breast",
+        "1/2 cup brown sugar",
+        "2 tbsp soy sauce",
+        "1 tbsp calamansi juice",
+        "5 cloves garlic (minced)",
+        "1/2 tsp salt",
+        "water",
+        "oil"
+      ],
+      "steps": [
+        "Combine meat, brown sugar, soy sauce, calamansi, garlic, and salt. Marinate for at least 4 hours (or overnight).",
+        "In a pan, place the marinated meat and add water just enough to cover the bottom.",
+        "Cover and simmer until the water evaporates and the meat becomes tender.",
+        "Add a little oil and let the sugar caramelize, frying until edges turn dark sweet-brown."
+      ]
+    },
+    {
+      "name": "Chicken Tocino",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "500g sliced pork shoulder or chicken breast",
+        "1/2 cup brown sugar",
+        "2 tbsp soy sauce",
+        "1 tbsp calamansi juice",
+        "5 cloves garlic (minced)",
+        "1/2 tsp salt",
+        "water",
+        "oil"
+      ],
+      "steps": [
+        "Combine meat, brown sugar, soy sauce, calamansi, garlic, and salt. Marinate for at least 4 hours (or overnight).",
+        "In a pan, place the marinated meat and add water just enough to cover the bottom.",
+        "Cover and simmer until the water evaporates and the meat becomes tender.",
+        "Add a little oil and let the sugar caramelize, frying until edges turn dark sweet-brown."
+      ]
+    },
+    {
+      "name": "Beef Tapa",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "500g thin-sliced beef sirloin or pork",
+        "3 tbsp soy sauce",
+        "3 tbsp calamansi juice",
+        "5 cloves garlic (minced)",
+        "1 tsp sugar",
+        "salt and pepper"
+      ],
+      "steps": [
+        "Combine meat slices with soy sauce, calamansi juice, minced garlic, sugar, salt, and pepper.",
+        "Marinate in the refrigerator for 3 hours to overnight.",
+        "Fry the meat in a pan with a little oil over medium heat until fully cooked and slightly browned. Serve with garlic rice and egg (tapsilog)."
+      ]
+    },
+    {
+      "name": "Pork Tapa",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "500g thin-sliced beef sirloin or pork",
+        "3 tbsp soy sauce",
+        "3 tbsp calamansi juice",
+        "5 cloves garlic (minced)",
+        "1 tsp sugar",
+        "salt and pepper"
+      ],
+      "steps": [
+        "Combine meat slices with soy sauce, calamansi juice, minced garlic, sugar, salt, and pepper.",
+        "Marinate in the refrigerator for 3 hours to overnight.",
+        "Fry the meat in a pan with a little oil over medium heat until fully cooked and slightly browned. Serve with garlic rice and egg (tapsilog)."
+      ]
+    },
+    {
+      "name": "Garlic Longganisa",
+      "description": null,
+      "category": "Bulad & Cured Meats",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "500g Filipino sweet or garlic longganisa links",
+        "1/2 cup water",
+        "cooking oil"
+      ],
+      "steps": [
+        "Place the longganisa links in a pan and add water.",
+        "Cover and boil over medium heat until the water completely evaporates (this cooks the meat through).",
+        "Add a splash of oil and let the sausages fry in their own rendered fat, rolling them frequently until the skins brown evenly."
+      ]
+    },
+    {
+      "name": "Chicken Adobo",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken cutlets",
+        "1/2 cup soy sauce",
+        "1/4 cup cane vinegar",
+        "1 head garlic (crushed)",
+        "3 bay leaves",
+        "1 tsp whole peppercorns",
+        "1 cup water",
+        "cooking oil"
+      ],
+      "steps": [
+        "In a pot, combine chicken, soy sauce, vinegar, garlic, bay leaves, peppercorns, and water. Do not stir.",
+        "Bring to a boil, then lower heat, cover, and simmer for 25 minutes until chicken is tender.",
+        "Remove chicken pieces and pan-fry them lightly in a separate skillet with oil until golden.",
+        "Return chicken to the sauce, reduce liquid until thick, and serve."
+      ]
+    },
+    {
+      "name": "Chicken Tinola",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken pieces",
+        "1 thumb-sized ginger (julienned)",
+        "1 onion (chopped)",
+        "3 cloves garlic (minced)",
+        "2 tbsp fish sauce (patis)",
+        "1 cup green papaya chunks (or chayote)",
+        "1 bunch chili leaves (or malunggay)",
+        "4 cups water"
+      ],
+      "steps": [
+        "Sauté garlic, onion, and ginger in a pot until fragrant.",
+        "Add the chicken pieces and fish sauce; sauté until chicken changes color.",
+        "Pour in water and bring to a boil. Lower heat, cover, and simmer for 20 minutes.",
+        "Add green papaya chunks and cook until tender.",
+        "Toss in chili leaves, turn off heat, and let steam for 2 minutes before serving."
+      ]
+    },
+    {
+      "name": "Chicken Inasal",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken quarters",
+        "1/2 cup calamansi juice",
+        "2 stalks lemongrass (minced)",
+        "4 cloves garlic (minced)",
+        "1 thumb ginger (minced)",
+        "1/4 cup brown sugar",
+        "1/2 cup soft annatto oil (atsuete)"
+      ],
+      "steps": [
+        "Marinate chicken in calamansi juice, lemongrass, garlic, ginger, brown sugar, and salt for 3 hours.",
+        "Grill chicken over hot coals, basting frequently with annatto oil.",
+        "Cook until completely done and charred nicely on the outside. Serve with vinegar dipping sauce."
+      ]
+    },
+    {
+      "name": "Chicken Afritada",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken",
+        "1 cup tomato sauce",
+        "2 potatoes (quartered)",
+        "1 carrot (sliced)",
+        "1 green bell pepper (sliced)",
+        "1 onion",
+        "3 cloves garlic",
+        "1 cup water",
+        "oil",
+        "salt and pepper"
+      ],
+      "steps": [
+        "Sauté garlic and onions, then add chicken pieces until outer skin turns white.",
+        "Pour in tomato sauce and water. Simmer for 20 minutes.",
+        "Add potatoes and carrots; cook until tender.",
+        "Toss in bell peppers, season with salt and pepper, and simmer for 3 more minutes."
+      ]
+    },
+    {
+      "name": "Sinampalukang Manok",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken",
+        "2 cups fresh tamarind leaves",
+        "1 thumb ginger (sliced)",
+        "1 onion",
+        "4 cloves garlic",
+        "3 tomatoes (quartered)",
+        "fish sauce",
+        "5 cups water"
+      ],
+      "steps": [
+        "Sauté garlic, ginger, onions, and tomatoes in a pot.",
+        "Add chicken and fish sauce, cooking until chicken juices release.",
+        "Pour in water and bring to a boil, simmering until chicken is tender.",
+        "Crush tamarind leaves slightly, add to the soup, and simmer for 5 minutes. Adjust seasoning with fish sauce."
+      ]
+    },
+    {
+      "name": "Filipino Chicken Curry",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 kg chicken pieces",
+        "2 cups coconut milk",
+        "1 cup coconut cream",
+        "3 tbsp curry powder",
+        "2 potatoes (cubed)",
+        "1 carrot (cubed)",
+        "1 red and green bell pepper",
+        "onion",
+        "garlic",
+        "ginger",
+        "oil"
+      ],
+      "steps": [
+        "Sauté garlic, onions, and ginger. Add chicken pieces and cook until light brown.",
+        "Sprinkle curry powder over the chicken and stir.",
+        "Pour in coconut milk and simmer for 15 minutes.",
+        "Add potatoes and carrots, cooking until soft.",
+        "Pour in coconut cream and bell peppers; simmer until oil surfaces."
+      ]
+    },
+    {
+      "name": "Chicken Sopas",
+      "description": null,
+      "category": "Chicken Specialties",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "500g chicken breast (boiled and shredded, reserve broth)",
+        "2 cups elbow macaroni",
+        "2 cloves garlic",
+        "1 onion",
+        "1 carrot (diced)",
+        "1 cup cabbage (shredded)",
+        "1 cup evaporated milk",
+        "butter",
+        "salt and pepper"
+      ],
+      "steps": [
+        "Sauté garlic and onions in butter, add shredded chicken and diced carrots.",
+        "Pour in chicken broth and add water. Bring to a boil.",
+        "Add elbow macaroni and cook according to package instructions.",
+        "Stir in shredded cabbage and evaporated milk. Season with salt and pepper, then turn off heat."
+      ]
+    },
+    {
+      "name": "Pork Sinigang",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork belly (sliced)",
+        "1 packet tamarind soup base mix (sinigang mix)",
+        "1 radish (sliced)",
+        "1 eggplant (sliced)",
+        "1 bundle string beans (sitaw)",
+        "1 bunch kangkong (water spinach)",
+        "2 tomatoes",
+        "1 onion",
+        "2 green finger chilies",
+        "fish sauce",
+        "6 cups water"
+      ],
+      "steps": [
+        "Boil pork belly, tomatoes, and onions in water for 30 minutes until meat is tender.",
+        "Add radish and string beans, cooking for 3 minutes.",
+        "Stir in tamarind mix and eggplant.",
+        "Add fish sauce to taste, then drop in kangkong leaves and finger chilies. Turn off heat immediately."
+      ]
+    },
+    {
+      "name": "Pork Adobo",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork belly (cubed)",
+        "1/2 cup soy sauce",
+        "1/4 cup vinegar",
+        "1 head garlic",
+        "3 bay leaves",
+        "1 tsp peppercorns",
+        "1/2 cup water"
+      ],
+      "steps": [
+        "Combine pork, soy sauce, vinegar, garlic, bay leaves, peppercorns, and water in a pan.",
+        "Boil then simmer covered for 40 minutes until pork is tender.",
+        "Uncover and let the liquid reduce until the fat renders and coats the pork in a rich brown glaze."
+      ]
+    },
+    {
+      "name": "Pork Menudo",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork shoulder (diced small)",
+        "150g pork liver (diced)",
+        "2 potatoes (cubed)",
+        "1 carrot (cubed)",
+        "1 cup tomato sauce",
+        "3 hotdogs (sliced diagonally)",
+        "1 green bell pepper",
+        "garlic",
+        "onion",
+        "oil"
+      ],
+      "steps": [
+        "Sauté garlic and onions, then add pork cubes until light brown.",
+        "Add pork liver and stir-fry for 3 minutes.",
+        "Pour in tomato sauce and 1 cup water; simmer for 15 minutes.",
+        "Add potatoes, carrots, and hotdogs. Cook until vegetables are fork-tender.",
+        "Toss in bell peppers and season to taste."
+      ]
+    },
+    {
+      "name": "Pork Sisig",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork ears and belly (boiled then grilled)",
+        "2 onions (finely chopped)",
+        "3 calamansi fruits",
+        "3 bird's eye chilies (siling labuyo)",
+        "1 egg",
+        "salt and pepper",
+        "mayonnaise (optional)"
+      ],
+      "steps": [
+        "Chop the cooked pork ears and belly into fine, small pieces.",
+        "Heat a heavy skillet or sizzling plate, toss in the chopped pork and sauté until crispy.",
+        "Mix in chopped onions, chilies, and calamansi juice.",
+        "Crack an egg on top while hot, mix through, and serve immediately."
+      ]
+    },
+    {
+      "name": "Lechon Kawali",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork belly slab",
+        "1 tbsp salt",
+        "1 tbsp whole peppercorns",
+        "3 bay leaves",
+        "2 cloves garlic",
+        "water for boiling",
+        "oil for deep frying"
+      ],
+      "steps": [
+        "Boil the pork belly slab in a pot with water, salt, peppercorns, bay leaves, and garlic until tender (about 40 mins).",
+        "Remove and air-dry the pork completely in the refrigerator for at least 2 hours (crucial for crispiness).",
+        "Deep-fry the dried pork slab in hot oil until the skin bubbles and turns golden-brown and ultra-crisp. Chop and serve with lechon sauce."
+      ]
+    },
+    {
+      "name": "Bicol Express",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "1 kg pork belly (sliced into strips)",
+        "2 cups coconut milk",
+        "1 cup coconut cream",
+        "1/2 cup shrimp paste (bagoong alamang)",
+        "5 green chili fingers (siling haba, sliced)",
+        "1 onion",
+        "4 cloves garlic",
+        "1 thumb ginger"
+      ],
+      "steps": [
+        "Sauté garlic, ginger, onions, and shrimp paste in a pan.",
+        "Add pork belly strips and sauté until lightly browned.",
+        "Pour in coconut milk and half of the sliced chilies. Simmer on medium-low heat until pork is tender and liquid reduces.",
+        "Pour in coconut cream and remaining chilies. Simmer until oil separates."
+      ]
+    },
+    {
+      "name": "Lumpiang Shanghai",
+      "description": null,
+      "category": "Pork Staples",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "500g ground pork",
+        "1 carrot (minced finely)",
+        "1 onion (minced)",
+        "2 cloves garlic (minced)",
+        "1 egg",
+        "lumpia wrappers",
+        "salt and pepper",
+        "oil for frying"
+      ],
+      "steps": [
+        "In a large bowl, mix ground pork, minced carrots, onions, garlic, egg, salt, and pepper thoroughly.",
+        "Place 1 tablespoon of filling near the edge of a lumpia wrapper, fold sides, and roll tightly into a cylinder. Seal edge with water.",
+        "Deep-fry in hot oil over medium heat until golden brown and crispy. Cut and serve with sweet chili sauce."
+      ]
+    },
+    {
+      "name": "Beef Kaldereta",
+      "description": null,
+      "category": "Beef Dishes",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "1 kg beef chuck (cubed)",
+        "2 cups tomato sauce",
+        "3 tbsp liver spread",
+        "2 potatoes (cubed)",
+        "2 carrots (cubed)",
+        "1 green and 1 red bell pepper",
+        "1 cup green peas",
+        "onion",
+        "garlic",
+        "oil",
+        "water"
+      ],
+      "steps": [
+        "Sauté garlic and onions, then sear beef cubes until browned.",
+        "Add water and simmer until beef is half-tender (about 45 mins).",
+        "Stir in tomato sauce and liver spread; simmer until beef is fork-tender.",
+        "Add potatoes and carrots, cooking until soft.",
+        "Toss in bell peppers and green peas, cooking for 3 minutes before serving."
+      ]
+    },
+    {
+      "name": "Bulalo",
+      "description": null,
+      "category": "Beef Dishes",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "1 kg beef shank and marrow bones",
+        "1 cabbage (quartered)",
+        "1 bundle pechay",
+        "2 cobs corn (cut into segments)",
+        "1 onion",
+        "1 tbsp whole peppercorns",
+        "fish sauce",
+        "water"
+      ],
+      "steps": [
+        "In a large pot, cover beef shanks with water, add whole peppercorns and onion, and boil. Skim off impurities.",
+        "Lower heat, cover, and simmer for 1.5 to 2 hours until the beef falls off the bone.",
+        "Add corn and cook for 10 minutes.",
+        "Add cabbage and pechay, season with fish sauce, and cook for 3 more minutes. Serve hot."
+      ]
+    },
+    {
+      "name": "Bistek Tagalog",
+      "description": null,
+      "category": "Beef Dishes",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "500g beef sirloin (thinly sliced)",
+        "1/3 cup soy sauce",
+        "1/4 cup calamansi juice",
+        "2 large onions (sliced into rings)",
+        "3 cloves garlic (minced)",
+        "cooking oil",
+        "pepper"
+      ],
+      "steps": [
+        "Marinate beef slices in soy sauce, calamansi juice, and pepper for 30 minutes.",
+        "Pan-fry the beef slices briefly (1 minute per side) in hot oil. Remove and set aside.",
+        "In the same pan, sauté onion rings until translucent; remove half.",
+        "Pour leftover marinade into the pan, bring to a simmer, then return the beef. Top with remaining onion rings."
+      ]
+    },
+    {
+      "name": "Beef Pares",
+      "description": null,
+      "category": "Beef Dishes",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "1 kg beef brisket (cubed)",
+        "3 cloves garlic",
+        "1 onion",
+        "1 thumb ginger",
+        "2 star anise",
+        "3 tbsp soy sauce",
+        "2 tbsp brown sugar",
+        "3 cups water",
+        "cornstarch slurry for thickening"
+      ],
+      "steps": [
+        "Sauté garlic, ginger, and onions. Add beef cubes and brown slightly.",
+        "Add soy sauce, brown sugar, star anise, and water. Bring to a boil.",
+        "Simmer covered for 1 hour until beef is tender.",
+        "Thicken the broth with a cornstarch slurry. Serve with garlic fried rice and clear broth."
+      ]
+    },
+    {
+      "name": "Beef Mechado",
+      "description": null,
+      "category": "Beef Dishes",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "1 kg beef chuck",
+        "1 cup tomato sauce",
+        "2 potatoes",
+        "2 carrots",
+        "1 onion",
+        "3 cloves garlic",
+        "1 bay leaf",
+        "soy sauce",
+        "calamansi",
+        "oil",
+        "water"
+      ],
+      "steps": [
+        "Marinate beef in soy sauce and calamansi.",
+        "Sauté garlic and onions, sear beef until brown.",
+        "Pour in tomato sauce, water, and bay leaf. Simmer for 45 minutes.",
+        "Add potato and carrot chunks; cook until tender and sauce thickens."
+      ]
+    },
+    {
+      "name": "Sinigang na Hipon",
+      "description": null,
+      "category": "Fish & Fresh Seafood",
+      "main_ingredient": "shrimp",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "shrimp"
+      ],
+      "ingredients_raw": [
+        "500g fresh shrimp",
+        "1 packet sinigang mix",
+        "1 radish",
+        "1 eggplant",
+        "sitaw",
+        "kangkong",
+        "tomatoes",
+        "onion",
+        "water"
+      ],
+      "steps": [
+        "Boil water with tomatoes and onions.",
+        "Add radish, eggplant, and string beans; simmer for 5 minutes.",
+        "Stir in sinigang mix.",
+        "Drop in fresh shrimp and kangkong. Cook for 3 minutes until shrimp turn pink and opaque. Turn off heat."
+      ]
+    },
+    {
+      "name": "Ginataang Tilapia",
+      "description": null,
+      "category": "Fish & Fresh Seafood",
+      "main_ingredient": "tilapia",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "tilapia"
+      ],
+      "ingredients_raw": [
+        "2 whole tilapias (cleaned)",
+        "2 cups coconut milk",
+        "1 thumb ginger (julienned)",
+        "3 cloves garlic",
+        "1 onion",
+        "2 long green chilies",
+        "spinach leaves",
+        "fish sauce"
+      ],
+      "steps": [
+        "Sauté garlic, ginger, and onions in a pot.",
+        "Pour in coconut milk and bring to a gentle boil.",
+        "Carefully lay the tilapia fish into the coconut milk. Add green chilies.",
+        "Simmer for 10 minutes, add spinach leaves and fish sauce, and cook until fish is flaky."
+      ]
+    },
+    {
+      "name": "Relyenong Bangus",
+      "description": null,
+      "category": "Fish & Fresh Seafood",
+      "main_ingredient": "milkfish",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "milkfish"
+      ],
+      "ingredients_raw": [
+        "1 large whole milkfish (carefully deboned, skin intact)",
+        "1/2 cup ground pork",
+        "carrots (minced)",
+        "raisins",
+        "2 eggs",
+        "onion",
+        "garlic",
+        "soy sauce"
+      ],
+      "steps": [
+        "Scrape out fish meat from the skin, flake it, and remove any remaining bones.",
+        "Sauté minced garlic, onions, ground pork, and fish meat. Add carrots and raisins.",
+        "Let cool, then mix in beaten eggs.",
+        "Stuff the mixture back into the milkfish skin to resemble its original shape.",
+        "Pan-fry or bake until golden brown. Slice and serve."
+      ]
+    },
+    {
+      "name": "Bangus Paksiw",
+      "description": null,
+      "category": "Fish & Fresh Seafood",
+      "main_ingredient": "milkfish",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "milkfish"
+      ],
+      "ingredients_raw": [
+        "500g fish (Bangus)",
+        "1/3 cup vinegar",
+        "1/2 cup water",
+        "1 thumb ginger (sliced)",
+        "3 cloves garlic",
+        "1 bitter melon (ampalaya, sliced)",
+        "2 green chilies",
+        "salt"
+      ],
+      "steps": [
+        "Arrange fish slices, ginger, garlic, ampalaya slices, and chilies in a pot.",
+        "Pour in vinegar, water, and salt. Do not stir.",
+        "Bring to a boil, then cover and simmer over low heat for 10 minutes until flavors absorb into the fish."
+      ]
+    },
+    {
+      "name": "Ginataang Kalabasa at Sitaw",
+      "description": null,
+      "category": "Ginataang Dishes",
+      "main_ingredient": "string beans",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "string beans"
+      ],
+      "ingredients_raw": [
+        "2 cups squash (cubed)",
+        "1 bundle string beans (cut into lengths)",
+        "200g pork or shrimp",
+        "1.5 cups coconut milk",
+        "2 tbsp shrimp paste",
+        "garlic",
+        "onion"
+      ],
+      "steps": [
+        "Sauté garlic, onions, and pork/shrimp in a pan.",
+        "Add squash cubes and shrimp paste; cook for 3 minutes.",
+        "Pour in coconut milk, bring to a gentle boil, and simmer until squash is semi-soft.",
+        "Add string beans and cook until tender and sauce thickens."
+      ]
+    },
+    {
+      "name": "Ginataang Hipon",
+      "description": null,
+      "category": "Ginataang Dishes",
+      "main_ingredient": "shrimp",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "shrimp"
+      ],
+      "ingredients_raw": [
+        "500g shrimp",
+        "1.5 cups coconut milk",
+        "2 cloves garlic",
+        "1 onion",
+        "1 thumb ginger",
+        "2 green chilies",
+        "fish sauce"
+      ],
+      "steps": [
+        "Sauté garlic, onions, and ginger.",
+        "Pour in coconut milk and bring to a simmer.",
+        "Add shrimp and green chilies. Cook for 3 minutes until shrimp turn pink. Season with fish sauce."
+      ]
+    },
+    {
+      "name": "Ginataang Puso ng Saging",
+      "description": null,
+      "category": "Ginataang Dishes",
+      "main_ingredient": "banana blossom",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "banana blossom"
+      ],
+      "ingredients_raw": [
+        "1 banana blossom (core sliced finely and soaked in vinegar water)",
+        "1 cup coconut milk",
+        "100g pork",
+        "garlic",
+        "onion",
+        "shrimp paste"
+      ],
+      "steps": [
+        "Squeeze the sliced banana blossom to remove bitter sap, then rinse.",
+        "Sauté garlic, onions, and pork in a pan.",
+        "Add banana blossom and shrimp paste; sauté for 3 minutes.",
+        "Pour in coconut milk and simmer until tender and creamy."
+      ]
+    },
+    {
+      "name": "Express na Tokwa",
+      "description": null,
+      "category": "Ginataang Dishes",
+      "main_ingredient": "tofu",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "tofu"
+      ],
+      "ingredients_raw": [
+        "4 blocks firm tofu (cubed and fried golden)",
+        "1.5 cups coconut milk",
+        "5 green chilies",
+        "2 cloves garlic",
+        "1 onion",
+        "2 tbsp soy sauce"
+      ],
+      "steps": [
+        "Fry cubed tofu until exterior is crisp; set aside.",
+        "Sauté garlic, onions, and sliced green chilies.",
+        "Pour in coconut milk and soy sauce; simmer until reduced.",
+        "Toss in fried tofu cubes, coat well in the creamy sauce, and serve."
+      ]
+    },
+    {
+      "name": "Pinakbet Tagalog",
+      "description": null,
+      "category": "Vegetables & Tofu",
+      "main_ingredient": "squash",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "squash"
+      ],
+      "ingredients_raw": [
+        "1 squash (cubed)",
+        "1 bitter melon (ampalaya, sliced)",
+        "1 eggplant",
+        "1 okra",
+        "1 bundle string beans",
+        "3 tomatoes",
+        "1 onion",
+        "3 tbsp shrimp paste (bagoong)",
+        "1/2 cup water"
+      ],
+      "steps": [
+        "Sauté garlic, onions, tomatoes, and shrimp paste in a pot.",
+        "Layer vegetables starting with hardest ones: squash, string beans, eggplant, ampalaya, and okra.",
+        "Add water, cover, and simmer without stirring until vegetables are tender."
+      ]
+    },
+    {
+      "name": "Ginisang Munggo",
+      "description": null,
+      "category": "Vegetables & Tofu",
+      "main_ingredient": "mung beans",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "mung beans"
+      ],
+      "ingredients_raw": [
+        "1 cup mung beans (boiled until soft)",
+        "100g pork belly",
+        "2 cloves garlic",
+        "1 onion",
+        "2 tomatoes",
+        "2 cups broth",
+        "1 bundle malunggay leaves",
+        "fish sauce"
+      ],
+      "steps": [
+        "Sauté garlic, onions, tomatoes, and pork belly until pork is browned.",
+        "Add boiled mung beans and broth; simmer for 15 minutes.",
+        "Season with fish sauce, toss in malunggay leaves, and turn off heat."
+      ]
+    },
+    {
+      "name": "Ginisang Sayote",
+      "description": null,
+      "category": "Vegetables & Tofu",
+      "main_ingredient": "sayote",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "sayote"
+      ],
+      "ingredients_raw": [
+        "2 sayote (chayote, peeled and julienned)",
+        "100g ground pork",
+        "garlic",
+        "onion",
+        "tomato",
+        "water",
+        "fish sauce"
+      ],
+      "steps": [
+        "Sauté garlic, onions, and tomatoes.",
+        "Add ground pork and cook until light brown.",
+        "Add julienned sayote and a splash of water. Cover and simmer for 8 minutes until tender-crisp."
+      ]
+    },
+    {
+      "name": "Tokwa’t Baboy",
+      "description": null,
+      "category": "Vegetables & Tofu",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "4 blocks firm tofu",
+        "300g pork belly",
+        "soy sauce",
+        "vinegar",
+        "onions (chopped)",
+        "chilies"
+      ],
+      "steps": [
+        "Boil pork belly until tender, then chop into bite-sized cubes. Fry firm tofu until crisp, then cube.",
+        "In a bowl, mix soy sauce, vinegar, chopped onions, and chilies to create the dipping sauce.",
+        "Combine fried tofu and boiled pork, and serve with the dipping sauce."
+      ]
+    },
+    {
+      "name": "Pancit Bihon Guisado",
+      "description": null,
+      "category": "Noodles & Pasta (Pancit)",
+      "main_ingredient": "chicken",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "500g bihon noodles (soaked in water to soften)",
+        "shredded chicken",
+        "pork",
+        "carrots",
+        "cabbage",
+        "soy sauce",
+        "broth",
+        "garlic",
+        "onion"
+      ],
+      "steps": [
+        "Sauté garlic and onions, add meat and vegetables; stir-fry then set vegetables aside.",
+        "Pour broth and soy sauce into the wok and bring to a boil.",
+        "Add soaked bihon noodles, tossing continuously until liquid is absorbed. Mix back in the cooked vegetables."
+      ]
+    },
+    {
+      "name": "Pancit Palabok",
+      "description": null,
+      "category": "Noodles & Pasta (Pancit)",
+      "main_ingredient": "shrimp",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "shrimp"
+      ],
+      "ingredients_raw": [
+        "500g round rice noodles",
+        "palabok orange powder sauce",
+        "crushed chicharon",
+        "hard-boiled eggs",
+        "shrimp",
+        "smoked fish flakes (tinapa)",
+        "spring onions"
+      ],
+      "steps": [
+        "Cook rice noodles and drain; place on a serving platter.",
+        "Prepare the savory orange seafood sauce on the stove using broth and palabok powder until thick.",
+        "Pour sauce over noodles and top generously with shrimp, crushed chicharon, tinapa flakes, and egg slices."
+      ]
+    },
+    {
+      "name": "Pancit Malabon",
+      "description": null,
+      "category": "Noodles & Pasta (Pancit)",
+      "main_ingredient": "shrimp",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "shrimp"
+      ],
+      "ingredients_raw": [
+        "Thick rice noodles",
+        "shrimp stock",
+        "annatto oil",
+        "shredded smoked fish",
+        "squid",
+        "shrimp",
+        "crushed chicharon"
+      ],
+      "steps": [
+        "Boil thick rice noodles and drain.",
+        "Create rich seafood sauce using shrimp stock and annatto oil thickened with flour or cornstarch.",
+        "Toss noodles in the sauce and garnish with seafood, smoked fish flakes, and chicharon."
+      ]
+    },
+    {
+      "name": "Lomi",
+      "description": null,
+      "category": "Noodles & Pasta (Pancit)",
+      "main_ingredient": "pork",
+      "meal_times": [
+        "Dinner"
+      ],
+      "ingredients": [
+        "pork"
+      ],
+      "ingredients_raw": [
+        "500g thick yellow lomi noodles",
+        "pork belly strips",
+        "fish balls",
+        "carrots",
+        "cabbage",
+        "beaten egg",
+        "chicken stock",
+        "cornstarch"
+      ],
+      "steps": [
+        "Sauté pork and fish balls, pour in chicken stock and bring to a boil.",
+        "Add lomi noodles and vegetables; simmer until noodles soften and thicken the broth.",
+        "Slowly pour in beaten eggs while stirring to create a rich egg drop gravy."
+      ]
+    },
+    {
+      "name": "Arroz Caldo",
+      "description": null,
+      "category": "Soups, Porridges & Snacks",
+      "main_ingredient": "chicken",
+      "meal_times": [],
+      "ingredients": [
+        "chicken"
+      ],
+      "ingredients_raw": [
+        "1 cup glutinous rice (or regular rice)",
+        "500g chicken pieces",
+        "thumb ginger (julienned)",
+        "garlic",
+        "onion",
+        "fish sauce",
+        "toasted garlic bits",
+        "hard-boiled egg"
+      ],
+      "steps": [
+        "Sauté garlic, onions, and lots of ginger. Add chicken pieces and fish sauce.",
+        "Add rinsed rice and toast slightly in the pot.",
+        "Pour in 6 cups of water or broth. Simmer, stirring frequently to prevent sticking, until rice breaks down into a thick porridge. Serve with toasted garlic and boiled egg."
+      ]
+    },
+    {
+      "name": "Lugaw at Tokwa",
+      "description": null,
+      "category": "Soups, Porridges & Snacks",
+      "main_ingredient": "tofu",
+      "meal_times": [
+        "Breakfast"
+      ],
+      "ingredients": [
+        "tofu"
+      ],
+      "ingredients_raw": [
+        "Rice porridge base (rice, ginger, garlic, broth)",
+        "fried tofu cubes",
+        "soy-vinegar dipping sauce"
+      ],
+      "steps": [
+        "Boil rice with ginger, garlic, and broth until smooth and creamy.",
+        "Serve plain porridge hot in a bowl alongside crispy fried tofu cubes dipped in a soy-vinegar-onion sauce."
+      ]
+    },
+    {
+      "name": "Beef Batchoy",
+      "description": null,
+      "category": "Soups, Porridges & Snacks",
+      "main_ingredient": "beef",
+      "meal_times": [
+        "Lunch",
+        "Dinner"
+      ],
+      "ingredients": [
+        "beef"
+      ],
+      "ingredients_raw": [
+        "Miki noodles",
+        "beef broth",
+        "beef slices",
+        "pork liver",
+        "crushed chicharon",
+        "toasted garlic",
+        "scallions"
+      ],
+      "steps": [
+        "Place cooked miki noodles in a serving bowl.",
+        "Pour piping hot, rich beef broth over the noodles.",
+        "Top with tender beef slices, liver, generous crushed chicharon, and toasted garlic."
+      ]
+    }
+  ]
+}
