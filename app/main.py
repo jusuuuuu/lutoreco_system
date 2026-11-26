@@ -2,17 +2,17 @@ import hashlib
 import hmac
 import re
 import secrets
-import shutil
 import traceback
 import uuid
 from pathlib import Path
-from typing import Annotated, List, Optional
+from typing import Annotated, List, Literal, Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
+from PIL import Image, UnidentifiedImageError
 from sqlalchemy import func, or_, text
 from sqlalchemy.orm import Session
 from ultralytics import YOLO
@@ -92,83 +92,122 @@ YOLO_TO_DB_NAME = {
 }
 
 
+class MobileDetection(BaseModel):
+    ingredient: Literal[
+        "chicken", "pork", "beef", "milkfish", "tilapia",
+        "shrimp", "egg", "eggplant", "sayote", "mung beans"
+    ]
+    confidence: float = Field(strict=True, gt=0.35, le=1.0, allow_inf_nan=False)
+
+
 @app.post("/api/scan")
 def scan_photos(
     files: Annotated[List[UploadFile], File(description="Upload ingredient photos")],
-    user_id: int = 1,
+    mobile_detections: Annotated[Optional[str], Form(max_length=20000)] = None,
+    user_id: Optional[int] = None,
+    identity=Depends(profile_security.require_profile),
     db: Session = Depends(get_db),
 ):
-    if len(files) > MAX_PHOTOS:
-        raise HTTPException(
-            status_code=400, detail=f"Please upload at most {MAX_PHOTOS} photos at a time."
-        )
+    account, _ = identity
+    uid = account["user_id"]
+    if user_id is not None and user_id != uid:
+        raise HTTPException(403, "You cannot scan for another account.")
+    if not 1 <= len(files) <= MAX_PHOTOS:
+        raise HTTPException(400, f"Upload 1 to {MAX_PHOTOS} photos.")
+
+    mobile = None
+    if mobile_detections is not None:
+        try:
+            mobile = TypeAdapter(list[list[MobileDetection]]).validate_json(mobile_detections)
+        except ValidationError:
+            raise HTTPException(400, "Invalid mobile detection data.")
+        if len(mobile) != len(files) or any(len(row) > 10 for row in mobile):
+            raise HTTPException(400, "Detections must match the uploaded photos.")
+
     for f in files:
         ext = Path(f.filename or "").suffix.lower()
         if f.content_type not in ALLOWED_TYPES or ext not in ALLOWED_EXTS:
-            raise HTTPException(
-                status_code=400, detail=f"'{f.filename}' is not a JPG, PNG or WEBP image."
-            )
+            raise HTTPException(400, "Choose a JPG, PNG or WEBP image.")
 
     Path("uploads").mkdir(exist_ok=True)
+    created = []
     best = {}
     photos = []
-
     try:
-        for f in files:
-            ext = Path(f.filename or "").suffix.lower() or ".jpg"
-            path = f"uploads/{uuid.uuid4().hex}{ext}"
-            with open(path, "wb") as buffer:
-                shutil.copyfileobj(f.file, buffer)
+        for index, f in enumerate(files):
+            ext = Path(f.filename or "").suffix.lower()
+            path = Path("uploads") / f"{uuid.uuid4().hex}{ext}"
+            created.append(path)
+            size = 0
+            with path.open("wb") as buffer:
+                while chunk := f.file.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > 25 * 1024 * 1024:
+                        raise HTTPException(413, "Each photo must be at most 25 MB.")
+                    buffer.write(chunk)
+            if not size:
+                raise HTTPException(400, "An uploaded photo is empty.")
 
-            history = models.History(user_id=user_id, scan_image=path)
-            db.add(history)
-            db.flush()
+            try:
+                with Image.open(path) as image:
+                    if image.format not in {"JPEG", "PNG", "WEBP"}:
+                        raise HTTPException(400, "Unsupported image format.")
+                    if image.width * image.height > 50_000_000:
+                        raise HTTPException(400, "Photo resolution is too large.")
+                    image.verify()
+            except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+                raise HTTPException(400, "Invalid image file.")
 
             found = {}
-            for r in model(path, imgsz=416, conf=0.35):
-                for box in r.boxes:
-                    raw_name = (
-                        model.names[int(box.cls[0])]
-                        .replace("_", " ")
-                        .replace("-", " ")
-                        .strip()
-                        .lower()
-                    )
-                    name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
-                    found[name] = max(float(box.conf[0]), found.get(name, 0.0))
-
-            for name, conf in found.items():
-                ing = (
-                    db.query(models.Ingredient)
-                    .filter(func.lower(models.Ingredient.ingredient_name) == name)
-                    .first()
-                )
-                if ing:
-                    db.add(
-                        models.DetectedIngredient(
-                            history_id=history.history_id,
-                            ingredient_id=ing.ingredient_id,
-                            confidence_score=round(conf * 100, 2),
+            if mobile is not None:
+                for detection in mobile[index]:
+                    name = detection.ingredient
+                    found[name] = max(detection.confidence, found.get(name, 0.0))
+            else:
+                for r in model(str(path), imgsz=416, conf=0.35):
+                    for box in r.boxes:
+                        raw_name = (
+                            model.names[int(box.cls[0])]
+                            .replace("_", " ").replace("-", " ")
+                            .strip().lower()
                         )
-                    )
+                        name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
+                        found[name] = max(float(box.conf[0]), found.get(name, 0.0))
+
+            history = models.History(user_id=uid, scan_image=path.as_posix())
+            db.add(history)
+            db.flush()
+            for name, conf in found.items():
+                ing = db.query(models.Ingredient).filter(
+                    func.lower(models.Ingredient.ingredient_name) == name
+                ).first()
+                if ing:
+                    db.add(models.DetectedIngredient(
+                        history_id=history.history_id,
+                        ingredient_id=ing.ingredient_id,
+                        confidence_score=round(conf * 100, 2),
+                    ))
                 best[name] = max(conf, best.get(name, 0.0))
-
-            photos.append(
-                {
-                    "history_id": history.history_id,
-                    "filename": f.filename,
-                    "detections": [
-                        {"ingredient": n, "confidence": round(c, 4)}
-                        for n, c in found.items()
-                    ],
-                }
-            )
-
+            photos.append({
+                "history_id": history.history_id,
+                "filename": f.filename,
+                "detections": [
+                    {"ingredient": n, "confidence": round(c, 4)}
+                    for n, c in found.items()
+                ],
+            })
         db.commit()
-    except Exception as e:
+    except Exception as error:
         db.rollback()
-        print("ERROR:\n", traceback.format_exc())
-        raise HTTPException(status_code=500, detail=str(e))
+        for path in created:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                traceback.print_exc()
+        if isinstance(error, HTTPException):
+            raise
+        traceback.print_exc()
+        raise HTTPException(500, "Scan could not be saved.") from error
 
     return {
         "status": "success",

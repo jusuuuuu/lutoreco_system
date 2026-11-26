@@ -312,7 +312,7 @@ class _DashboardPageState extends State<DashboardPage> {
       if (!mounted) return;
       setState(() {
         _scanning = false;
-        _scanError = 'Something went wrong while scanning. Check that the backend is running and try again.';
+        _scanError = 'Could not scan or save your photos. Check your photo and server connection, then try again.';
       });
     }
   }

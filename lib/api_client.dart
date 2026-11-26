@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'dish_data.dart';
@@ -330,42 +331,97 @@ class ApiClient {
     }
   }
 
+  static bool get usesNativeDetection =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  static const MethodChannel _nativeYolo =
+      MethodChannel('lutoreco/native_yolo');
+
+  static Future<List<List<JsonMap>>> _detectOnAndroid(
+    List<PickedPhoto> photos,
+  ) async {
+    final all = <List<JsonMap>>[];
+    for (final photo in photos) {
+      final result = await _nativeYolo.invokeMapMethod<String, dynamic>(
+        'detectImage',
+        {'imageBytes': photo.bytes},
+      );
+      if (result == null || result['success'] != true ||
+          result['detections'] is! List) {
+        throw StateError('Native ingredient detection failed.');
+      }
+      final best = <String, double>{};
+      for (final item in result['detections'] as List) {
+        final detection = item as Map;
+        final name = detection['name'] as String;
+        final confidence = (detection['confidence'] as num).toDouble();
+        if (!confidence.isFinite || confidence <= 0.35 || confidence > 1) {
+          continue;
+        }
+        if (confidence > (best[name] ?? 0.0)) {
+          best[name] = confidence;
+        }
+      }
+      all.add(best.entries.map((e) => <String, dynamic>{
+        'ingredient': e.key,
+        'confidence': e.value,
+      }).toList());
+    }
+    return all;
+  }
+
   static Future<dynamic> scanPhotos({
     required List<PickedPhoto> photos,
     int? userId,
   }) async {
-    final effectiveUserId = userId ?? currentUser?.userId ?? 1;
-    final request = http.MultipartRequest(
-      'POST',
-      Uri.parse('$baseUrl/api/scan?user_id=$effectiveUserId'),
-    );
-
-    for (final photo in photos) {
-      request.files.add(
-        http.MultipartFile.fromBytes(
-          'files',
-          photo.bytes,
-          filename: photo.filename,
-        ),
-      );
+    final user = currentUser;
+    final token = _profileToken;
+    if (user == null || token == null || user.role != 'user' ||
+        (userId != null && userId != user.userId)) {
+      throw Exception('Please log in again.');
+    }
+    final selected = List<PickedPhoto>.of(photos);
+    if (selected.isEmpty || selected.length > 10) {
+      throw Exception('Choose between 1 and 10 photos.');
+    }
+    if (selected.any((p) => p.bytes.isEmpty || p.bytes.length > 25 * 1024 * 1024)) {
+      throw Exception('Each photo must be nonempty and at most 25 MB.');
     }
 
-    final streamed = await request.send().timeout(const Duration(seconds: 30));
-    final response = await http.Response.fromStream(streamed);
-
+    final mobile = usesNativeDetection ? await _detectOnAndroid(selected) : null;
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
+    final request = http.MultipartRequest('POST', Uri.parse('$baseUrl/api/scan'));
+    request.headers['Authorization'] = 'Bearer $token';
+    if (mobile != null) {
+      request.fields['mobile_detections'] = jsonEncode(mobile);
+    }
+    for (final photo in selected) {
+      request.files.add(http.MultipartFile.fromBytes(
+        'files', photo.bytes, filename: photo.filename,
+      ));
+    }
+    final response = await (() async {
+      final client = http.Client();
+      try {
+        return await http.Response.fromStream(await client.send(request));
+      } finally {
+        client.close();
+      }
+    })().timeout(const Duration(seconds: 90));
     if (response.statusCode != 200) {
-      throw Exception('Scan failed (${response.statusCode}): ${response.body}');
+      throw Exception(_extractError(response, 'Could not save scan.'));
     }
-
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
     final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
     final list = data['ingredients'] as List<dynamic>? ?? [];
-
-    final Map<String, double> detected = {};
+    final detected = <String, double>{};
     for (final item in list) {
       final map = item as JsonMap;
-      final name = map['ingredient'].toString();
-      final conf = (map['confidence'] as num).toDouble();
-      detected[name] = conf;
+      detected[map['ingredient'].toString()] = (map['confidence'] as num).toDouble();
     }
     return detected;
   }
