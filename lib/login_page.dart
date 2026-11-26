@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'admin_dashboard_page.dart';
 import 'api_client.dart';
 import 'captcha_checkbox.dart';
+import 'captcha_checkbox_android.dart';
 import 'app_theme.dart';
 import 'dashboard_page.dart';
 import 'lutoreco_auth_shell.dart';
@@ -296,12 +298,24 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(height: 12),
-          CaptchaCheckbox(
-            resetVersion: _captchaReset,
-            onToken: (token) {
-              if (mounted) setState(() => _captchaToken = token);
-            },
-          ),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+            AndroidCaptchaCheckbox(
+              resetVersion: _captchaReset,
+              onToken: (token) {
+                if (mounted) {
+                  setState(() => _captchaToken = token);
+                }
+              },
+            )
+          else
+            CaptchaCheckbox(
+              resetVersion: _captchaReset,
+              onToken: (token) {
+                if (mounted) {
+                  setState(() => _captchaToken = token);
+                }
+              },
+            ),
           const SizedBox(height: 18),
           SizedBox(
             width: double.infinity,

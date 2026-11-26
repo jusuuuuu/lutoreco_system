@@ -20,6 +20,7 @@ from ultralytics import YOLO
 from . import models, recommender, registration_security as security
 from .database import get_db
 from . import admin_security, profile_security
+from .mobile_captcha import router as mobile_captcha_router
 from .schemas import DishResultOut, RecommendRequest
 
 load_dotenv()
@@ -27,6 +28,7 @@ load_dotenv()
 app = FastAPI(title="LutoReco API")
 app.include_router(admin_security.router)
 app.include_router(profile_security.router)
+app.include_router(mobile_captcha_router)
 
 app.add_middleware(
     CORSMiddleware,
