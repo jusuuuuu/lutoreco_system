@@ -73,7 +73,9 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   // Fetches ranked Filipino dishes (with photos, ingredients, and steps) from PostgreSQL
-  Future<void> _refreshRecommendations() async {
+  Future<void> _refreshRecommendations({
+    List<int> historyIds = const [],
+  }) async {
     final request = ++_recommendationRequest;
     final selected = List<String>.of(_ingredients);
     setState(() {
@@ -83,7 +85,10 @@ class _DashboardPageState extends State<DashboardPage> {
     });
     if (selected.isEmpty) return;
     try {
-      final results = await ApiClient.recommend(selected);
+      final results = await ApiClient.recommend(
+        selected,
+        historyIds: historyIds,
+      );
       if (!mounted || request != _recommendationRequest) return;
       setState(() {
         _topDishes = results;
@@ -269,10 +274,13 @@ class _DashboardPageState extends State<DashboardPage> {
     });
 
     try {
-      final rawDetected = await ApiClient.scanPhotos(photos: _pickedPhotos);
+      final scanResult = await ApiClient.scanPhotosWithHistory(
+        photos: _pickedPhotos,
+      );
+
       if (!mounted) return;
 
-      final detectedMap = rawDetected as Map;
+      final detectedMap = scanResult.ingredients;
 
       setState(() {
         _scanning = false;
@@ -296,7 +304,8 @@ class _DashboardPageState extends State<DashboardPage> {
         });
       });
 
-      await _refreshRecommendations();
+      await _refreshRecommendations(historyIds: scanResult.historyIds);
+
       if (!mounted) return;
 
       final count = detectedMap.length;

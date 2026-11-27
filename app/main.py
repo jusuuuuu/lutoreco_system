@@ -1,4 +1,6 @@
 import hashlib
+import os
+from threading import Lock
 import hmac
 import re
 import secrets
@@ -15,7 +17,6 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from PIL import Image, UnidentifiedImageError
 from sqlalchemy import func, or_, text
 from sqlalchemy.orm import Session
-from ultralytics import YOLO
 
 from . import models, recommender, registration_security as security
 from .database import get_db
@@ -39,7 +40,47 @@ app.add_middleware(
 )
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "best.pt"
-model = YOLO(str(MODEL_PATH))
+
+_server_model = None
+_server_model_lock = Lock()
+
+
+def _server_yolo_enabled():
+    return os.getenv(
+        "SERVER_YOLO_ENABLED", "true"
+    ).strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+
+
+def _predict_desktop_photo(path):
+    global _server_model
+
+    if not _server_yolo_enabled():
+        raise HTTPException(
+            503,
+            "Server-side image detection is disabled."
+        )
+
+    with _server_model_lock:
+
+        if _server_model is None:
+            from ultralytics import YOLO
+
+            _server_model = YOLO(str(MODEL_PATH))
+
+        return [
+            (
+                str(result.names[int(box.cls[0])]),
+                float(box.conf[0])
+            )
+            for result in _server_model(
+                str(path),
+                imgsz=416,
+                conf=0.35
+            )
+            for box in result.boxes
+        ]
 
 
 @app.get("/health")
@@ -49,7 +90,83 @@ def health_check():
 
 @app.post("/api/recommendations", response_model=list[DishResultOut])
 def recommend(body: RecommendRequest, db: Session = Depends(get_db)):
-    return recommender.recommend(db, body.ingredients, body.history_id)
+    if body.history_id is not None:
+        raise HTTPException(
+            400,
+            "Use the authenticated scan recommendation endpoint."
+        )
+
+    return recommender.recommend(db, body.ingredients)
+
+
+class ScanRecommendRequest(RecommendRequest):
+    history_ids: list[int] = Field(
+        min_length=1,
+        max_length=10
+    )
+
+
+@app.post(
+    "/api/scan/recommendations",
+    response_model=list[DishResultOut]
+)
+def recommend_and_save(
+    body: ScanRecommendRequest,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, _ = identity
+    uid = account["user_id"]
+
+    history_ids = sorted(set(body.history_ids))
+
+    if any(hid <= 0 for hid in history_ids):
+        raise HTTPException(400, "Invalid history ID.")
+
+    histories = (
+        db.query(models.History.history_id)
+        .filter(
+            models.History.history_id.in_(history_ids),
+            models.History.user_id == uid
+        )
+        .order_by(models.History.history_id)
+        .with_for_update()
+        .all()
+    )
+
+    if len(histories) != len(history_ids):
+        raise HTTPException(
+            403,
+            "Scan history is unavailable for this account."
+        )
+
+    results = recommender.recommend(
+        db,
+        body.ingredients
+    )
+
+    # Replace previous recommendations for these
+    # scan records instead of creating duplicates.
+    db.query(models.Recommendation).filter(
+        models.Recommendation.history_id.in_(history_ids)
+    ).delete(synchronize_session=False)
+
+    for history_id in history_ids:
+        for result in results:
+            db.add(
+                models.Recommendation(
+                    history_id=history_id,
+                    dish_id=result.dish.id,
+                    match_score=round(
+                        result.score * 100,
+                        2
+                    )
+                )
+            )
+
+    db.commit()
+
+    return results
 
 
 MAX_PHOTOS = 10
@@ -126,6 +243,12 @@ def scan_photos(
         if len(mobile) != len(files) or any(len(row) > 10 for row in mobile):
             raise HTTPException(400, "Detections must match the uploaded photos.")
 
+    if mobile is None and not _server_yolo_enabled():
+        raise HTTPException(
+            503,
+            "Server-side detection is disabled. Use Android detection."
+        )
+
     for f in files:
         ext = Path(f.filename or "").suffix.lower()
         if f.content_type not in ALLOWED_TYPES or ext not in ALLOWED_EXTS:
@@ -166,15 +289,13 @@ def scan_photos(
                     name = detection.ingredient
                     found[name] = max(detection.confidence, found.get(name, 0.0))
             else:
-                for r in model(str(path), imgsz=416, conf=0.35):
-                    for box in r.boxes:
-                        raw_name = (
-                            model.names[int(box.cls[0])]
-                            .replace("_", " ").replace("-", " ")
-                            .strip().lower()
-                        )
-                        name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
-                        found[name] = max(float(box.conf[0]), found.get(name, 0.0))
+                for label, confidence in _predict_desktop_photo(path):
+                    raw_name = (
+                        label.replace("_", " ").replace("-", " ")
+                        .strip().lower()
+                    )
+                    name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
+                    found[name] = max(confidence, found.get(name, 0.0))
 
             history = models.History(user_id=uid, scan_image=path.as_posix())
             db.add(history)

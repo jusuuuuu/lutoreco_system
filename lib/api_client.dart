@@ -16,6 +16,13 @@ class PickedPhoto {
   const PickedPhoto({required this.bytes, required this.filename});
 }
 
+class ScanResult {
+  final Map<String, double> ingredients;
+  final List<int> historyIds;
+
+  const ScanResult({required this.ingredients, required this.historyIds});
+}
+
 class AuthUser {
   final int userId;
   final String username;
@@ -334,8 +341,9 @@ class ApiClient {
   static bool get usesNativeDetection =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-  static const MethodChannel _nativeYolo =
-      MethodChannel('lutoreco/native_yolo');
+  static const MethodChannel _nativeYolo = MethodChannel(
+    'lutoreco/native_yolo',
+  );
 
   static Future<List<List<JsonMap>>> _detectOnAndroid(
     List<PickedPhoto> photos,
@@ -346,7 +354,8 @@ class ApiClient {
         'detectImage',
         {'imageBytes': photo.bytes},
       );
-      if (result == null || result['success'] != true ||
+      if (result == null ||
+          result['success'] != true ||
           result['detections'] is! List) {
         throw StateError('Native ingredient detection failed.');
       }
@@ -362,10 +371,16 @@ class ApiClient {
           best[name] = confidence;
         }
       }
-      all.add(best.entries.map((e) => <String, dynamic>{
-        'ingredient': e.key,
-        'confidence': e.value,
-      }).toList());
+      all.add(
+        best.entries
+            .map(
+              (e) => <String, dynamic>{
+                'ingredient': e.key,
+                'confidence': e.value,
+              },
+            )
+            .toList(),
+      );
     }
     return all;
   }
@@ -374,9 +389,20 @@ class ApiClient {
     required List<PickedPhoto> photos,
     int? userId,
   }) async {
+    final result = await scanPhotosWithHistory(photos: photos, userId: userId);
+
+    return result.ingredients;
+  }
+
+  static Future<ScanResult> scanPhotosWithHistory({
+    required List<PickedPhoto> photos,
+    int? userId,
+  }) async {
     final user = currentUser;
     final token = _profileToken;
-    if (user == null || token == null || user.role != 'user' ||
+    if (user == null ||
+        token == null ||
+        user.role != 'user' ||
         (userId != null && userId != user.userId)) {
       throw Exception('Please log in again.');
     }
@@ -384,23 +410,34 @@ class ApiClient {
     if (selected.isEmpty || selected.length > 10) {
       throw Exception('Choose between 1 and 10 photos.');
     }
-    if (selected.any((p) => p.bytes.isEmpty || p.bytes.length > 25 * 1024 * 1024)) {
+    if (selected.any(
+      (p) => p.bytes.isEmpty || p.bytes.length > 25 * 1024 * 1024,
+    )) {
       throw Exception('Each photo must be nonempty and at most 25 MB.');
     }
 
-    final mobile = usesNativeDetection ? await _detectOnAndroid(selected) : null;
+    final mobile = usesNativeDetection
+        ? await _detectOnAndroid(selected)
+        : null;
     if (_profileToken != token || currentUser?.userId != user.userId) {
       throw Exception('Your session changed. Please log in again.');
     }
-    final request = http.MultipartRequest('POST', Uri.parse('$baseUrl/api/scan'));
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/api/scan'),
+    );
     request.headers['Authorization'] = 'Bearer $token';
     if (mobile != null) {
       request.fields['mobile_detections'] = jsonEncode(mobile);
     }
     for (final photo in selected) {
-      request.files.add(http.MultipartFile.fromBytes(
-        'files', photo.bytes, filename: photo.filename,
-      ));
+      request.files.add(
+        http.MultipartFile.fromBytes(
+          'files',
+          photo.bytes,
+          filename: photo.filename,
+        ),
+      );
     }
     final response = await (() async {
       final client = http.Client();
@@ -421,17 +458,69 @@ class ApiClient {
     final detected = <String, double>{};
     for (final item in list) {
       final map = item as JsonMap;
-      detected[map['ingredient'].toString()] = (map['confidence'] as num).toDouble();
+      detected[map['ingredient'].toString()] = (map['confidence'] as num)
+          .toDouble();
     }
-    return detected;
+    final photoResults = data['photos'];
+
+    if (photoResults is! List) {
+      throw Exception('Missing scan history records.');
+    }
+
+    final historyIds = <int>[];
+
+    for (final item in photoResults) {
+      final map = item as JsonMap;
+      final id = map['history_id'];
+
+      if (id is! int || id <= 0) {
+        throw Exception('Invalid scan history record.');
+      }
+
+      historyIds.add(id);
+    }
+
+    if (historyIds.length != selected.length ||
+        historyIds.toSet().length != historyIds.length) {
+      throw Exception('Incomplete scan history records.');
+    }
+
+    return ScanResult(
+      ingredients: detected,
+      historyIds: List<int>.unmodifiable(historyIds),
+    );
   }
 
-  static Future<List<DishResult>> recommend(List<String> ingredients) async {
+  static Future<List<DishResult>> recommend(
+    List<String> ingredients, {
+    List<int> historyIds = const [],
+  }) async {
+    final saveToHistory = historyIds.isNotEmpty;
+    final token = _profileToken;
+
+    if (saveToHistory && (token == null || currentUser?.role != 'user')) {
+      throw Exception('Please log in again.');
+    }
+
+    final endpoint = saveToHistory
+        ? '/api/scan/recommendations'
+        : '/api/recommendations';
+
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      if (saveToHistory) 'Authorization': 'Bearer $token',
+    };
+
+    final body = <String, dynamic>{
+      'ingredients': ingredients,
+      if (saveToHistory) 'history_ids': historyIds,
+    };
+
     final response = await http
         .post(
-          Uri.parse('$baseUrl/api/recommendations'),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'ingredients': ingredients}),
+          Uri.parse('$baseUrl$endpoint'),
+          headers: headers,
+          body: jsonEncode(body),
         )
         .timeout(const Duration(seconds: 15));
 

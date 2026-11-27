@@ -1,0 +1,21 @@
+# Backend API
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+python-multipart==0.0.34
+python-dotenv==1.2.4
+
+# PostgreSQL
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+
+# Image validation
+pillow==13.0.0
+
+# Recommendation algorithm
+numpy==2.4.6
+scikit-learn==1.9.1
+scipy==1.17.1
+
+# CAPTCHA verification and HTTPS requests
+httpx==0.28.1
