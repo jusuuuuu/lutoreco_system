@@ -17,6 +17,8 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from PIL import Image, UnidentifiedImageError
 from sqlalchemy import func, or_, text
 from sqlalchemy.orm import Session
+from fastapi.responses import Response as ScanPhotoResponse
+from .scan_storage import ScanPhotoError, save_scan_photo
 
 from . import models, recommender, registration_security as security
 from .database import get_db
@@ -86,6 +88,54 @@ def _predict_desktop_photo(path):
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.get("/api/scan/photos/{history_id}")
+def get_scan_photo(
+    history_id: int,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, _ = identity
+    uid = account["user_id"]
+
+    if history_id <= 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Photograph not found."
+        )
+
+    photograph = db.execute(
+        text("""
+            SELECT p.image_bytes
+            FROM lutoreco.scan_photo p
+            JOIN lutoreco.history h
+                ON h.history_id = p.history_id
+            WHERE h.history_id = :history_id
+              AND h.user_id = :user_id
+        """),
+        {
+            "history_id": history_id,
+            "user_id": uid
+        }
+    ).scalar_one_or_none()
+
+    # Return the same response for unavailable photos
+    # and photos owned by another account.
+    if photograph is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Photograph not found."
+        )
+
+    return ScanPhotoResponse(
+        content=bytes(photograph),
+        media_type="image/jpeg",
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        }
+    )
 
 
 @app.post("/api/recommendations", response_model=list[DishResultOut])
@@ -300,6 +350,21 @@ def scan_photos(
             history = models.History(user_id=uid, scan_image=path.as_posix())
             db.add(history)
             db.flush()
+
+            # Archive the photograph using the same
+            # transaction as the scan history.
+            try:
+                save_scan_photo(
+                    db,
+                    history.history_id,
+                    path
+                )
+            except ScanPhotoError as error:
+                raise HTTPException(
+                    status_code=400,
+                    detail=str(error)
+                ) from error
+
             for name, conf in found.items():
                 ing = db.query(models.Ingredient).filter(
                     func.lower(models.Ingredient.ingredient_name) == name
@@ -331,6 +396,17 @@ def scan_photos(
             raise
         traceback.print_exc()
         raise HTTPException(500, "Scan could not be saved.") from error
+
+    else:
+        # PostgreSQL now contains the archived photos.
+        # Cloud mode no longer needs local originals.
+        # Preserve original files in desktop mode.
+        if not _server_yolo_enabled():
+            for path in created:
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    traceback.print_exc()
 
     return {
         "status": "success",
