@@ -282,8 +282,9 @@ class ApiClient {
     required String newPassword,
   }) async {
     final user = currentUser;
+    final token = _profileToken;
 
-    if (user == null) {
+    if (user == null || token == null || user.role != 'user') {
       throw Exception('Please log in again.');
     }
 
@@ -293,7 +294,10 @@ class ApiClient {
       response = await http
           .post(
             Uri.parse('$baseUrl/api/auth/change-password'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Content-Type': 'application/json',
+            },
             body: jsonEncode({
               'user_id': user.userId,
               'current_password': currentPassword,
@@ -309,8 +313,17 @@ class ApiClient {
       throw Exception('Cannot connect to the server.');
     }
 
+    if (_profileToken != token ||
+        currentUser?.userId != user.userId) {
+      throw Exception(
+        'Your session changed. Please log in again.',
+      );
+    }
+
     if (response.statusCode != 200) {
-      throw Exception(_extractError(response, 'Password change failed.'));
+      throw Exception(
+        _extractError(response, 'Password change failed.'),
+      );
     }
   }
 

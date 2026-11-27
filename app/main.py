@@ -11,7 +11,7 @@ from typing import Annotated, List, Literal, Optional
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
+from .production_security import configure_production
 from fastapi.openapi.utils import get_openapi
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from PIL import Image, UnidentifiedImageError
@@ -33,13 +33,7 @@ app.include_router(admin_security.router)
 app.include_router(profile_security.router)
 app.include_router(mobile_captcha_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+configure_production(app)
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "best.pt"
 
@@ -436,27 +430,21 @@ class LoginRequest(BaseModel):
 
 
 def _hash_password(password: str) -> str:
-    salt = secrets.token_hex(16)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000
-    ).hex()
-    return f"{salt}${digest}"
+    from .password_security import hash_password
+
+    return hash_password(password)
 
 
 def _verify_password(password: str, stored: str) -> bool:
-    if "$" not in stored:
-        return hmac.compare_digest(password, stored)
-    salt, expected = stored.split("$", 1)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000
-    ).hex()
-    return hmac.compare_digest(digest, expected)
+    from .password_security import verify_password
+
+    return verify_password(password, stored)
 
 
 class ChangePasswordRequest(BaseModel):
     user_id: int
-    current_password: str
-    new_password: str
+    current_password: str = Field(min_length=1, max_length=1024)
+    new_password: str = Field(min_length=1, max_length=64)
 
 
 def _validate_new_password(password: str) -> None:
@@ -558,8 +546,22 @@ def login_user(body: LoginRequest, db: Session = Depends(get_db)):
             or "user"
         )
 
+    from .password_security import needs_upgrade
+
+    password_upgraded = (
+        role in ("admin", "user")
+        and needs_upgrade(user.password)
+    )
+
+    if password_upgraded:
+        user.password = _hash_password(body.password)
+        db.flush()
+
     token = admin_security.issue_admin_token(db, user.user_id) if role == "admin" else None
     profile_token, preferred_meals = profile_security.issue_session(db, user.user_id) if role == "user" else (None, [])
+
+    if password_upgraded:
+        db.commit()
 
     return {
         "admin_token": token,
@@ -577,32 +579,115 @@ def login_user(body: LoginRequest, db: Session = Depends(get_db)):
 
 
 @app.post("/api/auth/change-password")
-def change_password(body: ChangePasswordRequest, db: Session = Depends(get_db)):
+def change_password(
+    body: ChangePasswordRequest,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, token = identity
+    uid = account["user_id"]
+
+    # Never authorize password changes using
+    # the client-supplied user ID alone.
+    if body.user_id != uid:
+        raise HTTPException(
+            403,
+            "You cannot change another account's password."
+        )
+
+    if account["locked"]:
+        raise HTTPException(
+            429,
+            "Too many incorrect passwords. Try again in 15 minutes."
+        )
+
     _validate_new_password(body.new_password)
 
-    user = (
-        db.query(models.User)
-        .filter(models.User.user_id == body.user_id)
-        .with_for_update()
-        .first()
+    if not _verify_password(
+        body.current_password,
+        account["password"]
+    ):
+        count = (
+            1 if account["lock_expired"]
+            else account["failed_attempts"] + 1
+        )
+
+        db.execute(
+            text("""
+                UPDATE lutoreco.profile_session
+                SET failed_attempts = :count,
+                    locked_until = CASE
+                        WHEN :count >= 5
+                        THEN now() + interval '15 minutes'
+                        ELSE NULL
+                    END
+                WHERE token_digest = :token
+            """),
+            {
+                "count": count,
+                "token": token
+            }
+        )
+
+        db.commit()
+
+        if count >= 5:
+            raise HTTPException(
+                429,
+                "Too many incorrect passwords. Try again in 15 minutes."
+            )
+
+        raise HTTPException(
+            401,
+            "Current password is incorrect."
+        )
+
+    # Reset the shared password verification counter.
+    db.execute(
+        text("""
+            UPDATE lutoreco.profile_session
+            SET failed_attempts = 0,
+                locked_until = NULL
+            WHERE token_digest = :token
+        """),
+        {"token": token}
     )
 
-    if not user or not _verify_password(body.current_password, user.password):
-        raise HTTPException(
-            status_code=401,
-            detail="Current password is incorrect."
-        )
-
     if body.current_password == body.new_password:
+        db.commit()
+
         raise HTTPException(
-            status_code=400,
-            detail="New password must be different from your current password.",
+            400,
+            "New password must be different from your current password."
         )
 
-    if user.role != "user" or user.is_banned:
-        raise HTTPException(403, "Use the administrator email verification flow or contact support.")
+    new_hash = _hash_password(body.new_password)
 
-    user.password = _hash_password(body.new_password)
+    db.execute(
+        text("""
+            UPDATE lutoreco.users
+            SET password = :password
+            WHERE user_id = :uid
+        """),
+        {
+            "password": new_hash,
+            "uid": uid
+        }
+    )
+
+    # Keep the current authenticated session active.
+    # Revoke all other sessions for this account.
+    db.execute(
+        text("""
+            DELETE FROM lutoreco.profile_session
+            WHERE user_id = :uid
+              AND token_digest <> :token
+        """),
+        {
+            "uid": uid,
+            "token": token
+        }
+    )
 
     db.commit()
 
