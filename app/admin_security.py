@@ -32,12 +32,22 @@ def digest(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def issue_admin_token(db, user_id):
+def issue_admin_token(db, user_id, idle_managed=False):
     token = secrets.token_urlsafe(32)
-    db.execute(text('DELETE FROM lutoreco.admin_session WHERE expires_at <= now()'))
-    db.execute(text('''INSERT INTO lutoreco.admin_session(token_digest,user_id,expires_at)
-        VALUES (:token,:uid,now()+interval '8 hours')'''),
-        {'token': digest(token), 'uid': user_id})
+    db.execute(text('DELETE FROM lutoreco.admin_session WHERE expires_at <= clock_timestamp()'))
+    db.execute(text('''INSERT INTO lutoreco.admin_session(token_digest,user_id,expires_at,idle_managed)
+        VALUES (
+                :token,
+                :uid,
+                clock_timestamp() + make_interval(secs => :seconds),
+                :managed
+            )'''),
+        {
+                'token': digest(token),
+                'uid': user_id,
+                'seconds': 3600 if idle_managed else 28800,
+                'managed': idle_managed
+            })
     db.commit()
     return token
 
@@ -48,7 +58,7 @@ def require_admin(credentials: HTTPAuthorizationCredentials | None = Depends(bea
         raise HTTPException(401, 'Please log in as an administrator.')
     row = db.execute(text('''SELECT u.user_id FROM lutoreco.admin_session s
         JOIN lutoreco.users u ON u.user_id=s.user_id
-        WHERE s.token_digest=:token AND s.expires_at>now()
+        WHERE s.token_digest=:token AND s.expires_at>clock_timestamp()
           AND u.role='admin' AND NOT u.is_banned'''),
         {'token': digest(credentials.credentials)}).scalar()
     if row is None:

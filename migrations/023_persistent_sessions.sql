@@ -1,0 +1,13 @@
+BEGIN;
+
+SET LOCAL lock_timeout = '5s';
+
+ALTER TABLE lutoreco.profile_session
+ADD COLUMN IF NOT EXISTS idle_managed
+BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE lutoreco.admin_session
+ADD COLUMN IF NOT EXISTS idle_managed
+BOOLEAN NOT NULL DEFAULT FALSE;
+
+COMMIT;

@@ -25,6 +25,7 @@ from .database import get_db
 from . import admin_security, profile_security, saved_activity
 from .mobile_captcha import router as mobile_captcha_router
 from .password_reset import router as password_reset_router
+from .session_activity import router as session_activity_router
 from .schemas import DishResultOut, RecommendRequest
 
 load_dotenv()
@@ -35,6 +36,7 @@ app.include_router(profile_security.router)
 app.include_router(saved_activity.router)
 app.include_router(mobile_captcha_router)
 app.include_router(password_reset_router)
+app.include_router(session_activity_router)
 
 configure_production(app)
 
@@ -430,6 +432,7 @@ class LoginRequest(BaseModel):
     identifier: str
     password: str
     captcha_token: str = ""
+    idle_managed: bool = False
 
 
 def _hash_password(password: str) -> str:
@@ -560,8 +563,8 @@ def login_user(body: LoginRequest, db: Session = Depends(get_db)):
         user.password = _hash_password(body.password)
         db.flush()
 
-    token = admin_security.issue_admin_token(db, user.user_id) if role == "admin" else None
-    profile_token, preferred_meals = profile_security.issue_session(db, user.user_id) if role == "user" else (None, [])
+    token = admin_security.issue_admin_token(db, user.user_id, body.idle_managed) if role == "admin" else None
+    profile_token, preferred_meals = profile_security.issue_session(db, user.user_id, body.idle_managed) if role == "user" else (None, [])
 
     if password_upgraded:
         db.commit()
