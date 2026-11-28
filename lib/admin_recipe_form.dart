@@ -146,11 +146,13 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
       enabled: !_busy,
       maxLines: lines,
       decoration: InputDecoration(
-        labelText: MediaQuery.sizeOf(context).width < 600 &&
+        labelText:
+            MediaQuery.sizeOf(context).width < 600 &&
                 title.startsWith('Cooking instructions')
             ? 'Cooking instructions'
             : title,
-        helperText: MediaQuery.sizeOf(context).width < 600 &&
+        helperText:
+            MediaQuery.sizeOf(context).width < 600 &&
                 title.startsWith('Cooking instructions')
             ? 'One step per line'
             : null,
@@ -164,6 +166,7 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final existing = widget.existing;
     final placeholder = Center(
       child: Icon(Icons.image_outlined, color: AppColors.primary, size: 42),

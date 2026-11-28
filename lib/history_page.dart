@@ -183,6 +183,7 @@ class HistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return ValueListenableBuilder<List<ScanRecord>>(
       valueListenable: ScanHistory.records,
       builder: (context, scans, _) {

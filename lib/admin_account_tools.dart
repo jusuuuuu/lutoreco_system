@@ -129,6 +129,7 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final verify = _challenge != null;
     return PopScope(
       canPop: !_busy,

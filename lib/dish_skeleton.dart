@@ -88,19 +88,16 @@ class _DishSkeletonGridState extends State<DishSkeletonGrid>
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         // Same rule as DishGrid in dish_card.dart
         final width = constraints.maxWidth;
         final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable =
-            MediaQuery.textScalerOf(context).scale(14) <= 17;
-        final twoColumns = compact
-            ? width >= 300 && readable
-            : width >= 360;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
+        final twoColumns = compact ? width >= 300 && readable : width >= 360;
 
-        final columns =
-            width >= 560 ? 3 : (twoColumns ? 2 : 1);
+        final columns = width >= 560 ? 3 : (twoColumns ? 2 : 1);
         final rows = <Widget>[];
 
         for (var i = 0; i < widget.count; i += columns) {

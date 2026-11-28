@@ -152,6 +152,7 @@ class _SessionGateState extends State<SessionGate> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return FutureBuilder<AuthUser?>(
       future: _restoration,
       builder: (context, snapshot) {

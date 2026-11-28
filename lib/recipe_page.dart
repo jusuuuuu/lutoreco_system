@@ -121,6 +121,7 @@ class RecipePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final dish = result.dish;
     final ingredients = dish.ingredientsRaw;
     final steps = dish.steps;

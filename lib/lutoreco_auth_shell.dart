@@ -19,10 +19,10 @@ class LutoRecoAuthShell extends StatelessWidget {
   static const Color _warmOrange = Color(0xFFB76B49);
 
   Color get _panelStart =>
-      AppColors.isDark ? const Color(0xFF653528) : _warmBrown;
+      AppColors.blendColors(_warmBrown, const Color(0xFF653528));
 
   Color get _panelEnd =>
-      AppColors.isDark ? const Color(0xFF8C4B35) : _warmOrange;
+      AppColors.blendColors(_warmOrange, const Color(0xFF8C4B35));
 
   // ============================================
   // LUTORECO LOGO
@@ -362,6 +362,7 @@ class LutoRecoAuthShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final desktop = MediaQuery.sizeOf(context).width >= 1000;
     final compact = MediaQuery.sizeOf(context).width < 600;
 

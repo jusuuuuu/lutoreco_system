@@ -88,14 +88,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: AppColors.darkMode,
-      builder: (context, dark, child) {
+    return AppThemeTransition(
+      builder: (context, dark) {
         return MaterialApp(
           navigatorKey: _navigatorKey,
           title: 'LutoReco',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.current,
+          themeAnimationDuration: Duration.zero,
 
           builder: (context, child) {
             final content = Listener(

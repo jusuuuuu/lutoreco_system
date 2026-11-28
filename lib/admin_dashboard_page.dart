@@ -253,9 +253,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: AppColors.isDark
-                ? const Color(0x19000000)
-                : const Color(0x0B593E32),
+            color: AppColors.blendColors(
+              const Color(0x0B593E32),
+              const Color(0x19000000),
+            ),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),

@@ -461,9 +461,16 @@ class UserHomeOverview extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
-            colors: AppColors.isDark
-                ? const [Color(0xFF713727), Color(0xFFA45D45)]
-                : const [Color(0xFF913F2B), Color(0xFFC77B58)],
+            colors: [
+              AppColors.blendColors(
+                const Color(0xFF913F2B),
+                const Color(0xFF713727),
+              ),
+              AppColors.blendColors(
+                const Color(0xFFC77B58),
+                const Color(0xFFA45D45),
+              ),
+            ],
           ),
         ),
         child: Stack(
@@ -599,7 +606,7 @@ class UserHomeOverview extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(
-              alpha: AppColors.isDark ? 0.08 : 0.035,
+              alpha: 0.035 + 0.045 * AppColors.transitionProgress,
             ),
             blurRadius: 12,
             offset: const Offset(0, 5),
@@ -667,12 +674,10 @@ class UserHomeOverview extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable =
-            MediaQuery.textScalerOf(context).scale(14) <= 17;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
 
         if (constraints.maxWidth >= 620 ||
-            (compact && readable &&
-                constraints.maxWidth >= 300)) {
+            (compact && readable && constraints.maxWidth >= 300)) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -702,14 +707,13 @@ class UserHomeOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _hero(MediaQuery.sizeOf(context).width < 600),
 
-        SizedBox(
-          height: MediaQuery.sizeOf(context).width < 600 ? 16 : 26,
-        ),
+        SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 16 : 26),
 
         Text(
           'Your kitchen overview',

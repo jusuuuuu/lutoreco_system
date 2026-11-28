@@ -425,6 +425,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return LutoRecoAuthShell(
       isRegistration: false,
       onSwitch: _openRegister,

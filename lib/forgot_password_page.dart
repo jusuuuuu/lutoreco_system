@@ -684,6 +684,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final compact = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(

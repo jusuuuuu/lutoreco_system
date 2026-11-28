@@ -107,6 +107,7 @@ class _DishCardState extends State<DishCard> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
@@ -169,6 +170,7 @@ class DishGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;

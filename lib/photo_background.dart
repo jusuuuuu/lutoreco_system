@@ -32,6 +32,7 @@ class PhotoBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -58,6 +59,7 @@ class _SoftCircles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final w = constraints.maxWidth;
