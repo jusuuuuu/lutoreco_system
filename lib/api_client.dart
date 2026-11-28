@@ -183,10 +183,67 @@ class ApiClient {
     profileRevision.value++;
   }
 
+  static Future<List<JsonMap>> _savedActivityRequest(
+    String method,
+    String path,
+  ) async {
+    final token = _profileToken;
+    final uid = currentUser?.userId;
+
+    if (token == null || uid == null || currentUser?.role != 'user') {
+      throw Exception('Please log in again.');
+    }
+
+    final client = http.Client();
+
+    try {
+      final request = http.Request(method, Uri.parse('$baseUrl$path'));
+
+      request.headers['Authorization'] = 'Bearer $token';
+
+      final response = await (() async => http.Response.fromStream(
+        await client.send(request),
+      ))().timeout(Duration(seconds: _cloudConnection ? 90 : 20));
+
+      if (_profileToken != token || currentUser?.userId != uid) {
+        throw Exception('Your session changed.');
+      }
+
+      if (response.statusCode != 200) {
+        throw Exception(
+          _extractError(response, 'Could not load saved activity.'),
+        );
+      }
+
+      final data = jsonDecode(utf8.decode(response.bodyBytes)) as List;
+
+      return data.map((item) => item as JsonMap).toList();
+    } finally {
+      client.close();
+    }
+  }
+
+  static Future<List<DishResult>> getFavorites() async =>
+      (await _savedActivityRequest(
+        'GET',
+        '/api/profile/favorites',
+      )).map(DishResult.fromJson).toList();
+
+  static Future<List<DishResult>> setFavorite(int id, bool save) async =>
+      (await _savedActivityRequest(
+        save ? 'PUT' : 'DELETE',
+        '/api/profile/favorites/$id',
+      )).map(DishResult.fromJson).toList();
+
+  static Future<List<JsonMap>> getScanHistory() =>
+      _savedActivityRequest('GET', '/api/profile/history');
+
+  static Future<List<JsonMap>> hideScan(int id) =>
+      _savedActivityRequest('DELETE', '/api/profile/history/$id');
+
   static String? _adminToken;
 
-  static bool get _cloudConnection =>
-      Uri.tryParse(baseUrl)?.scheme == 'https';
+  static bool get _cloudConnection => Uri.tryParse(baseUrl)?.scheme == 'https';
 
   static String get baseUrl {
     const fromBuild = String.fromEnvironment('API_URL');
@@ -316,17 +373,12 @@ class ApiClient {
       throw Exception('Cannot connect to the server.');
     }
 
-    if (_profileToken != token ||
-        currentUser?.userId != user.userId) {
-      throw Exception(
-        'Your session changed. Please log in again.',
-      );
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
     }
 
     if (response.statusCode != 200) {
-      throw Exception(
-        _extractError(response, 'Password change failed.'),
-      );
+      throw Exception(_extractError(response, 'Password change failed.'));
     }
   }
 

@@ -55,7 +55,8 @@ class _DashboardPageState extends State<DashboardPage> {
   void initState() {
     super.initState();
     ApiClient.profileRevision.addListener(_profileChanged);
-    Favorites.ingredients = _ingredients;
+    Favorites.refresh();
+    ScanHistory.refresh();
     _refreshRecommendations();
   }
 
@@ -104,6 +105,14 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _selectTab(int index) {
+    if (index == 2 || index == 3) {
+      ScanHistory.refresh();
+    }
+
+    if (index == 3) {
+      Favorites.refresh();
+    }
+
     setState(() {
       _selectedIndex = index;
     });
@@ -309,14 +318,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
       if (!mounted) return;
 
-      final count = detectedMap.length;
-      if (count > 0) {
-        final best = _topDishes.isNotEmpty ? _topDishes.first : null;
-        ScanHistory.add(
-          ingredients: detectedMap.keys.map((k) => k.toString()).toList(),
-          bestDishName: best?.dish.name,
-          bestScore: best?.score,
-        );
+      if (ApiClient.currentUser?.role == 'user') {
+        await ScanHistory.refresh();
       }
     } catch (e) {
       if (!mounted) return;
@@ -576,8 +579,8 @@ class _DashboardPageState extends State<DashboardPage> {
               _dragging
                   ? 'Let go to scan up to 10 photos'
                   : MediaQuery.sizeOf(context).width < 600
-                      ? 'Take a photo or choose up to 10 photos from your gallery.'
-                      : 'Point your camera, drag and drop, or upload up to 10 photos',
+                  ? 'Take a photo or choose up to 10 photos from your gallery.'
+                  : 'Point your camera, drag and drop, or upload up to 10 photos',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),

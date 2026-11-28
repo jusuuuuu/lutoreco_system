@@ -1,51 +1,27 @@
-import 'package:flutter/foundation.dart';
-
+import 'api_client.dart';
 import 'dish_data.dart';
+import 'saved_activity_store.dart';
 
-/// The user's saved dishes (the heart button).
-/// They are kept only while the app is open. Later, a groupmate can save and
-/// load them from the backend in the two places marked "BACKEND" below.
 class Favorites {
   Favorites._();
 
-  /// Names of the saved dishes, in the order they were saved.
-  static final ValueNotifier<List<String>> names = ValueNotifier<List<String>>(
-    [],
-  );
+  static final store = SavedActivityStore<DishResult>();
+  static final items = store.items;
 
-  /// The ingredients the user has right now. The dashboard keeps this
-  /// updated, for compatibility with the dashboard.
-  static List<String> ingredients = [];
+  static bool isSaved(int? id) =>
+      id != null && items.value.any((result) => result.dish.id == id);
 
-  static bool isSaved(String dishName) => names.value.contains(dishName);
+  static Future<void> refresh() => store.refresh(ApiClient.getFavorites);
 
-  static int get count => names.value.length;
+  static Future<void> toggle(DishResult result) async {
+    final id = result.dish.id;
 
-  // BACKEND: save or remove this dish for the logged-in user
-  static final Map<String, DishResult> _saved = {};
-
-  static void toggle(String dishName, {DishResult? result}) {
-    final list = List<String>.of(names.value);
-    if (list.contains(dishName)) {
-      list.remove(dishName);
-      _saved.remove(dishName);
-    } else {
-      if (result == null) return;
-      _saved[dishName] = result;
-      list.add(dishName);
+    if (id == null) {
+      throw Exception('This dish is unavailable.');
     }
-    names.value = list; // a new list, so the screens refresh
+
+    await store.change(() => ApiClient.setFavorite(id, !isSaved(id)));
   }
 
-  // BACKEND: load the user's saved dishes after login
-  static void clear() {
-    _saved.clear();
-    names.value = [];
-  }
-
-  /// The saved recipes retain their original ingredients and steps.
-  static List<DishResult> results() => [
-    for (final name in names.value)
-      if (_saved.containsKey(name)) _saved[name]!,
-  ];
+  static void clear() => store.clear();
 }

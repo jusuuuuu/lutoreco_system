@@ -5,6 +5,7 @@ import 'app_theme.dart';
 import 'profile_tools.dart';
 import 'change_password_page.dart';
 import 'favorites.dart';
+import 'dish_data.dart';
 import 'favorites_page.dart';
 import 'luto_logo.dart';
 import 'scan_history.dart';
@@ -18,6 +19,7 @@ class ProfilePage extends StatelessWidget {
   String get _email => ApiClient.currentUser?.email ?? 'Please log in again';
 
   void _openSaved(BuildContext context) {
+    Favorites.refresh();
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const FavoritesPage()),
@@ -134,14 +136,20 @@ class ProfilePage extends StatelessWidget {
               children: [
                 ValueListenableBuilder<List<ScanRecord>>(
                   valueListenable: ScanHistory.records,
-                  builder: (context, scans, _) =>
-                      _stat('${scans.length}', 'Scans'),
+                  builder: (context, scans, _) => _stat(
+                    ScanHistory.store.ready && !ScanHistory.store.failed
+                        ? '${scans.length}'
+                        : '—',
+                    'Scans',
+                  ),
                 ),
                 const SizedBox(width: 12),
-                ValueListenableBuilder<List<String>>(
-                  valueListenable: Favorites.names,
-                  builder: (context, names, _) => _stat(
-                    '${names.length}',
+                ValueListenableBuilder<List<DishResult>>(
+                  valueListenable: Favorites.items,
+                  builder: (context, dishes, _) => _stat(
+                    Favorites.store.ready && !Favorites.store.failed
+                        ? '${dishes.length}'
+                        : '—',
                     'Saved dishes',
                     onTap: () => _openSaved(context),
                   ),

@@ -19,17 +19,17 @@ class _DishCardState extends State<DishCard> {
   DishResult get result => widget.result;
 
   // Heart button: saved or not (the list is shared, see favorites.dart)
-  bool get _favorite => Favorites.isSaved(result.dish.name);
+  bool get _favorite => Favorites.isSaved(result.dish.id);
 
   @override
   void initState() {
     super.initState();
-    Favorites.names.addListener(_refresh);
+    Favorites.items.addListener(_refresh);
   }
 
   @override
   void dispose() {
-    Favorites.names.removeListener(_refresh);
+    Favorites.items.removeListener(_refresh);
     super.dispose();
   }
 
@@ -70,7 +70,24 @@ class _DishCardState extends State<DishCard> {
               elevation: 1,
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: () => Favorites.toggle(result.dish.name, result: result),
+                onTap: Favorites.store.busy
+                    ? null
+                    : () async {
+                        try {
+                          await Favorites.toggle(result);
+                        } catch (_) {
+                          if (!mounted) return;
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Could not update saved dishes. '
+                                'Open Saved dishes and retry.',
+                              ),
+                            ),
+                          );
+                        }
+                      },
                 child: SizedBox(
                   width: 34,
                   height: 34,
@@ -156,14 +173,10 @@ class DishGrid extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable =
-            MediaQuery.textScalerOf(context).scale(14) <= 17;
-        final twoColumns = compact
-            ? width >= 300 && readable
-            : width >= 360;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
+        final twoColumns = compact ? width >= 300 && readable : width >= 360;
 
-        final columns =
-            width >= 560 ? 3 : (twoColumns ? 2 : 1);
+        final columns = width >= 560 ? 3 : (twoColumns ? 2 : 1);
         final rows = <Widget>[];
 
         for (var i = 0; i < results.length; i += columns) {
