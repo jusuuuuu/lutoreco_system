@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'api_client.dart';
+import 'otp_resend_cooldown.dart';
 import 'app_theme.dart';
 import 'login_page.dart';
 import 'lutoreco_auth_shell.dart';
@@ -29,8 +30,13 @@ class _RegisterPageState extends State<RegisterPage> {
   final _otpController = TextEditingController();
   String? _challengeId;
 
+  late final OtpResendCooldown _resendCooldown = OtpResendCooldown(() {
+    if (mounted) setState(() {});
+  });
+
   @override
   void dispose() {
+    _resendCooldown.dispose();
     _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -162,7 +168,9 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Future<void> _sendCode() async {
-    if (_loading) return;
+    if (_loading || (_challengeId != null && _resendCooldown.active)) {
+      return;
+    }
     FocusScope.of(context).unfocus();
     setState(() => _loading = true);
     try {
@@ -176,6 +184,7 @@ class _RegisterPageState extends State<RegisterPage> {
         _challengeId = challenge;
         _otpController.clear();
       });
+      _resendCooldown.start();
       _showMessage('Verification code sent. Check your email.');
     } catch (e) {
       if (!mounted) return;
@@ -270,8 +279,8 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
         const SizedBox(height: 12),
         TextButton(
-          onPressed: _loading ? null : _sendCode,
-          child: const Text('Resend code (after 60 seconds)'),
+          onPressed: _loading || _resendCooldown.active ? null : _sendCode,
+          child: Text(_resendCooldown.label),
         ),
         TextButton(
           onPressed: _loading

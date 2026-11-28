@@ -20,7 +20,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.text("Let's cook"), findsOneWidget);
     expect(find.text('Create an account'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
@@ -36,7 +36,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);
@@ -50,7 +50,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);

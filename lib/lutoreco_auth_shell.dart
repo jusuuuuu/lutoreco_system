@@ -126,10 +126,7 @@ class LutoRecoAuthShell extends StatelessWidget {
   // LEFT BRANDING PANEL
   // ============================================
 
-  Widget _marketingPanel(
-    bool desktop, {
-    bool compact = false,
-  }) {
+  Widget _marketingPanel(bool desktop, {bool compact = false}) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -207,10 +204,7 @@ class LutoRecoAuthShell extends StatelessWidget {
                 else
                   SizedBox(height: compact ? 12 : 23),
 
-                if (!compact) ...[
-                  _heroBadge(),
-                  const SizedBox(height: 22),
-                ],
+                if (!compact) ...[_heroBadge(), const SizedBox(height: 22)],
 
                 Text(
                   isRegistration
@@ -324,7 +318,7 @@ class LutoRecoAuthShell extends StatelessWidget {
               const SizedBox(width: 10),
 
               Text(
-                isRegistration ? 'Create your account' : 'Welcome back',
+                isRegistration ? 'Create your account' : 'Sign in to LutoReco',
                 style: TextStyle(
                   color: AppColors.primary,
                   fontSize: 12,
@@ -347,10 +341,7 @@ class LutoRecoAuthShell extends StatelessWidget {
   // RIGHT FORM PANEL
   // ============================================
 
-  Widget _rightPanel(
-    bool desktop, {
-    bool compact = false,
-  }) {
+  Widget _rightPanel(bool desktop, {bool compact = false}) {
     final content = Padding(
       padding: EdgeInsets.symmetric(
         horizontal: desktop ? 38 : (compact ? 20 : 25),

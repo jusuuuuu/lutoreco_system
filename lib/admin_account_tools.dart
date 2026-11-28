@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'api_client.dart';
+import 'otp_resend_cooldown.dart';
 import 'app_theme.dart';
 
 Future<bool> showAdminPasswordChange(BuildContext context) async =>
@@ -26,6 +27,10 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
   final _otp = TextEditingController();
   final _hidden = [true, true, true];
   String? _challenge;
+
+  late final OtpResendCooldown _resendCooldown = OtpResendCooldown(() {
+    if (mounted) setState(() {});
+  });
   String? _error;
   bool _busy = false;
 
@@ -34,6 +39,7 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
     _current.dispose();
     _next.dispose();
     _confirm.dispose();
+    _resendCooldown.dispose();
     _otp.dispose();
     super.dispose();
   }
@@ -53,7 +59,9 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
   }
 
   Future<void> _submit({bool resend = false}) async {
-    if (_busy || (!resend && !(_form.currentState?.validate() ?? false))) {
+    if (_busy ||
+        (resend && _resendCooldown.active) ||
+        (!resend && !(_form.currentState?.validate() ?? false))) {
       return;
     }
     setState(() {
@@ -71,6 +79,8 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
           _challenge = challenge;
           _otp.clear();
         });
+
+        _resendCooldown.start();
       } else {
         await ApiClient.verifyAdminPassword(
           challengeId: _challenge!,
@@ -203,8 +213,10 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
                           : 'Enter the six-digit code.',
                     ),
                     TextButton(
-                      onPressed: _busy ? null : () => _submit(resend: true),
-                      child: const Text('Resend code (after 60 seconds)'),
+                      onPressed: _busy || _resendCooldown.active
+                          ? null
+                          : () => _submit(resend: true),
+                      child: Text(_resendCooldown.label),
                     ),
                   ],
                   if (_error != null) ...[

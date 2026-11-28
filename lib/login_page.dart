@@ -231,7 +231,7 @@ class _LoginPageState extends State<LoginPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Hello again 👋',
+            'Welcome! 👋',
             style: TextStyle(
               fontSize: 27,
               fontWeight: FontWeight.w800,
@@ -363,10 +363,7 @@ class _LoginPageState extends State<LoginPage> {
             Text(
               'Connecting securely. The cloud server may take '
               'a moment to wake up.',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.textSoft,
-              ),
+              style: TextStyle(fontSize: 12, color: AppColors.textSoft),
               textAlign: TextAlign.center,
             ),
           ],
