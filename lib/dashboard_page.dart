@@ -116,6 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
     ApiClient.logout();
     Favorites.clear();
+    ScanHistory.clear();
 
     Navigator.pushAndRemoveUntil(
       context,
@@ -572,7 +573,11 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             const SizedBox(height: 2),
             Text(
-              _dragging ? 'Let go to scan up to 10 photos' : 'Point your camera, drag and drop, or upload up to 10 photos',
+              _dragging
+                  ? 'Let go to scan up to 10 photos'
+                  : MediaQuery.sizeOf(context).width < 600
+                      ? 'Take a photo or choose up to 10 photos from your gallery.'
+                      : 'Point your camera, drag and drop, or upload up to 10 photos',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),
@@ -636,7 +641,11 @@ class _DashboardPageState extends State<DashboardPage> {
                 child: ElevatedButton.icon(
                   onPressed: _captureAndScan,
                   icon: const Icon(Icons.camera_alt, size: 18),
-                  label: const Text('Capture & Scan'),
+                  label: Text(
+                    MediaQuery.sizeOf(context).width < 600
+                        ? 'Scan now'
+                        : 'Capture & Scan',
+                  ),
                 ),
               ),
             ],
@@ -647,6 +656,8 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _photoPreview() {
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    final photoSize = compact ? 100.0 : 140.0;
     return DropTarget(
       onDragEntered: (_) => setState(() => _dragging = true),
       onDragExited: (_) => setState(() => _dragging = false),
@@ -669,7 +680,7 @@ class _DashboardPageState extends State<DashboardPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 140,
+              height: photoSize,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _pickedPhotos.length,
@@ -682,8 +693,8 @@ class _DashboardPageState extends State<DashboardPage> {
                         borderRadius: BorderRadius.circular(8),
                         child: Image.memory(
                           photo.bytes,
-                          width: 140,
-                          height: 140,
+                          width: photoSize,
+                          height: photoSize,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -718,7 +729,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             const SizedBox(height: 10),
             Text(
-              '${_pickedPhotos.length} of 10 photo${_pickedPhotos.length == 1 ? '' : 's'} uploaded',
+              '${_pickedPhotos.length} / 10 photos added',
               style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),
             if (_pickedPhotos.length < 10) ...[

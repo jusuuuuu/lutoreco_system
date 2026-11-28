@@ -146,7 +146,14 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
       enabled: !_busy,
       maxLines: lines,
       decoration: InputDecoration(
-        labelText: title,
+        labelText: MediaQuery.sizeOf(context).width < 600 &&
+                title.startsWith('Cooking instructions')
+            ? 'Cooking instructions'
+            : title,
+        helperText: MediaQuery.sizeOf(context).width < 600 &&
+                title.startsWith('Cooking instructions')
+            ? 'One step per line'
+            : null,
         alignLabelWithHint: lines > 1,
       ),
       validator: mandatory
@@ -172,7 +179,9 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
         child: SizedBox(
           width: 540,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(
+              MediaQuery.sizeOf(context).width < 600 ? 18 : 24,
+            ),
             child: Form(
               key: _form,
               child: Column(

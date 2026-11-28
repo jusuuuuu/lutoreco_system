@@ -185,6 +185,9 @@ class ApiClient {
 
   static String? _adminToken;
 
+  static bool get _cloudConnection =>
+      Uri.tryParse(baseUrl)?.scheme == 'https';
+
   static String get baseUrl {
     const fromBuild = String.fromEnvironment('API_URL');
     if (fromBuild.isNotEmpty) return fromBuild;
@@ -219,7 +222,7 @@ class ApiClient {
             'password': password,
           }),
         )
-        .timeout(const Duration(seconds: 45));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 45));
     if (response.statusCode != 200) {
       throw Exception(
         _extractError(response, 'Could not send verification code.'),
@@ -239,7 +242,7 @@ class ApiClient {
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode({'challenge_id': challengeId, 'otp': otp}),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
     if (response.statusCode != 200) {
       throw Exception(_extractError(response, 'Verification failed.'));
     }
@@ -260,7 +263,7 @@ class ApiClient {
             'captcha_token': captchaToken,
           }),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
 
     if (response.statusCode != 200) {
       throw Exception(
@@ -304,7 +307,7 @@ class ApiClient {
               'new_password': newPassword,
             }),
           )
-          .timeout(const Duration(seconds: 15));
+          .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
     } on TimeoutException {
       throw Exception(
         'Request timed out. Please try logging in to verify your password.',
@@ -535,7 +538,7 @@ class ApiClient {
           headers: headers,
           body: jsonEncode(body),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
 
     if (response.statusCode != 200) {
       throw Exception('Server error (${response.statusCode})');
@@ -582,7 +585,7 @@ class ApiClient {
       } finally {
         client.close();
       }
-    })().timeout(const Duration(seconds: 45));
+    })().timeout(Duration(seconds: _cloudConnection ? 90 : 45));
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception(_extractError(response, 'Admin request failed.'));
     }

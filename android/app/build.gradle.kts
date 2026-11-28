@@ -49,3 +49,15 @@ flutter {
 dependencies {
     implementation("com.google.ai.edge.litert:litert:2.3.0")
 }
+
+
+// LUTORECO_RELEASE_COMPATIBILITY_FIX
+// Preserve Android runtime libraries for evaluation builds.
+android {
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
+    }
+}

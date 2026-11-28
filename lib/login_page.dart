@@ -7,6 +7,8 @@ import 'captcha_checkbox.dart';
 import 'captcha_checkbox_android.dart';
 import 'app_theme.dart';
 import 'dashboard_page.dart';
+import 'scan_history.dart';
+import 'favorites.dart';
 import 'lutoreco_auth_shell.dart';
 import 'register_page.dart';
 
@@ -80,6 +82,8 @@ class _LoginPageState extends State<LoginPage> {
         captchaToken: token,
       );
       if (!mounted) return;
+      ScanHistory.clear();
+      Favorites.clear();
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (context) => user.role == 'admin'
@@ -354,6 +358,18 @@ class _LoginPageState extends State<LoginPage> {
                     ),
             ),
           ),
+          if (_loading) ...[
+            const SizedBox(height: 10),
+            Text(
+              'Connecting securely. The cloud server may take '
+              'a moment to wake up.',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.textSoft,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
           const SizedBox(height: 26),
           _sectionDivider(),
           const SizedBox(height: 17),
