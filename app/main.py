@@ -24,6 +24,7 @@ from . import models, recommender, registration_security as security
 from .database import get_db
 from . import admin_security, profile_security, saved_activity
 from .mobile_captcha import router as mobile_captcha_router
+from .password_reset import router as password_reset_router
 from .schemas import DishResultOut, RecommendRequest
 
 load_dotenv()
@@ -33,6 +34,7 @@ app.include_router(admin_security.router)
 app.include_router(profile_security.router)
 app.include_router(saved_activity.router)
 app.include_router(mobile_captcha_router)
+app.include_router(password_reset_router)
 
 configure_production(app)
 

@@ -36,14 +36,18 @@ class ProductionGuard:
 
         if path in {
             "/api/auth/register",
-            "/api/admin/password/request"
+            "/api/admin/password/request",
+            "/api/auth/password-reset/request"
         }:
             rules.extend([
                 ("email_minute", 30, 60),
                 ("email_daily", 200, 86400)
             ])
 
-        if path == "/api/auth/register/verify":
+        if path in {
+            "/api/auth/register/verify",
+            "/api/auth/password-reset/confirm"
+        }:
             rules.append(("otp_verify", 120, 60))
 
         if path == "/api/scan" and method == "POST":
