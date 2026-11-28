@@ -22,7 +22,7 @@ from .scan_storage import ScanPhotoError, save_scan_photo
 
 from . import models, recommender, registration_security as security
 from .database import get_db
-from . import admin_security, profile_security
+from . import admin_security, profile_security, saved_activity
 from .mobile_captcha import router as mobile_captcha_router
 from .schemas import DishResultOut, RecommendRequest
 
@@ -31,6 +31,7 @@ load_dotenv()
 app = FastAPI(title="LutoReco API")
 app.include_router(admin_security.router)
 app.include_router(profile_security.router)
+app.include_router(saved_activity.router)
 app.include_router(mobile_captcha_router)
 
 configure_production(app)
