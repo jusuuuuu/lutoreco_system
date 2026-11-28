@@ -123,9 +123,11 @@ class _DashboardPageState extends State<DashboardPage> {
 
     if (!mounted || !confirmed) return;
 
-    ApiClient.logout();
+    await ApiClient.logout();
     Favorites.clear();
     ScanHistory.clear();
+
+    if (!mounted) return;
 
     Navigator.pushAndRemoveUntil(
       context,

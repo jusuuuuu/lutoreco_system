@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'login_page.dart';
+import 'session_gate.dart';
 import 'luto_logo.dart';
 
 class LutoSplashPage extends StatefulWidget {
@@ -68,7 +68,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
       PageRouteBuilder<void>(
         transitionDuration: reducedMotion ? Duration.zero : _transitionDuration,
         pageBuilder: (_, animation, secondaryAnimation) {
-          return const LoginPage();
+          return const SessionGate();
         },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(opacity: animation, child: child);

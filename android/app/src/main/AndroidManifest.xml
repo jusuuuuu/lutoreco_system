@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:allowBackup="false"
         android:label="LutoReco"
         android:name="${applicationName}"
         android:icon="@mipmap/lutoreco_launcher"

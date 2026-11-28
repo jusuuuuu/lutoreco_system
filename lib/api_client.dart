@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'dish_data.dart';
+import 'session_activity.dart';
 
 typedef JsonMap = Map<String, dynamic>;
 
@@ -139,6 +140,33 @@ class AdminUserItem {
 
 class ApiClient {
   ApiClient._();
+
+  static final sessionExpired = ValueNotifier<int>(0);
+
+  static final sessionActivity = SessionActivity(
+    onExpired: () {
+      unawaited(logout());
+      sessionExpired.value++;
+    },
+  );
+
+  static Future<AuthUser?> restoreSession() async {
+    final data = await sessionActivity.restore(baseUrl);
+
+    if (data == null) return null;
+
+    final user = AuthUser.fromJson(data['user'] as JsonMap);
+
+    currentUser = user;
+
+    _adminToken = user.role == 'admin' ? sessionActivity.token : null;
+
+    _profileToken = user.role == 'user' ? sessionActivity.token : null;
+
+    _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+
+    return user;
+  }
 
   static AuthUser? currentUser;
   static String? _profileToken;
@@ -390,6 +418,7 @@ class ApiClient {
             'identifier': identifier.trim(),
             'password': password,
             'captcha_token': captchaToken,
+            'idle_managed': true,
           }),
         )
         .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
@@ -406,6 +435,24 @@ class ApiClient {
     _adminToken = data['admin_token'] as String?;
     _profileToken = data['profile_token'] as String?;
     _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+    final sessionToken = _adminToken ?? _profileToken;
+
+    if (sessionToken == null) {
+      await logout();
+      throw Exception('Authentication token missing.');
+    }
+
+    try {
+      await sessionActivity.begin(
+        baseUrl: baseUrl,
+        token: sessionToken,
+        role: user.role,
+      );
+    } catch (_) {
+      await logout();
+      rethrow;
+    }
+
     return user;
   }
 
@@ -454,14 +501,20 @@ class ApiClient {
     }
   }
 
-  static void logout() {
-    final token = _adminToken ?? _profileToken;
+  static Future<void> logout() async {
+    final token = _adminToken ?? _profileToken ?? sessionActivity.token;
     _adminToken = null;
     _profileToken = null;
     _preferredMeals = [];
     currentUser = null;
     if (token != null) {
       unawaited(_revokeAdminToken(token));
+    }
+
+    try {
+      await sessionActivity.clear(baseUrl);
+    } catch (_) {
+      debugPrint('Unable to clear secure session storage.');
     }
   }
 

@@ -193,7 +193,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       return;
     }
 
-    ApiClient.logout();
+    await ApiClient.logout();
+    if (!mounted) return;
 
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (context) => const LoginPage()),
@@ -468,12 +469,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       builder: (context, constraints) {
         const gap = 12.0;
         final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable =
-            MediaQuery.textScalerOf(context).scale(14) <= 17;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
 
-        final columns = constraints.maxWidth >= 350 ||
-                (compact && readable &&
-                    constraints.maxWidth >= 300)
+        final columns =
+            constraints.maxWidth >= 350 ||
+                (compact && readable && constraints.maxWidth >= 300)
             ? 2
             : 1;
         final cardWidth =
@@ -919,9 +919,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         const SizedBox(height: 16),
         if (MediaQuery.sizeOf(context).width < 600)
           InputDecorator(
-            decoration: const InputDecoration(
-              labelText: 'Recipe category',
-            ),
+            decoration: const InputDecoration(labelText: 'Recipe category'),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 isExpanded: true,
@@ -934,9 +932,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     DropdownMenuItem<String>(
                       value: category,
                       child: Text(
-                        category == 'All'
-                            ? 'All categories'
-                            : category,
+                        category == 'All' ? 'All categories' : category,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),
@@ -1472,7 +1468,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   Future<void> _changeAdminPassword() async {
     final changed = await showAdminPasswordChange(context);
     if (!mounted || !changed) return;
-    ApiClient.logout();
+    await ApiClient.logout();
+    if (!mounted) return;
     if (widget.onLogout != null) {
       widget.onLogout!();
       return;
