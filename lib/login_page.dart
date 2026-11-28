@@ -296,6 +296,9 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 20),
           _fieldLabel('Password'),
           TextFormField(
+            key: kIsWeb
+                ? ValueKey('login-password-$_hidePassword-$_captchaReset')
+                : null,
             controller: _passwordController,
             validator: _validatePassword,
             autovalidateMode: AutovalidateMode.onUserInteraction,
