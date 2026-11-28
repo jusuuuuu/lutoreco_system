@@ -11,6 +11,7 @@ import 'scan_history.dart';
 import 'favorites.dart';
 import 'lutoreco_auth_shell.dart';
 import 'register_page.dart';
+import 'forgot_password_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -135,8 +136,36 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  void _showForgotMessage() {
-    _showMessage('Password recovery is not connected yet.');
+  Future<void> _openForgotPassword() async {
+    if (_loading) return;
+
+    FocusScope.of(context).unfocus();
+
+    final identifier = _usernameController.text.trim();
+
+    final success = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => ForgotPasswordPage(
+          initialEmail: identifier.contains('@') ? identifier : '',
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _captchaToken = null;
+      _captchaReset++;
+    });
+
+    if (success == true) {
+      _passwordController.clear();
+
+      _showMessage(
+        'Password reset successfully. '
+        'Please log in using your new password.',
+      );
+    }
   }
 
   InputDecoration _inputDecoration({
@@ -287,7 +316,7 @@ class _LoginPageState extends State<LoginPage> {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: _showForgotMessage,
+              onPressed: _loading ? null : _openForgotPassword,
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
               ),

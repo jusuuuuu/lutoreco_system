@@ -264,6 +264,78 @@ class ApiClient {
     return fallback;
   }
 
+  static Future<JsonMap> _passwordResetPost(String path, JsonMap body) async {
+    final client = http.Client();
+
+    try {
+      final response = await client
+          .post(
+            Uri.parse('$baseUrl$path'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(Duration(seconds: _cloudConnection ? 90 : 45));
+
+      if (response.statusCode != 200) {
+        String message = 'Unable to complete password recovery.';
+
+        try {
+          final data = jsonDecode(utf8.decode(response.bodyBytes));
+
+          if (data is Map && data['detail'] is String) {
+            message = data['detail'] as String;
+          }
+        } catch (_) {}
+
+        throw Exception(message);
+      }
+
+      return jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    } on TimeoutException {
+      throw Exception(
+        'The server took too long to respond. '
+        'Please try again.',
+      );
+    } on http.ClientException {
+      throw Exception(
+        'Could not connect to the server. '
+        'Please check your connection.',
+      );
+    } finally {
+      client.close();
+    }
+  }
+
+  static Future<String> requestPasswordReset({required String email}) async {
+    final data = await _passwordResetPost('/api/auth/password-reset/request', {
+      'email': email.trim(),
+    });
+
+    final challenge = data['challenge_id'];
+
+    if (challenge is! String || challenge.isEmpty) {
+      throw Exception('Invalid server response.');
+    }
+
+    return challenge;
+  }
+
+  static Future<void> confirmPasswordReset({
+    required String challengeId,
+    required String otp,
+    required String newPassword,
+  }) async {
+    final data = await _passwordResetPost('/api/auth/password-reset/confirm', {
+      'challenge_id': challengeId,
+      'otp': otp,
+      'new_password': newPassword,
+    });
+
+    if (data['status'] != 'success') {
+      throw Exception('Password reset was not completed.');
+    }
+  }
+
   static Future<String> register({
     required String username,
     required String email,
