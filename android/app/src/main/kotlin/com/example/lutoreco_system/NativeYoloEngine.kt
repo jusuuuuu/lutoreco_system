@@ -35,7 +35,7 @@ class NativeYoloEngine(
         private const val OUTPUT_CHANNELS = 14
         private const val PREDICTIONS = 3549
 
-        private const val CONFIDENCE_THRESHOLD = 0.25f
+        private const val CONFIDENCE_THRESHOLD = 0.40f
         private const val IOU_THRESHOLD = 0.70f
         private const val MAX_DETECTIONS = 300
 

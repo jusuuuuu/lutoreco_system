@@ -557,7 +557,7 @@ class ApiClient {
         final detection = item as Map;
         final name = detection['name'] as String;
         final confidence = (detection['confidence'] as num).toDouble();
-        if (!confidence.isFinite || confidence <= 0.35 || confidence > 1) {
+        if (!confidence.isFinite || confidence <= 0.40 || confidence > 1) {
           continue;
         }
         if (confidence > (best[name] ?? 0.0)) {

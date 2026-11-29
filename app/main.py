@@ -78,7 +78,11 @@ def _predict_desktop_photo(path):
             for result in _server_model(
                 str(path),
                 imgsz=416,
-                conf=0.35
+                conf=0.40,
+                iou=0.70,
+                rect=False,
+                agnostic_nms=False,
+                max_det=300
             )
             for box in result.boxes
         ]
@@ -265,7 +269,7 @@ class MobileDetection(BaseModel):
         "chicken", "pork", "beef", "milkfish", "tilapia",
         "shrimp", "egg", "eggplant", "sayote", "mung beans"
     ]
-    confidence: float = Field(strict=True, gt=0.35, le=1.0, allow_inf_nan=False)
+    confidence: float = Field(strict=True, gt=0.40, le=1.0, allow_inf_nan=False)
 
 
 @app.post("/api/scan")
