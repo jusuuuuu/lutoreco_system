@@ -1556,7 +1556,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               borderRadius: BorderRadius.circular(13),
             ),
             alignment: Alignment.center,
-            child: const LutoLogo(size: 28, withCircle: false),
+            child: LutoLogo(
+              size: 28,
+              withCircle: false,
+              foreground: AppColors.onPrimary,
+            ),
           ),
           const SizedBox(width: 11),
           Expanded(
@@ -1781,10 +1785,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   child: Center(
                     child: Text(
                       initials,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ),

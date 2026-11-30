@@ -308,10 +308,10 @@ class LutoRecoAuthShell extends StatelessWidget {
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.restaurant_menu,
                   size: 16,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
               ),
 

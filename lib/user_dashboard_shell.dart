@@ -89,7 +89,11 @@ class UserDashboardShell extends StatelessWidget {
               color: AppColors.primary,
               borderRadius: BorderRadius.circular(13),
             ),
-            child: const LutoLogo(size: 28, withCircle: false),
+            child: LutoLogo(
+              size: 28,
+              withCircle: false,
+              foreground: AppColors.onPrimary,
+            ),
           ),
           const SizedBox(width: 11),
           Expanded(

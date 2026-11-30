@@ -5,14 +5,22 @@ import 'app_theme.dart';
 class LutoLogo extends StatelessWidget {
   final double size;
   final bool withCircle;
+  final Color? foreground;
 
-  const LutoLogo({super.key, this.size = 56, this.withCircle = true});
+  const LutoLogo({
+    super.key,
+    this.size = 56,
+    this.withCircle = true,
+    this.foreground,
+  });
 
   @override
   Widget build(BuildContext context) {
     Theme.of(context);
     final hat = CustomPaint(
-      painter: _ChefHatPainter(withCircle ? AppColors.onPrimary : Colors.white),
+      painter: _ChefHatPainter(
+        foreground ?? (withCircle ? AppColors.onPrimary : Colors.white),
+      ),
     );
 
     if (!withCircle) {

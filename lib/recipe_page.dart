@@ -93,10 +93,10 @@ class RecipePage extends StatelessWidget {
             ),
             child: Text(
               '$number',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: AppColors.onPrimary,
               ),
             ),
           ),

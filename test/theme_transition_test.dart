@@ -11,18 +11,62 @@ void main() {
     AppColors.setDark(false);
   });
 
-  test('original light and dark palettes are preserved', () {
+  test('warm kitchen and dark forest palettes are consistent', () {
     AppColors.setDark(false);
 
-    expect(AppColors.background, const Color(0xFFFAF4EE));
+    expect(AppColors.background, const Color(0xFFFAF1E6));
 
     expect(AppTheme.current.scaffoldBackgroundColor, AppColors.background);
 
     AppColors.setDark(true);
 
-    expect(AppColors.background, const Color(0xFF1C1715));
+    expect(AppColors.background, const Color(0xFF101C18));
 
     expect(AppTheme.current.scaffoldBackgroundColor, AppColors.background);
+  });
+
+  test('key text and action colors maintain contrast', () {
+    double contrast(Color a, Color b) {
+      final x = a.computeLuminance();
+      final y = b.computeLuminance();
+      return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
+    }
+
+    for (final dark in [false, true]) {
+      AppColors.setDark(dark);
+
+      expect(
+        contrast(AppColors.primary, AppColors.onPrimary),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(
+        contrast(AppColors.accent, AppColors.onAccent),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(
+        contrast(AppColors.text, AppColors.surface),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(
+        contrast(AppColors.textSoft, AppColors.background),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(
+        contrast(AppColors.textSoft, AppColors.surface),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(
+        contrast(AppColors.primary, AppColors.chip),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      expect(AppTheme.current.colorScheme.secondary, AppColors.accent);
+    }
   });
 
   testWidgets('custom palette and Flutter theme animate together', (
@@ -58,7 +102,7 @@ void main() {
 
     expect(AppColors.transitionProgress, 1.0);
 
-    expect(AppColors.background, const Color(0xFF1C1715));
+    expect(AppColors.background, const Color(0xFF101C18));
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -95,7 +139,7 @@ void main() {
 
     expect(AppColors.transitionProgress, 0.0);
 
-    expect(AppColors.background, const Color(0xFFFAF4EE));
+    expect(AppColors.background, const Color(0xFFFAF1E6));
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
