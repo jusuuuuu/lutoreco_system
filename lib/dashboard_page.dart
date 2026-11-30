@@ -548,8 +548,14 @@ class _DashboardPageState extends State<DashboardPage> {
         ],
       ),
       backgroundColor: AppColors.chip,
-      side: BorderSide.none,
+      labelStyle: TextStyle(
+        color: AppColors.text,
+        fontWeight: FontWeight.w600,
+        fontSize: 13,
+      ),
+      side: BorderSide(color: AppColors.primary.withValues(alpha: 0.18)),
       deleteIcon: const Icon(Icons.close, size: 16),
+      deleteIconColor: AppColors.textSoft,
       onPressed: sure ? null : () => _checkIngredient(item),
       onDeleted: () async {
         setState(() {
@@ -574,7 +580,19 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.search_off_rounded, color: AppColors.primary, size: 26),
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.accentSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              Icons.search_off_rounded,
+              color: AppColors.accent,
+              size: 24,
+            ),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -687,20 +705,34 @@ class _DashboardPageState extends State<DashboardPage> {
         padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
         decoration: BoxDecoration(
           color: _dragging ? AppColors.chip : AppColors.surface,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: AppColors.primary,
+            color: _dragging
+                ? AppColors.primary
+                : AppColors.primary.withValues(alpha: 0.55),
             width: _dragging ? 2.5 : 1.5,
           ),
         ),
         child: Column(
           children: [
-            Icon(
-              _dragging
-                  ? Icons.file_download_outlined
-                  : Icons.photo_camera_outlined,
-              size: 30,
-              color: AppColors.primary,
+            AnimatedContainer(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 180),
+              width: 60,
+              height: 60,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: _dragging ? AppColors.accentSoft : AppColors.chip,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                _dragging
+                    ? Icons.file_download_outlined
+                    : Icons.photo_camera_outlined,
+                size: 30,
+                color: _dragging ? AppColors.accent : AppColors.primary,
+              ),
             ),
             const SizedBox(height: 6),
             Text(
@@ -975,7 +1007,11 @@ class _DashboardPageState extends State<DashboardPage> {
                   children: [
                     Text(
                       'Detected ingredients',
-                      style: TextStyle(fontSize: 13, color: AppColors.textSoft),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                      ),
                     ),
                     _legendItem(true, 'Sure'),
                     _legendItem(false, 'Not sure'),
@@ -1015,8 +1051,14 @@ class _DashboardPageState extends State<DashboardPage> {
                     for (final item in _ingredients) _ingredientChip(item),
                     ActionChip(
                       label: const Text('+ Add'),
-                      backgroundColor: AppColors.surface,
-                      side: BorderSide(color: AppColors.primary),
+                      backgroundColor: AppColors.accentSoft,
+                      labelStyle: TextStyle(
+                        color: AppColors.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      side: BorderSide(
+                        color: AppColors.accent.withValues(alpha: 0.35),
+                      ),
                       onPressed: _addIngredient,
                     ),
                   ],
@@ -1032,7 +1074,11 @@ class _DashboardPageState extends State<DashboardPage> {
 
                 Text(
                   'Recommended dishes',
-                  style: TextStyle(fontSize: 13, color: AppColors.textSoft),
+                  style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.text,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 if (_loadingDishes)
@@ -1081,7 +1127,7 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: AppColors.primary),
+          Icon(icon, size: 20, color: AppColors.accent),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -1138,9 +1184,20 @@ class _DashboardPageState extends State<DashboardPage> {
               Text(
                 'Scan ingredients',
                 style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.6,
                   color: AppColors.text,
+                ),
+              ),
+              Text(
+                'Anong meron sa kusina?',
+                style: TextStyle(
+                  color: AppColors.accent,
+                  fontSize: 15,
+                  fontFamily: 'Georgia',
+                  fontFamilyFallback: const ['Noto Serif', 'serif'],
+                  fontStyle: FontStyle.italic,
                 ),
               ),
               const SizedBox(height: 2),

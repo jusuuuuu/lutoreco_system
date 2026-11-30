@@ -97,8 +97,16 @@ class UserDashboardShell extends StatelessWidget {
           ),
           const SizedBox(width: 11),
           Expanded(
-            child: Text(
-              'LutoReco',
+            child: Text.rich(
+              TextSpan(
+                text: 'Luto',
+                children: [
+                  TextSpan(
+                    text: 'Reco',
+                    style: TextStyle(color: AppColors.accent),
+                  ),
+                ],
+              ),
               style: TextStyle(
                 color: AppColors.text,
                 fontSize: 19,
@@ -467,40 +475,67 @@ class UserHomeOverview extends StatelessWidget {
             end: Alignment.centerRight,
             colors: [
               AppColors.blendColors(
-                const Color(0xFF913F2B),
-                const Color(0xFF713727),
+                const Color(0xFF354B29),
+                const Color(0xFF101C18),
               ),
               AppColors.blendColors(
-                const Color(0xFFC77B58),
-                const Color(0xFFA45D45),
+                const Color(0xFF526B30),
+                const Color(0xFF304C3B),
               ),
             ],
           ),
         ),
         child: Stack(
           children: [
-            Positioned(
-              top: -95,
-              right: -55,
-              child: Container(
-                width: 215,
-                height: 215,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      'assets/images/dishes/chicken_tinola.jpg',
+                      key: const ValueKey('dashboard-culinary-photo'),
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerRight,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, error, stack) =>
+                          const SizedBox.expand(),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            AppColors.blendColors(
+                              const Color(0xF02B4126),
+                              const Color(0xF0101C18),
+                            ),
+                            AppColors.blendColors(
+                              const Color(0xDA243A25),
+                              const Color(0xDA101C18),
+                            ),
+                            AppColors.blendColors(
+                              const Color(0xB51F3020),
+                              const Color(0xC0101C18),
+                            ),
+                          ],
+                          stops: const [0, 0.55, 1],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-
             Positioned(
-              bottom: -100,
-              right: 15,
-              child: Container(
-                width: 200,
-                height: 200,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.07),
-                  shape: BoxShape.circle,
+              top: 8,
+              right: 10,
+              child: IgnorePointer(
+                child: Icon(
+                  Icons.eco_outlined,
+                  size: compact ? 62 : 92,
+                  color: const Color(0x33FFD5B2),
                 ),
               ),
             ),
@@ -519,15 +554,18 @@ class UserHomeOverview extends StatelessWidget {
                         vertical: 9,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.17),
+                        color: const Color(0xFFFFE0C2),
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: const Text(
-                        '✦ SMART INGREDIENT SCAN',
+                        'Kumusta, Kusinero!',
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          fontSize: 12,
+                          fontFamily: 'Georgia',
+                          fontFamilyFallback: ['Noto Serif', 'serif'],
+                          fontStyle: FontStyle.italic,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF354B29),
                         ),
                       ),
                     ),
@@ -563,9 +601,10 @@ class UserHomeOverview extends StatelessWidget {
                   SizedBox(height: compact ? 14 : 24),
 
                   ElevatedButton.icon(
+                    key: const ValueKey('dashboard-scan-action'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: const Color(0xFF913F2B),
+                      backgroundColor: const Color(0xFFFFF9F2),
+                      foregroundColor: const Color(0xFF354B29),
                       elevation: 0,
                       minimumSize: const Size(0, 40),
                       shape: RoundedRectangleBorder(
@@ -621,7 +660,16 @@ class UserHomeOverview extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: iconColor, size: 22),
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: iconColor, size: 22),
+          ),
 
           const SizedBox(height: 12),
 
@@ -668,7 +716,7 @@ class UserHomeOverview extends StatelessWidget {
       ),
       _statCard(
         icon: Icons.menu_book_rounded,
-        iconColor: AppColors.medium,
+        iconColor: AppColors.accent,
         value: loading ? '—' : '$matchCount',
         title: 'Recipe matches',
         description: 'Matched dishes',
@@ -722,8 +770,9 @@ class UserHomeOverview extends StatelessWidget {
         Text(
           'Your kitchen overview',
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 19,
             fontWeight: FontWeight.w800,
+            letterSpacing: -0.4,
             color: AppColors.text,
           ),
         ),
