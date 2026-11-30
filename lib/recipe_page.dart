@@ -211,6 +211,43 @@ class RecipePage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (steps.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  Center(
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.restaurant_rounded,
+                          color: AppColors.accent,
+                          size: 24,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Kain tayo!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppColors.accent,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: 'Georgia',
+                            fontFamilyFallback: const ['Noto Serif', 'serif'],
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Enjoy your home-cooked meal.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppColors.textSoft,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
               ],
             ),
           ),

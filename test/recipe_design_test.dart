@@ -95,6 +95,21 @@ void main() {
         );
 
         expect(instruction, findsOneWidget);
+
+        final footer = find.text('Kain tayo!');
+
+        await tester.scrollUntilVisible(
+          footer,
+          120,
+          scrollable: find.byType(Scrollable).last,
+          maxScrolls: 50,
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(footer);
+        await tester.pumpAndSettle();
+
+        expect(footer, findsOneWidget);
+        expect(footer.hitTestable(), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.pumpWidget(const SizedBox.shrink());
