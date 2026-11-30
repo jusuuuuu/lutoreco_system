@@ -32,12 +32,22 @@ def digest(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def issue_admin_token(db, user_id):
+def issue_admin_token(db, user_id, idle_managed=False):
     token = secrets.token_urlsafe(32)
-    db.execute(text('DELETE FROM lutoreco.admin_session WHERE expires_at <= now()'))
-    db.execute(text('''INSERT INTO lutoreco.admin_session(token_digest,user_id,expires_at)
-        VALUES (:token,:uid,now()+interval '8 hours')'''),
-        {'token': digest(token), 'uid': user_id})
+    db.execute(text('DELETE FROM lutoreco.admin_session WHERE expires_at <= clock_timestamp()'))
+    db.execute(text('''INSERT INTO lutoreco.admin_session(token_digest,user_id,expires_at,idle_managed)
+        VALUES (
+                :token,
+                :uid,
+                clock_timestamp() + make_interval(secs => :seconds),
+                :managed
+            )'''),
+        {
+                'token': digest(token),
+                'uid': user_id,
+                'seconds': 3600 if idle_managed else 28800,
+                'managed': idle_managed
+            })
     db.commit()
     return token
 
@@ -48,7 +58,7 @@ def require_admin(credentials: HTTPAuthorizationCredentials | None = Depends(bea
         raise HTTPException(401, 'Please log in as an administrator.')
     row = db.execute(text('''SELECT u.user_id FROM lutoreco.admin_session s
         JOIN lutoreco.users u ON u.user_id=s.user_id
-        WHERE s.token_digest=:token AND s.expires_at>now()
+        WHERE s.token_digest=:token AND s.expires_at>clock_timestamp()
           AND u.role='admin' AND NOT u.is_banned'''),
         {'token': digest(credentials.credentials)}).scalar()
     if row is None:
@@ -79,10 +89,31 @@ def regular_target(db, user_id):
 @router.patch('/api/admin/users/{user_id}/ban', dependencies=[Depends(require_admin)])
 def ban_user(user_id: int, body: BanRequest, db: Session = Depends(get_db)):
     regular_target(db, user_id)
-    db.execute(text('UPDATE lutoreco.users SET is_banned=:b WHERE user_id=:uid'),
-               {'uid': user_id, 'b': body.banned})
+
+    db.execute(
+        text("""
+            UPDATE lutoreco.users
+            SET is_banned = :b
+            WHERE user_id = :uid
+        """),
+        {
+            "uid": user_id,
+            "b": body.banned
+        }
+    )
+
+    if body.banned:
+        db.execute(
+            text("""
+                DELETE FROM lutoreco.profile_session
+                WHERE user_id = :uid
+            """),
+            {"uid": user_id}
+        )
+
     db.commit()
-    return {'status': 'success'}
+
+    return {"status": "success"}
 
 
 @router.delete('/api/admin/users/{user_id}', dependencies=[Depends(require_admin)])
@@ -105,21 +136,17 @@ class AdminPasswordRequest(BaseModel):
 
 
 def send_password_mail(email, code):
-    message = EmailMessage()
-    message['From'] = security.setting('GMAIL_ADDRESS')
-    message['To'] = email
-    message['Subject'] = 'LutoReco administrator password verification'
-    message.set_content(f'Your administrator password change verification code is: {code}\n\n'
-                        'This code expires in 5 minutes. Do not share it.\n'
-                        'If you did not request a password change, ignore this email.')
-    try:
-        with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=15,
-                              context=ssl.create_default_context()) as smtp:
-            smtp.login(security.setting('GMAIL_ADDRESS'),
-                       security.setting('GMAIL_APP_PASSWORD').replace(' ', ''))
-            smtp.send_message(message)
-    except (OSError, smtplib.SMTPException):
-        raise HTTPException(503, 'Unable to send email. Please try again.')
+    from .email_delivery import send_email
+
+    send_email(
+        recipient=email,
+        subject="LutoReco administrator password verification",
+        content=(
+            f"Your administrator password change verification code is: {code}\n\n"
+            "This code expires in 5 minutes. Do not share it.\n"
+            "If you did not request a password change, ignore this email."
+        )
+    )
 
 
 def locked_admin(db, uid):

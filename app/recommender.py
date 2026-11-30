@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from . import models
 from .schemas import DishOut, DishResultOut
+from .ingredient_matching import canonical, matched_ingredients
 
 _ALIASES = {
     "bangus": "milkfish",
@@ -46,7 +47,7 @@ def _normalize_term(text: str) -> str:
     cleaned = re.sub(r"[^a-z\s]", " ", cleaned)
     tokens = [t for t in cleaned.split() if t not in _STOP_UNITS and len(t) > 1]
     phrase = " ".join(tokens).strip()
-    return _ALIASES.get(phrase, phrase)
+    return canonical(_ALIASES.get(phrase, phrase))
 
 
 def _build_dish_document(dish: models.Dish) -> str:
@@ -74,8 +75,9 @@ def _build_dish_document(dish: models.Dish) -> str:
 
 
 def recommend(db: Session, ingredients: list[str], history_id: int | None = None):
-    cleaned_inputs = [_normalize_term(i) for i in ingredients if i and i.strip()]
-    cleaned_inputs = [i for i in cleaned_inputs if i]
+    cleaned_inputs = sorted(
+        set(filter(None, map(canonical, ingredients)))
+    )
     if not cleaned_inputs:
         return []
 
@@ -87,37 +89,79 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
         .all()
     )
 
-    valid_dishes = [d for d in dishes if d.procedure]
-    if not valid_dishes:
+    candidates = []
+
+    for dish in dishes:
+        if not dish.procedure:
+            continue
+
+        matched = matched_ingredients(
+            dish,
+            have,
+        )
+
+        if matched:
+            candidates.append((dish, matched))
+
+    if not candidates:
         return []
 
-    corpus = [_build_dish_document(d) for d in valid_dishes]
+    corpus = [
+        _build_dish_document(dish)
+        + " "
+        + " ".join(sorted(matched))
+        for dish, matched in candidates
+    ]
 
     # Content-Based Filtering via TF-IDF + Cosine Similarity
     vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
-    tfidf_matrix = vectorizer.fit_transform(corpus)
-    query_vector = vectorizer.transform([" ".join(cleaned_inputs)])
-    similarities = cosine_similarity(query_vector, tfidf_matrix).flatten()
+    try:
+        tfidf_matrix = vectorizer.fit_transform(corpus)
+        query_vector = vectorizer.transform(
+            [" ".join(cleaned_inputs)]
+        )
+        similarities = cosine_similarity(
+            query_vector,
+            tfidf_matrix,
+        ).flatten()
 
-    max_sim = float(similarities.max())
-    if max_sim <= 0.0:
-        return []
+    except ValueError as error:
+        if "empty vocabulary" not in str(error):
+            raise
+
+        similarities = [0.0] * len(candidates)
 
     results: list[DishResultOut] = []
-    for dish, raw_sim in zip(valid_dishes, similarities):
-        raw_score = float(raw_sim)
-        if raw_score <= 0.0:
-            continue
+    for (dish, matched), raw_sim in zip(
+        candidates,
+        similarities,
+    ):
+        raw_score = max(
+            0.0,
+            min(1.0, float(raw_sim)),
+        )
 
         tracked_names = (
             [i.ingredient_name for i in dish.procedure.ingredients]
             if dish.procedure and dish.procedure.ingredients
             else ([dish.main_ingredient] if dish.main_ingredient else [])
         )
-        missing = [n for n in tracked_names if _normalize_term(n) not in have]
+        missing = [
+            name for name in tracked_names
+            if canonical(name) not in matched
+        ]
 
-        # Calibrate cosine similarity to an intuitive 0.0–1.0 match score while preserving exact ranking
-        calibrated_score = round(min(1.0, 0.5 * raw_score + 0.5 * (raw_score / max_sim)), 4)
+        # Coverage is the primary ranking factor.
+        # Cosine similarity ranks within each coverage level.
+        # Keep the score in the existing 0.0-1.0 range.
+        calibrated_score = round(
+            (
+                len(matched)
+                - 0.5
+                + 0.49 * raw_score
+            ) / len(have),
+            6,
+        )
 
         results.append(
             DishResultOut(
@@ -135,10 +179,17 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
                 ),
                 score=calibrated_score,
                 missing=missing,
+                matched_count=len(matched),
             )
         )
 
-    results.sort(key=lambda r: r.score, reverse=True)
+    results.sort(
+        key=lambda result: (
+            -result.matched_count,
+            -result.score,
+            result.dish.id,
+        )
+    )
 
     # Save top recommendations to history if history_id is provided
     if history_id is not None:

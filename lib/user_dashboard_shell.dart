@@ -452,7 +452,7 @@ class UserHomeOverview extends StatelessWidget {
   // HOME BANNER
   // ===================================================
 
-  Widget _hero() {
+  Widget _hero(bool compact) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(23),
       child: Container(
@@ -461,9 +461,16 @@ class UserHomeOverview extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
-            colors: AppColors.isDark
-                ? const [Color(0xFF713727), Color(0xFFA45D45)]
-                : const [Color(0xFF913F2B), Color(0xFFC77B58)],
+            colors: [
+              AppColors.blendColors(
+                const Color(0xFF913F2B),
+                const Color(0xFF713727),
+              ),
+              AppColors.blendColors(
+                const Color(0xFFC77B58),
+                const Color(0xFFA45D45),
+              ),
+            ],
           ),
         ),
         child: Stack(
@@ -495,7 +502,7 @@ class UserHomeOverview extends StatelessWidget {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(28),
+              padding: EdgeInsets.all(compact ? 18 : 28),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -522,20 +529,20 @@ class UserHomeOverview extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  SizedBox(height: compact ? 12 : 20),
 
-                  const Text(
+                  Text(
                     "What's in your kitchen?",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: compact ? 23 : 28,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -1,
                       height: 1.2,
                     ),
                   ),
 
-                  const SizedBox(height: 12),
+                  SizedBox(height: compact ? 7 : 12),
 
                   const Text(
                     'Take or upload a photo of your '
@@ -549,7 +556,7 @@ class UserHomeOverview extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 24),
+                  SizedBox(height: compact ? 14 : 24),
 
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
@@ -599,7 +606,7 @@ class UserHomeOverview extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(
-              alpha: AppColors.isDark ? 0.08 : 0.035,
+              alpha: 0.035 + 0.045 * AppColors.transitionProgress,
             ),
             blurRadius: 12,
             offset: const Offset(0, 5),
@@ -666,7 +673,11 @@ class UserHomeOverview extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth >= 620) {
+        final compact = MediaQuery.sizeOf(context).width < 600;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
+
+        if (constraints.maxWidth >= 620 ||
+            (compact && readable && constraints.maxWidth >= 300)) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -696,12 +707,13 @@ class UserHomeOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _hero(),
+        _hero(MediaQuery.sizeOf(context).width < 600),
 
-        const SizedBox(height: 26),
+        SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 16 : 26),
 
         Text(
           'Your kitchen overview',

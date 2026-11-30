@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,7 +27,14 @@ class AdminDashboardPage extends StatefulWidget {
   final VoidCallback? onThemeChanged;
   final VoidCallback? onLogout;
 
-  const AdminDashboardPage({super.key, this.onThemeChanged, this.onLogout});
+  final int? webSection;
+
+  const AdminDashboardPage({
+    super.key,
+    this.onThemeChanged,
+    this.onLogout,
+    this.webSection,
+  });
 
   @override
   State<AdminDashboardPage> createState() => _AdminDashboardPageState();
@@ -73,6 +82,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   @override
   void initState() {
     super.initState();
+
+    _selectedSection = _AdminSection.values[widget.webSection ?? 0];
+
     _greeting = _greetingFor(DateTime.now());
     _greetingTimer = Timer.periodic(const Duration(minutes: 1), (_) {
       if (!mounted) return;
@@ -157,7 +169,29 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     return 'Overview';
   }
 
-  void _changeSection(_AdminSection section, {bool fromDrawer = false}) {
+  @override
+  void didUpdateWidget(covariant AdminDashboardPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    final index = widget.webSection;
+
+    if (index != null && index != _selectedSection.index) {
+      _changeSection(_AdminSection.values[index], fromRouter: true);
+    }
+  }
+
+  void _changeSection(
+    _AdminSection section, {
+    bool fromDrawer = false,
+    bool fromRouter = false,
+  }) {
+    if (!fromRouter &&
+        AppNavigation.web?.selectSection('admin', section.index) == true) {
+      if (fromDrawer) Navigator.of(context).pop();
+
+      return;
+    }
+
     if (_selectedSection != section) {
       FocusManager.instance.primaryFocus?.unfocus();
 
@@ -193,7 +227,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       return;
     }
 
-    ApiClient.logout();
+    await ApiClient.logout();
+    if (!mounted) return;
+
+    if (AppNavigation.signOut()) return;
 
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (context) => const LoginPage()),
@@ -252,9 +289,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: AppColors.isDark
-                ? const Color(0x19000000)
-                : const Color(0x0B593E32),
+            color: AppColors.blendColors(
+              const Color(0x0B593E32),
+              const Color(0x19000000),
+            ),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -300,6 +338,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   // ===================================================
 
   Widget _overviewHero() {
+    final compact = MediaQuery.sizeOf(context).width < 600;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -343,7 +382,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(26),
+              padding: EdgeInsets.all(compact ? 18 : 26),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -366,11 +405,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 17),
-                  const Text(
+                  SizedBox(height: compact ? 10 : 17),
+                  Text(
                     'Your kitchen, organized.',
                     style: TextStyle(
-                      fontSize: 27,
+                      fontSize: compact ? 23 : 27,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.8,
                       color: Colors.white,
@@ -386,7 +425,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       color: Color(0xFFFFF0E8),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: compact ? 12 : 20),
                   ElevatedButton.icon(
                     onPressed: () => _changeSection(_AdminSection.recipes),
                     icon: const Icon(Icons.menu_book_outlined, size: 18),
@@ -466,9 +505,12 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 12.0;
-        final columns = constraints.maxWidth >= 800
-            ? 2
-            : constraints.maxWidth >= 350
+        final compact = MediaQuery.sizeOf(context).width < 600;
+        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
+
+        final columns =
+            constraints.maxWidth >= 350 ||
+                (compact && readable && constraints.maxWidth >= 300)
             ? 2
             : 1;
         final cardWidth =
@@ -492,7 +534,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               child: _statCard(
                 value: '${_counts['users'] ?? _users.length}',
                 label: 'Registered users',
-                description: 'Accounts in lutoreco.users',
+                description: MediaQuery.sizeOf(context).width < 600
+                    ? 'LutoReco accounts'
+                    : 'Accounts in lutoreco.users',
                 icon: Icons.people_outline_rounded,
               ),
             ),
@@ -748,6 +792,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Container(
+                  width: MediaQuery.sizeOf(context).width < 600
+                      ? double.infinity
+                      : null,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppColors.background,
@@ -788,7 +835,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       children: [
         _pageHeading(
           'Dashboard overview',
-          'Live summary of your LutoReco PostgreSQL database.',
+          MediaQuery.sizeOf(context).width < 600
+              ? 'Live summary of LutoReco activity.'
+              : 'Live summary of your LutoReco PostgreSQL database.',
           trailing: IconButton(
             tooltip: 'Refresh data',
             onPressed: _loadAllData,
@@ -881,7 +930,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           recipe.dishName.toLowerCase().contains(_searchQuery) ||
           recipe.category.toLowerCase().contains(_searchQuery);
       final matchesCategory =
-          _recipeCategory == 'All' || recipe.category == _recipeCategory;
+          !categories.contains(_recipeCategory) ||
+          _recipeCategory == 'All' ||
+          recipe.category == _recipeCategory;
       return matchesSearch && matchesCategory;
     }).toList();
 
@@ -890,7 +941,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       children: [
         _pageHeading(
           'Recipe management',
-          'Add, edit, or remove Filipino dishes in lutoreco.filipino_dish.',
+          MediaQuery.sizeOf(context).width < 600
+              ? 'Manage your Filipino recipe library.'
+              : 'Add, edit, or remove Filipino dishes in lutoreco.filipino_dish.',
           trailing: ElevatedButton.icon(
             style: ElevatedButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => _openRecipeForm(),
@@ -901,20 +954,50 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         const SizedBox(height: 22),
         _searchField('Search recipes...'),
         const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final category in categories)
-              ChoiceChip(
-                label: Text(category),
-                selected: _recipeCategory == category,
-                onSelected: (_) {
-                  setState(() => _recipeCategory = category);
+        if (MediaQuery.sizeOf(context).width < 600)
+          InputDecorator(
+            decoration: const InputDecoration(labelText: 'Recipe category'),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                isExpanded: true,
+                value: categories.contains(_recipeCategory)
+                    ? _recipeCategory
+                    : 'All',
+                dropdownColor: AppColors.surface,
+                items: [
+                  for (final category in categories)
+                    DropdownMenuItem<String>(
+                      value: category,
+                      child: Text(
+                        category == 'All' ? 'All categories' : category,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => _recipeCategory = value);
+                  }
                 },
               ),
-          ],
-        ),
+            ),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final category in categories)
+                ChoiceChip(
+                  label: Text(category),
+                  selected: _recipeCategory == category,
+                  onSelected: (_) {
+                    setState(() => _recipeCategory = category);
+                  },
+                ),
+            ],
+          ),
         const SizedBox(height: 18),
         _panel(
           child: Column(
@@ -1422,11 +1505,14 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   Future<void> _changeAdminPassword() async {
     final changed = await showAdminPasswordChange(context);
     if (!mounted || !changed) return;
-    ApiClient.logout();
+    await ApiClient.logout();
+    if (!mounted) return;
     if (widget.onLogout != null) {
       widget.onLogout!();
       return;
     }
+    if (AppNavigation.signOut()) return;
+
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const LoginPage()),
       (route) => false,
@@ -1673,6 +1759,14 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             onPressed: _toggleTheme,
           ),
           const SizedBox(width: 9),
+          if (!desktop) ...[
+            _headerIcon(
+              icon: Icons.logout_rounded,
+              tooltip: 'Logout',
+              onPressed: _logout,
+            ),
+            const SizedBox(width: 9),
+          ],
           Tooltip(
             message: 'Admin settings',
             child: Material(

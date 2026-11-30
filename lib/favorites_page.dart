@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'saved_activity_status.dart';
 import 'dish_card.dart';
 import 'dish_data.dart';
 import 'favorites.dart';
@@ -78,15 +79,23 @@ class FavoritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Saved dishes')),
       body: PhotoBackground(
         imagePath: AppImages.dashboardBackground,
         // Rebuilds when a heart is tapped, so a removed dish disappears
-        child: ValueListenableBuilder<List<String>>(
-          valueListenable: Favorites.names,
-          builder: (context, names, _) {
-            final results = Favorites.results();
+        child: ValueListenableBuilder<List<DishResult>>(
+          valueListenable: Favorites.items,
+          builder: (context, results, _) {
+            if (!Favorites.store.ready || Favorites.store.failed) {
+              return SavedActivityStatus(
+                failed: Favorites.store.failed && !Favorites.store.busy,
+                onRetry: () {
+                  Favorites.refresh();
+                },
+              );
+            }
             if (results.isEmpty) return _empty(context);
             return _list(results);
           },

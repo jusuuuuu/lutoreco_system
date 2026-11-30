@@ -52,7 +52,9 @@ class DishResult {
   final double score;
   final List<String> missing;
 
-  DishResult(this.dish, this.score, this.missing);
+  final int matchedCount;
+
+  DishResult(this.dish, this.score, this.missing, {this.matchedCount = 0});
 
   // Builds a DishResult from one item of the backend's list
   factory DishResult.fromJson(Map<String, dynamic> json) {
@@ -60,6 +62,7 @@ class DishResult {
       Dish.fromJson(json['dish'] as Map<String, dynamic>),
       (json['score'] as num).toDouble(),
       List<String>.from(json['missing'] ?? []),
+      matchedCount: (json['matched_count'] as num?)?.toInt() ?? 0,
     );
   }
 }

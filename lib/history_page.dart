@@ -1,6 +1,9 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'saved_activity_status.dart';
 import 'results_page.dart';
 import 'scan_history.dart';
 
@@ -21,7 +24,7 @@ class HistoryPage extends StatelessWidget {
     );
   }
 
-  Widget _scanCard(BuildContext context, ScanRecord record, int index) {
+  Widget _scanCard(BuildContext context, ScanRecord record) {
     final bestName = record.bestDishName;
 
     return Padding(
@@ -70,9 +73,25 @@ class HistoryPage extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Delete',
+                    tooltip: 'Remove from history',
                     icon: Icon(Icons.delete_outline, color: AppColors.textSoft),
-                    onPressed: () => ScanHistory.removeAt(index),
+                    onPressed: ScanHistory.store.busy
+                        ? null
+                        : () async {
+                            try {
+                              await ScanHistory.remove(record);
+                            } catch (_) {
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Could not remove scan. Please retry.',
+                                  ),
+                                ),
+                              );
+                            }
+                          },
                   ),
                 ],
               ),
@@ -105,16 +124,20 @@ class HistoryPage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ResultsPage(
-                          ingredients: List.of(record.ingredients),
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: record.ingredients.isEmpty
+                      ? null
+                      : () {
+                          AppNavigation.push<void>(
+                            context,
+                            'history-recommendations',
+                            (settings) => MaterialPageRoute<void>(
+                              settings: settings,
+                              builder: (context) => ResultsPage(
+                                ingredients: List.of(record.ingredients),
+                              ),
+                            ),
+                          );
+                        },
                   child: const Text('See dishes'),
                 ),
               ),
@@ -164,9 +187,19 @@ class HistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return ValueListenableBuilder<List<ScanRecord>>(
       valueListenable: ScanHistory.records,
       builder: (context, scans, _) {
+        if (!ScanHistory.store.ready || ScanHistory.store.failed) {
+          return SavedActivityStatus(
+            failed: ScanHistory.store.failed && !ScanHistory.store.busy,
+            onRetry: () {
+              ScanHistory.refresh();
+            },
+          );
+        }
+
         if (scans.isEmpty) return _emptyState();
 
         return Center(
@@ -190,7 +223,7 @@ class HistoryPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 for (var i = 0; i < scans.length; i++)
-                  _scanCard(context, scans[i], i),
+                  _scanCard(context, scans[i]),
               ],
             ),
           ),

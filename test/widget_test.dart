@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:lutoreco_system/main.dart';
 
 void main() {
+  setUp(() {
+    FlutterSecureStorage.setMockInitialValues(<String, String>{});
+  });
+
   Future<void> setScreenSize(WidgetTester tester, Size size) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = size;
@@ -20,7 +25,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.text("Let's cook"), findsOneWidget);
     expect(find.text('Create an account'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
@@ -36,7 +41,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);
@@ -50,7 +55,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello again 👋'), findsOneWidget);
+    expect(find.text('Welcome! 👋'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);

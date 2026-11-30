@@ -2,9 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'dish_data.dart';
+import 'session_activity.dart';
+import 'web_yolo_stub.dart'
+    if (dart.library.js_interop) 'web_yolo_engine.dart'
+    as web_yolo;
 
 typedef JsonMap = Map<String, dynamic>;
 
@@ -13,6 +18,13 @@ class PickedPhoto {
   final String filename;
 
   const PickedPhoto({required this.bytes, required this.filename});
+}
+
+class ScanResult {
+  final Map<String, double> ingredients;
+  final List<int> historyIds;
+
+  const ScanResult({required this.ingredients, required this.historyIds});
 }
 
 class AuthUser {
@@ -132,6 +144,33 @@ class AdminUserItem {
 class ApiClient {
   ApiClient._();
 
+  static final sessionExpired = ValueNotifier<int>(0);
+
+  static final sessionActivity = SessionActivity(
+    onExpired: () {
+      unawaited(logout());
+      sessionExpired.value++;
+    },
+  );
+
+  static Future<AuthUser?> restoreSession() async {
+    final data = await sessionActivity.restore(baseUrl);
+
+    if (data == null) return null;
+
+    final user = AuthUser.fromJson(data['user'] as JsonMap);
+
+    currentUser = user;
+
+    _adminToken = user.role == 'admin' ? sessionActivity.token : null;
+
+    _profileToken = user.role == 'user' ? sessionActivity.token : null;
+
+    _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+
+    return user;
+  }
+
   static AuthUser? currentUser;
   static String? _profileToken;
   static List<String> _preferredMeals = [];
@@ -175,7 +214,67 @@ class ApiClient {
     profileRevision.value++;
   }
 
+  static Future<List<JsonMap>> _savedActivityRequest(
+    String method,
+    String path,
+  ) async {
+    final token = _profileToken;
+    final uid = currentUser?.userId;
+
+    if (token == null || uid == null || currentUser?.role != 'user') {
+      throw Exception('Please log in again.');
+    }
+
+    final client = http.Client();
+
+    try {
+      final request = http.Request(method, Uri.parse('$baseUrl$path'));
+
+      request.headers['Authorization'] = 'Bearer $token';
+
+      final response = await (() async => http.Response.fromStream(
+        await client.send(request),
+      ))().timeout(Duration(seconds: _cloudConnection ? 90 : 20));
+
+      if (_profileToken != token || currentUser?.userId != uid) {
+        throw Exception('Your session changed.');
+      }
+
+      if (response.statusCode != 200) {
+        throw Exception(
+          _extractError(response, 'Could not load saved activity.'),
+        );
+      }
+
+      final data = jsonDecode(utf8.decode(response.bodyBytes)) as List;
+
+      return data.map((item) => item as JsonMap).toList();
+    } finally {
+      client.close();
+    }
+  }
+
+  static Future<List<DishResult>> getFavorites() async =>
+      (await _savedActivityRequest(
+        'GET',
+        '/api/profile/favorites',
+      )).map(DishResult.fromJson).toList();
+
+  static Future<List<DishResult>> setFavorite(int id, bool save) async =>
+      (await _savedActivityRequest(
+        save ? 'PUT' : 'DELETE',
+        '/api/profile/favorites/$id',
+      )).map(DishResult.fromJson).toList();
+
+  static Future<List<JsonMap>> getScanHistory() =>
+      _savedActivityRequest('GET', '/api/profile/history');
+
+  static Future<List<JsonMap>> hideScan(int id) =>
+      _savedActivityRequest('DELETE', '/api/profile/history/$id');
+
   static String? _adminToken;
+
+  static bool get _cloudConnection => Uri.tryParse(baseUrl)?.scheme == 'https';
 
   static String get baseUrl {
     const fromBuild = String.fromEnvironment('API_URL');
@@ -196,6 +295,78 @@ class ApiClient {
     return fallback;
   }
 
+  static Future<JsonMap> _passwordResetPost(String path, JsonMap body) async {
+    final client = http.Client();
+
+    try {
+      final response = await client
+          .post(
+            Uri.parse('$baseUrl$path'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(Duration(seconds: _cloudConnection ? 90 : 45));
+
+      if (response.statusCode != 200) {
+        String message = 'Unable to complete password recovery.';
+
+        try {
+          final data = jsonDecode(utf8.decode(response.bodyBytes));
+
+          if (data is Map && data['detail'] is String) {
+            message = data['detail'] as String;
+          }
+        } catch (_) {}
+
+        throw Exception(message);
+      }
+
+      return jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
+    } on TimeoutException {
+      throw Exception(
+        'The server took too long to respond. '
+        'Please try again.',
+      );
+    } on http.ClientException {
+      throw Exception(
+        'Could not connect to the server. '
+        'Please check your connection.',
+      );
+    } finally {
+      client.close();
+    }
+  }
+
+  static Future<String> requestPasswordReset({required String email}) async {
+    final data = await _passwordResetPost('/api/auth/password-reset/request', {
+      'email': email.trim(),
+    });
+
+    final challenge = data['challenge_id'];
+
+    if (challenge is! String || challenge.isEmpty) {
+      throw Exception('Invalid server response.');
+    }
+
+    return challenge;
+  }
+
+  static Future<void> confirmPasswordReset({
+    required String challengeId,
+    required String otp,
+    required String newPassword,
+  }) async {
+    final data = await _passwordResetPost('/api/auth/password-reset/confirm', {
+      'challenge_id': challengeId,
+      'otp': otp,
+      'new_password': newPassword,
+    });
+
+    if (data['status'] != 'success') {
+      throw Exception('Password reset was not completed.');
+    }
+  }
+
   static Future<String> register({
     required String username,
     required String email,
@@ -211,7 +382,7 @@ class ApiClient {
             'password': password,
           }),
         )
-        .timeout(const Duration(seconds: 45));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 45));
     if (response.statusCode != 200) {
       throw Exception(
         _extractError(response, 'Could not send verification code.'),
@@ -231,7 +402,7 @@ class ApiClient {
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode({'challenge_id': challengeId, 'otp': otp}),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
     if (response.statusCode != 200) {
       throw Exception(_extractError(response, 'Verification failed.'));
     }
@@ -250,9 +421,10 @@ class ApiClient {
             'identifier': identifier.trim(),
             'password': password,
             'captcha_token': captchaToken,
+            'idle_managed': true,
           }),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
 
     if (response.statusCode != 200) {
       throw Exception(
@@ -266,6 +438,24 @@ class ApiClient {
     _adminToken = data['admin_token'] as String?;
     _profileToken = data['profile_token'] as String?;
     _preferredMeals = List<String>.from(data['preferred_meals'] ?? []);
+    final sessionToken = _adminToken ?? _profileToken;
+
+    if (sessionToken == null) {
+      await logout();
+      throw Exception('Authentication token missing.');
+    }
+
+    try {
+      await sessionActivity.begin(
+        baseUrl: baseUrl,
+        token: sessionToken,
+        role: user.role,
+      );
+    } catch (_) {
+      await logout();
+      rethrow;
+    }
+
     return user;
   }
 
@@ -274,8 +464,9 @@ class ApiClient {
     required String newPassword,
   }) async {
     final user = currentUser;
+    final token = _profileToken;
 
-    if (user == null) {
+    if (user == null || token == null || user.role != 'user') {
       throw Exception('Please log in again.');
     }
 
@@ -285,14 +476,17 @@ class ApiClient {
       response = await http
           .post(
             Uri.parse('$baseUrl/api/auth/change-password'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Content-Type': 'application/json',
+            },
             body: jsonEncode({
               'user_id': user.userId,
               'current_password': currentPassword,
               'new_password': newPassword,
             }),
           )
-          .timeout(const Duration(seconds: 15));
+          .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
     } on TimeoutException {
       throw Exception(
         'Request timed out. Please try logging in to verify your password.',
@@ -301,19 +495,29 @@ class ApiClient {
       throw Exception('Cannot connect to the server.');
     }
 
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
+
     if (response.statusCode != 200) {
       throw Exception(_extractError(response, 'Password change failed.'));
     }
   }
 
-  static void logout() {
-    final token = _adminToken ?? _profileToken;
+  static Future<void> logout() async {
+    final token = _adminToken ?? _profileToken ?? sessionActivity.token;
     _adminToken = null;
     _profileToken = null;
     _preferredMeals = [];
     currentUser = null;
     if (token != null) {
       unawaited(_revokeAdminToken(token));
+    }
+
+    try {
+      await sessionActivity.clear(baseUrl);
+    } catch (_) {
+      debugPrint('Unable to clear secure session storage.');
     }
   }
 
@@ -330,17 +534,101 @@ class ApiClient {
     }
   }
 
+  static bool get usesNativeDetection =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  static const MethodChannel _nativeYolo = MethodChannel(
+    'lutoreco/native_yolo',
+  );
+
+  static Future<List<List<JsonMap>>> _detectOnAndroid(
+    List<PickedPhoto> photos,
+  ) async {
+    final all = <List<JsonMap>>[];
+    for (final photo in photos) {
+      final result = await _nativeYolo.invokeMapMethod<String, dynamic>(
+        'detectImage',
+        {'imageBytes': photo.bytes},
+      );
+      if (result == null ||
+          result['success'] != true ||
+          result['detections'] is! List) {
+        throw StateError('Native ingredient detection failed.');
+      }
+      final best = <String, double>{};
+      for (final item in result['detections'] as List) {
+        final detection = item as Map;
+        final name = detection['name'] as String;
+        final confidence = (detection['confidence'] as num).toDouble();
+        if (!confidence.isFinite || confidence <= 0.40 || confidence > 1) {
+          continue;
+        }
+        if (confidence > (best[name] ?? 0.0)) {
+          best[name] = confidence;
+        }
+      }
+      all.add(
+        best.entries
+            .map(
+              (e) => <String, dynamic>{
+                'ingredient': e.key,
+                'confidence': e.value,
+              },
+            )
+            .toList(),
+      );
+    }
+    return all;
+  }
+
   static Future<dynamic> scanPhotos({
     required List<PickedPhoto> photos,
     int? userId,
   }) async {
-    final effectiveUserId = userId ?? currentUser?.userId ?? 1;
+    final result = await scanPhotosWithHistory(photos: photos, userId: userId);
+
+    return result.ingredients;
+  }
+
+  static Future<ScanResult> scanPhotosWithHistory({
+    required List<PickedPhoto> photos,
+    int? userId,
+  }) async {
+    final user = currentUser;
+    final token = _profileToken;
+    if (user == null ||
+        token == null ||
+        user.role != 'user' ||
+        (userId != null && userId != user.userId)) {
+      throw Exception('Please log in again.');
+    }
+    final selected = List<PickedPhoto>.of(photos);
+    if (selected.isEmpty || selected.length > 10) {
+      throw Exception('Choose between 1 and 10 photos.');
+    }
+    if (selected.any(
+      (p) => p.bytes.isEmpty || p.bytes.length > 25 * 1024 * 1024,
+    )) {
+      throw Exception('Each photo must be nonempty and at most 25 MB.');
+    }
+
+    final mobile = kIsWeb
+        ? await web_yolo.detectWebPhotos(selected.map((photo) => photo.bytes))
+        : usesNativeDetection
+        ? await _detectOnAndroid(selected)
+        : null;
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
     final request = http.MultipartRequest(
       'POST',
-      Uri.parse('$baseUrl/api/scan?user_id=$effectiveUserId'),
+      Uri.parse('$baseUrl/api/scan'),
     );
-
-    for (final photo in photos) {
+    request.headers['Authorization'] = 'Bearer $token';
+    if (mobile != null) {
+      request.fields['mobile_detections'] = jsonEncode(mobile);
+    }
+    for (final photo in selected) {
       request.files.add(
         http.MultipartFile.fromBytes(
           'files',
@@ -349,35 +637,90 @@ class ApiClient {
         ),
       );
     }
-
-    final streamed = await request.send().timeout(const Duration(seconds: 30));
-    final response = await http.Response.fromStream(streamed);
-
+    final response = await (() async {
+      final client = http.Client();
+      try {
+        return await http.Response.fromStream(await client.send(request));
+      } finally {
+        client.close();
+      }
+    })().timeout(const Duration(seconds: 90));
     if (response.statusCode != 200) {
-      throw Exception('Scan failed (${response.statusCode}): ${response.body}');
+      throw Exception(_extractError(response, 'Could not save scan.'));
     }
-
+    if (_profileToken != token || currentUser?.userId != user.userId) {
+      throw Exception('Your session changed. Please log in again.');
+    }
     final data = jsonDecode(utf8.decode(response.bodyBytes)) as JsonMap;
     final list = data['ingredients'] as List<dynamic>? ?? [];
-
-    final Map<String, double> detected = {};
+    final detected = <String, double>{};
     for (final item in list) {
       final map = item as JsonMap;
-      final name = map['ingredient'].toString();
-      final conf = (map['confidence'] as num).toDouble();
-      detected[name] = conf;
+      detected[map['ingredient'].toString()] = (map['confidence'] as num)
+          .toDouble();
     }
-    return detected;
+    final photoResults = data['photos'];
+
+    if (photoResults is! List) {
+      throw Exception('Missing scan history records.');
+    }
+
+    final historyIds = <int>[];
+
+    for (final item in photoResults) {
+      final map = item as JsonMap;
+      final id = map['history_id'];
+
+      if (id is! int || id <= 0) {
+        throw Exception('Invalid scan history record.');
+      }
+
+      historyIds.add(id);
+    }
+
+    if (historyIds.length != selected.length ||
+        historyIds.toSet().length != historyIds.length) {
+      throw Exception('Incomplete scan history records.');
+    }
+
+    return ScanResult(
+      ingredients: detected,
+      historyIds: List<int>.unmodifiable(historyIds),
+    );
   }
 
-  static Future<List<DishResult>> recommend(List<String> ingredients) async {
+  static Future<List<DishResult>> recommend(
+    List<String> ingredients, {
+    List<int> historyIds = const [],
+  }) async {
+    final saveToHistory = historyIds.isNotEmpty;
+    final token = _profileToken;
+
+    if (saveToHistory && (token == null || currentUser?.role != 'user')) {
+      throw Exception('Please log in again.');
+    }
+
+    final endpoint = saveToHistory
+        ? '/api/scan/recommendations'
+        : '/api/recommendations';
+
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      if (saveToHistory) 'Authorization': 'Bearer $token',
+    };
+
+    final body = <String, dynamic>{
+      'ingredients': ingredients,
+      if (saveToHistory) 'history_ids': historyIds,
+    };
+
     final response = await http
         .post(
-          Uri.parse('$baseUrl/api/recommendations'),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'ingredients': ingredients}),
+          Uri.parse('$baseUrl$endpoint'),
+          headers: headers,
+          body: jsonEncode(body),
         )
-        .timeout(const Duration(seconds: 15));
+        .timeout(Duration(seconds: _cloudConnection ? 90 : 15));
 
     if (response.statusCode != 200) {
       throw Exception('Server error (${response.statusCode})');
@@ -391,7 +734,17 @@ class ApiClient {
     if (preferred.isEmpty) return results;
     bool matches(DishResult r) =>
         r.dish.mealTimes.any((m) => preferred.contains(m.toLowerCase()));
-    return [...results.where(matches), ...results.where((r) => !matches(r))];
+    // Preserve ingredient coverage as the primary ranking.
+    // Apply food preferences only within the same coverage level.
+    final levels = results.map((result) => result.matchedCount).toSet().toList()
+      ..sort((a, b) => b.compareTo(a));
+
+    return [
+      for (final level in levels) ...[
+        ...results.where((r) => r.matchedCount == level && matches(r)),
+        ...results.where((r) => r.matchedCount == level && !matches(r)),
+      ],
+    ];
   }
 
   // ===================================================
@@ -424,7 +777,7 @@ class ApiClient {
       } finally {
         client.close();
       }
-    })().timeout(const Duration(seconds: 45));
+    })().timeout(Duration(seconds: _cloudConnection ? 90 : 45));
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception(_extractError(response, 'Admin request failed.'));
     }

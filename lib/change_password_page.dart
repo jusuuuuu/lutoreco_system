@@ -306,7 +306,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: EdgeInsets.all(
+                    MediaQuery.sizeOf(context).width < 600 ? 16 : 24,
+                  ),
                   child: Form(
                     key: _formKey,
                     child: Column(
@@ -348,7 +350,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
                         _passwordField(
                           label: 'Current password',
-                          hint: 'Enter current password',
+                          hint: MediaQuery.sizeOf(context).width < 600
+                              ? 'Current password'
+                              : 'Enter current password',
                           controller: _currentController,
                           hidden: _hideCurrent,
                           validator: _validateCurrentPassword,
@@ -381,7 +385,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
                         _passwordField(
                           label: 'Confirm new password',
-                          hint: 'Confirm new password',
+                          hint: MediaQuery.sizeOf(context).width < 600
+                              ? 'Repeat password'
+                              : 'Confirm new password',
                           controller: _confirmController,
                           hidden: _hideConfirm,
                           validator: _validateConfirmPassword,

@@ -64,25 +64,17 @@ def otp_digest(challenge, code):
 
 
 def send_mail(email, code):
-    sender = setting('GMAIL_ADDRESS')
-    password = setting('GMAIL_APP_PASSWORD').replace(' ', '')
-    message = EmailMessage()
-    message['From'] = sender
-    message['To'] = email
-    message['Subject'] = 'LutoReco email verification'
-    message.set_content(
-        f'Your LutoReco verification code is: {code}\n\n'
-        'It expires in 5 minutes. Do not share this code.\n'
-        'If you did not request an account, ignore this email.'
+    from .email_delivery import send_email
+
+    send_email(
+        recipient=email,
+        subject="LutoReco email verification",
+        content=(
+            f"Your LutoReco verification code is: {code}\n\n"
+            "It expires in 5 minutes. Do not share this code.\n"
+            "If you did not request an account, ignore this email."
+        )
     )
-    try:
-        with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=15,
-                              context=ssl.create_default_context()) as smtp:
-            smtp.login(sender, password)
-            smtp.send_message(message)
-    except (OSError, smtplib.SMTPException):
-        log.warning('Registration OTP email delivery failed')
-        raise HTTPException(503, 'Unable to send email. Please try again later.')
 
 
 def lock(db, key):

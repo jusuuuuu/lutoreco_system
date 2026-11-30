@@ -29,13 +29,23 @@ def account_data(db, uid):
             'preferred_meals': row['preferred_meals'] or []}
 
 
-def issue_session(db, uid):
+def issue_session(db, uid, idle_managed=False):
     token = secrets.token_urlsafe(32)
     data = account_data(db, uid)
-    db.execute(text('DELETE FROM lutoreco.profile_session WHERE expires_at <= now()'))
-    db.execute(text('''INSERT INTO lutoreco.profile_session(token_digest,user_id,expires_at)
-        VALUES (:token,:uid,now()+interval '8 hours')'''),
-        {'token': digest(token), 'uid': uid})
+    db.execute(text('DELETE FROM lutoreco.profile_session WHERE expires_at <= clock_timestamp()'))
+    db.execute(text('''INSERT INTO lutoreco.profile_session(token_digest,user_id,expires_at,idle_managed)
+        VALUES (
+                :token,
+                :uid,
+                clock_timestamp() + make_interval(secs => :seconds),
+                :managed
+            )'''),
+        {
+                'token': digest(token),
+                'uid': uid,
+                'seconds': 3600 if idle_managed else 28800,
+                'managed': idle_managed
+            })
     db.commit()
     return token, data['preferred_meals']
 
@@ -56,7 +66,7 @@ def require_profile(credentials: HTTPAuthorizationCredentials | None = Depends(b
           COALESCE(s.locked_until > now(),false) AS locked,
           COALESCE(s.locked_until <= now(),false) AS lock_expired
         FROM lutoreco.profile_session s JOIN lutoreco.users u ON u.user_id=s.user_id
-        WHERE s.token_digest=:token AND s.expires_at>now()
+        WHERE s.token_digest=:token AND s.expires_at>clock_timestamp()
           AND u.role='user' AND NOT u.is_banned
         FOR UPDATE OF u,s'''), {'token': token}).mappings().first()
     if not row:

@@ -1,0 +1,1294 @@
+[
+  {
+    "dish_id": 1,
+    "dish_name": "Tortang Talong",
+    "category": "Egg & Breakfast Specialties",
+    "main_ingredient": "eggplant",
+    "ingredients_raw": [
+      "Eggplants & Egg Batter:",
+      "4 medium slender Asian eggplants (talong), stems kept intact",
+      "3–4 large whole eggs",
+      "1/2 tsp fine salt",
+      "1/4 tsp freshly ground black pepper",
+      "3 tbsp cooking oil (for pan-frying)"
+    ],
+    "meal_times": "{Breakfast,Lunch}",
+    "description": "Prep Time: 15 mins | Cook Time: 15 mins | Servings: 4",
+    "recipe_id": 1,
+    "instructions": "Char the Eggplants: Prick each eggplant 3–4 times with a fork to prevent bursting. Place them directly over a medium open gas burner flame (or under a hot oven broiler / air fryer at 200°C) for 8–10 minutes, turning with tongs every 2 minutes, until the skin is completely blackened and blistered and the flesh inside feels soft and collapsed.\n\nPeel While Keeping Stems Intact: Transfer the charred eggplants to a plate or bowl, cover for 3 minutes to steam slightly (this makes peeling effortless), then gently peel off all the blackened skin while leaving the green stem attached as a handle.\n\nFlatten into Fans: Lay each peeled eggplant flat on a plate and use the back of a fork to gently press and flatten the soft flesh outward into a wide, even fan shape.\n\nCoat in Seasoned Egg: Beat the eggs with salt and ground black pepper in a shallow wide dish. Dip each flattened eggplant into the beaten egg, lifting it gently with a fork so the egg coats both sides and seeps between the fibers.\n\nPan-Fry Until Golden: Heat 3 tablespoons cooking oil in a wide nonstick skillet over medium heat. Lay the egg-coated eggplants flat in the skillet (spoon any remaining beaten egg over the tops for a thicker egg crust) and fry for 2.5–3 minutes per side until puffed and golden brown. Drain briefly on paper towels and serve hot with steamed rice and banana ketchup.",
+    "linked_ingredients": [
+      "eggplant"
+    ]
+  },
+  {
+    "dish_id": 2,
+    "dish_name": "Tortang Giniling",
+    "category": "Egg & Breakfast Specialties",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Savory Meat Filling (Giniling):",
+      "350 g ground pork",
+      "1 medium potato, peeled and finely diced into 1/4-inch cubes",
+      "1 medium carrot, peeled and finely diced into 1/4-inch cubes",
+      "1 medium red onion, peeled and finely chopped",
+      "4 cloves garlic, peeled and minced",
+      "1/4 cup seedless raisins or green peas (optional)",
+      "2 tbsp soy sauce",
+      "1/2 tsp fine salt",
+      "1/2 tsp freshly ground black pepper",
+      "1 tbsp cooking oil (for sautéing)",
+      "Egg Batter & Frying:",
+      "4–5 large whole eggs",
+      "1/4 tsp fine salt",
+      "2 tbsp cooking oil (for pan-frying)"
+    ],
+    "meal_times": "{Breakfast,Lunch}",
+    "description": "Prep Time: 20 mins | Cook Time: 20 mins | Servings: 4–5",
+    "recipe_id": 2,
+    "instructions": "Sauté the Giniling Filling: Heat 1 tablespoon cooking oil in a skillet over medium heat. Sauté the minced garlic and chopped onion for 2 minutes until fragrant. Add the ground pork and cook for 4–5 minutes, breaking up lumps, until browned.\n\nCook the Diced Vegetables: Add the finely diced potatoes, carrots, soy sauce, 1/2 teaspoon salt, and ground black pepper. Stir well, cover, and cook over medium-low heat for 5–6 minutes until the potatoes and carrots are tender and all excess liquid has evaporated. Stir in the raisins or green peas (if using), then transfer to a bowl to cool for 5 minutes so it does not scramble the raw eggs prematurely.\n\nMix with Beaten Eggs: Crack the 4–5 eggs into a large bowl, season with 1/4 teaspoon salt, and beat well. Fold the cooled giniling mixture into the beaten eggs until evenly distributed.\n\nPan-Fry the Omelet: Heat 2 tablespoons cooking oil in a 9- or 10-inch nonstick skillet over medium heat. Pour in the egg-meat mixture (or spoon into individual palm-sized patties), spread evenly, and cook covered for 3–4 minutes until the bottom is golden brown and the top is mostly set.\n\nFlip and Serve: Slide the omelet onto a large flat plate, invert it carefully back into the skillet, and cook the second side uncovered for 2–3 minutes until golden brown. Slice into wedges and serve with steamed rice and banana ketchup.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 3,
+    "dish_name": "Scrambled Eggs with Tomatoes & Onions",
+    "category": "Egg & Breakfast Specialties",
+    "main_ingredient": "egg",
+    "ingredients_raw": [
+      "Eggs & Aromatics:",
+      "5 large whole eggs",
+      "2 medium ripe plum tomatoes, cored, seeds scooped out (so the eggs stay fluffy, not watery), and diced into 1/4-inch pieces",
+      "1 medium red or white onion, peeled and finely chopped",
+      "2 tbsp milk or water (optional, for extra tenderness)",
+      "1/2 tsp fine salt (or 1 tsp fish sauce / patis)",
+      "1/4 tsp freshly ground black pepper",
+      "2 tbsp salted butter or cooking oil"
+    ],
+    "meal_times": "{Breakfast,Lunch}",
+    "description": "Prep Time: 5 mins | Cook Time: 5 mins | Servings: 3",
+    "recipe_id": 3,
+    "instructions": "Whisk the Eggs: Crack the 5 eggs into a mixing bowl, add the milk or water (if using), salt (or fish sauce), and ground black pepper, and beat vigorously with a fork or whisk for 30 seconds until the yolks and whites are completely homogenized and slightly frothy.\n\nSauté Onions and Tomatoes: Heat 2 tablespoons butter or oil in a 10-inch nonstick skillet over medium heat. Add the finely chopped onion and sauté for 1–2 minutes until translucent and sweet. Add the diced seeded tomatoes and cook for 2 minutes until softened and any excess tomato juice evaporates.\n\nScramble Gently: Lower the heat to medium-low and pour the beaten eggs evenly over the sautéed tomatoes and onions. Wait 15 seconds until the edges begin to set, then use a silicone spatula to gently sweep the cooked egg from the outer edges toward the center, tilting the pan so uncooked egg flows underneath.\n\nRemove While Glossy: Repeat sweeping gently for 1.5–2 minutes until soft, moist, creamy curds form. Remove the skillet from the heat while the eggs still look slightly glossy (residual heat will finish cooking them without drying them out) and serve immediately with warm rice or pandesal.",
+    "linked_ingredients": [
+      "egg"
+    ]
+  },
+  {
+    "dish_id": 4,
+    "dish_name": "Daing na Bangus",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "milkfish",
+    "ingredients_raw": [
+      "Fish & Marinade:",
+      "1 large milkfish (bangus, approx. 700–800 g), butterflied (daing cut from the back), scaled, gutted, gills and bloodline removed, washed clean",
+      "1/2 cup cane vinegar (sukang Paombong)",
+      "8 cloves garlic, peeled, crushed, and minced",
+      "1 tsp whole black peppercorns, coarsely cracked",
+      "1 tsp coarse sea salt",
+      "For Frying:",
+      "1/2 cup cooking oil"
+    ],
+    "meal_times": "{Breakfast,Lunch}",
+    "description": "Prep Time: 15 mins (+ 3 hrs marinating) | Cook Time: 10 mins | Servings: 3–4",
+    "recipe_id": 4,
+    "instructions": "Prepare the Vinegar Marinade: In a shallow dish large enough to hold the butterflied fish flat, whisk together the cane vinegar, minced garlic, cracked black peppercorns, and salt until the salt dissolves.\n\nMarinate the Bangus: Lay the bangus skin-side up in the marinade, spooning some of the garlic-vinegar mixture over the skin as well. Cover and refrigerate for at least 3 hours (or overnight for stronger flavor).\n\nDrain and Pat Dry: Remove the fish from the marinade, scrape off and reserve the minced garlic bits (to prevent them from burning in the pan), and pat the fish lightly dry with paper towels to prevent oil splatter.\n\nPan-Fry Until Crisp: Heat 1/2 cup cooking oil in a wide skillet over medium heat. Lay the bangus skin-side down first and fry for 4–5 minutes until the skin is crisp and golden. Carefully flip using a wide spatula and fry the flesh side for 3–4 minutes until golden brown and flaky.\n\nCrisp the Garlic and Serve: Drain the fish on paper towels. Briefly fry the reserved garlic bits in the hot oil for 30 seconds until golden and crisp, scatter over the fish, and serve with sliced tomatoes, salted egg, and spiced vinegar.",
+    "linked_ingredients": [
+      "milkfish"
+    ]
+  },
+  {
+    "dish_id": 5,
+    "dish_name": "Pork Tocino",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Cure:",
+      "750 g pork belly (liempo) or pork shoulder (kasim), sliced 1/4-inch thick",
+      "1/2 cup dark brown sugar",
+      "1/4 cup pineapple juice",
+      "2 tbsp soy sauce",
+      "1 tbsp finely minced garlic",
+      "1 1/2 tsp coarse salt",
+      "1/2 tsp freshly ground black pepper",
+      "1 tbsp annatto (atsuete) powder (or 1/4 tsp red food coloring, optional)",
+      "For Cooking:",
+      "1/2 cup water",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 15 mins (+ 24 hrs curing) | Cook Time: 12 mins | Servings: 4–5",
+    "recipe_id": 5,
+    "instructions": "Prepare the Cure: In a bowl, stir together the brown sugar, pineapple juice, soy sauce, minced garlic, salt, ground black pepper, and annatto powder until smooth.\n\nCure the Pork: Add the sliced pork and toss thoroughly until every piece is evenly coated. Pack into an airtight container and refrigerate for 24 to 48 hours so the meat cures and turns tender.\n\nSimmer in Water: Place the cured pork and its syrup into a wide skillet with 1/2 cup water. Bring to a boil over medium heat and simmer uncovered for 7–8 minutes until the pork is cooked through and all the water evaporates.\n\nCaramelize: Add 2 tablespoons cooking oil to the pan and lower the heat to medium-low. Pan-fry for 2–3 minutes, turning continuously, until the sugar glazes the pork in a rich, sticky, caramelized sheen without scorching. Serve with garlic fried rice and eggs.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 6,
+    "dish_name": "Chicken Tocino",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Cure:",
+      "750 g boneless, skinless chicken thighs, sliced into 1/4-inch thick strips",
+      "1/2 cup dark brown sugar",
+      "1/4 cup pineapple juice",
+      "2 tbsp soy sauce",
+      "1 tbsp finely minced garlic",
+      "1 tsp coarse salt",
+      "1/2 tsp freshly ground black pepper",
+      "1 tbsp annatto (atsuete) powder (or 1/4 tsp red food coloring, optional)",
+      "For Cooking:",
+      "1/2 cup water",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 15 mins (+ 24 hrs curing) | Cook Time: 12 mins | Servings: 4",
+    "recipe_id": 6,
+    "instructions": "Mix the Cure: In a bowl, combine brown sugar, pineapple juice, soy sauce, minced garlic, salt, black pepper, and annatto powder until smooth.\n\nCure the Chicken: Add the chicken thigh strips, tossing thoroughly until every piece is coated. Pack into an airtight container and cure in the refrigerator for at least 24 hours (up to 3 days) so the sugar and aromatics penetrate the meat.\n\nBoil to Tenderize: Transfer the cured chicken and its liquid into a wide skillet. Pour in 1/2 cup water, bring to a boil over medium heat, and simmer uncovered for 7–8 minutes until the chicken cooks through and the water completely evaporates.\n\nCaramelize: Add 2 tablespoons cooking oil to the skillet and lower the heat to medium-low. Pan-fry for 2–3 minutes, turning the pieces continuously, until the sugar glaze bubbles and caramelizes into a reddish-brown sheen without burning. Serve with garlic fried rice and fried eggs.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 7,
+    "dish_name": "Beef Tapa",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "Beef:",
+      "1.5 lbs (680 g) beef sirloin or flank steak (partially frozen for 30 minutes for easier slicing, then sliced thinly against the grain into ¼-inch thick strips)",
+      "​Curing Marinade:",
+      "⅓ cup soy sauce",
+      "3 tbsp fresh calamansi juice",
+      "2½ tbsp dark brown sugar",
+      "1 whole head garlic (cloves peeled and finely minced)",
+      "1 tsp freshly ground black pepper",
+      "½ tsp kosher salt",
+      "​Cooking & Serving:",
+      "3 tbsp cooking oil",
+      "spiced cane vinegar (sinamak) for dipping",
+      "garlic fried rice, and",
+      "sunny-side-up eggs"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 15 mins (plus 4–12 hrs marinating) | Cook Time: 12 mins | Yield: 4 servings",
+    "recipe_id": 7,
+    "instructions": "​Prepare the Marinade: In a medium mixing bowl, whisk together the soy sauce, calamansi juice, brown sugar, minced garlic, black pepper, and salt until the sugar and salt completely dissolve.\n​Cure the Beef: Add the thinly sliced beef to the marinade, massaging the liquid into every slice so none stick together. Transfer to an airtight container or zip-top bag, press out excess air, and refrigerate for at least 4 hours, or ideally overnight (12–24 hours), for authentic cured depth.\n​Pan-Fry in Batches: Remove the beef from the refrigerator 15 minutes before cooking. Heat 2 tbsp cooking oil in a wide cast-iron or heavy skillet over medium-high heat until shimmering. Lay the beef slices in a single, uncrowded layer (do not pour excess marinade into the pan, or the beef will steam instead of sear).\n​Caramelize: Sear for 2 minutes on the first side until dark brown edges form, flip, and cook for 1–2 minutes more until caramelized. Repeat with the remaining beef, adding the remaining 1 tbsp oil as needed. Serve with sinangag, fried eggs, and spiced vinegar.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 8,
+    "dish_name": "Pork Tapa",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Cure Marinade:",
+      "750 g pork tenderloin or pork shoulder (kasim), partially frozen for 20 minutes and sliced thinly (1/8-inch thick) across the grain",
+      "1/3 cup soy sauce",
+      "3 tbsp fresh calamansi juice",
+      "2 1/2 tbsp dark brown sugar",
+      "8 cloves garlic, peeled, crushed, and finely minced",
+      "1/2 tsp freshly ground black pepper",
+      "1/4 tsp fine salt",
+      "For Cooking:",
+      "3 tbsp cooking oil (divided)"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 15 mins (+ 4 hrs marinating) | Cook Time: 10 mins | Servings: 4",
+    "recipe_id": 8,
+    "instructions": "Whisk the Marinade: In a mixing bowl, combine the soy sauce, calamansi juice, brown sugar, minced garlic, ground black pepper, and salt, stirring until the sugar dissolves completely.\n\nMarinate the Pork: Submerge the thinly sliced pork in the marinade, massaging it into every slice. Cover tightly and marinate in the refrigerator for at least 4 hours or overnight.\n\nPan-Fry in Batches: Drain excess marinade from the pork. Heat 1.5 tablespoons cooking oil in a wide skillet over medium-high heat until shimmering. Lay half of the pork slices in a single layer without overlapping.\n\nCaramelize: Fry for 2–3 minutes per side until cooked through and edges turn golden brown and caramelized. Transfer to a platter, add the remaining oil, and fry the second batch.\n\nServe: Serve hot with garlic fried rice (sinangag), fried sunny-side-up eggs, sliced tomatoes, and spiced vinegar.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 9,
+    "dish_name": "Pork Longganisa",
+    "category": "Bulad & Cured Meats",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Seasoning Mixture:",
+      "750 g ground pork (70% lean meat, 30% pork back fat for juiciness and tenderness)",
+      "1/2 cup dark brown sugar (for classic sweet-savory hamonado flavor)",
+      "6–8 cloves garlic, peeled and finely minced",
+      "2 tbsp soy sauce",
+      "1 tbsp cane vinegar",
+      "1 tbsp pineapple juice (optional, for subtle sweetness and tenderizing)",
+      "1 tbsp coarse sea salt",
+      "1 tsp freshly ground black pepper",
+      "1/2 tsp annatto (atsuete) powder or sweet paprika (for natural reddish-orange color)",
+      "Hog casings, rinsed and soaked in warm water (optional; omit for skinless longganisa)",
+      "For Cooking:",
+      "1/2 cup water",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 25 mins (+ 4 hrs curing) | Cook Time: 12 mins | Servings: 5 (approx. 12–14 links)",
+    "recipe_id": 9,
+    "instructions": "Mix the Sausage Filling: In a large mixing bowl, combine the ground pork, dark brown sugar, finely minced garlic, soy sauce, cane vinegar, pineapple juice (if using), salt, ground black pepper, and annatto powder. Mix vigorously with clean hands for 3–4 minutes until the sugar dissolves and the fat emulsifies with the meat into a tacky mixture.\n\nChill to Cure: Cover tightly and refrigerate for at least 4 hours (or overnight) so the sweet-savory seasonings cure and penetrate the pork.\n\nShape Links (Stuffed or Skinless):\n\nStuffed: Thread the rinsed hog casings onto a sausage funnel, stuff firmly without air pockets, and twist every 3 inches into links. Prick each link twice with a toothpick to prevent bursting while cooking.\n\nSkinless: Scoop 2 tablespoons of mixture onto a small square of wax paper, roll into a tight 3-inch cylinder, and twist the ends.\n\nSimmer in Water: Place the pork longganisa links in a wide skillet with 1/2 cup water. Bring to a boil over medium heat and simmer uncovered for 6–8 minutes, turning occasionally, until the sausages cook through and all the water evaporates.\n\nPan-Fry to Caramelize: Add 2 tablespoons cooking oil to the skillet and lower the heat to medium-low. Pan-fry for 3–4 minutes, rolling continuously so the brown sugar glazes the links into a glossy, reddish-brown caramelization without burning. Serve hot with garlic fried rice (sinangag), fried eggs, sliced tomatoes, and spiced cane vinegar (sinamak).",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 11,
+    "dish_name": "Chicken Adobo",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Marinade:",
+      "1 kg bone-in chicken thighs and drumsticks (skin-on)",
+      "1/2 cup soy sauce",
+      "1 whole head garlic (10–12 cloves), peeled and crushed",
+      "1 tsp whole black peppercorns",
+      "3 dried bay leaves (laurel)",
+      "Braising & Glazing:",
+      "1/3 cup cane vinegar or white vinegar",
+      "1 cup water",
+      "1 tbsp dark brown sugar (optional, for balance)",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 35 mins | Cook Time: 30 mins | Servings: 5",
+    "recipe_id": 11,
+    "instructions": "Marinate the Chicken: In a large bowl, combine the chicken pieces, soy sauce, half of the crushed garlic, whole peppercorns, and bay leaves. Toss well to coat, cover, and marinate in the refrigerator for at least 30 minutes (or up to 4 hours).\n\nSauté Garlic and Sear Chicken: Heat 2 tablespoons cooking oil in a wide pot or deep skillet over medium heat. Add the remaining crushed garlic and sauté for 1 minute until fragrant and lightly golden. Drain the chicken (reserving the marinade), place the chicken skin-side down in the pot, and sear for 3–4 minutes per side until the skin turns golden brown.\n\nSimmer in Marinade: Pour in the reserved marinade and 1 cup of water. Bring to a boil, cover with a lid, lower the heat to medium-low, and simmer for 20 minutes until the chicken is cooked through and tender.\n\nAdd Vinegar (Do Not Stir): Pour the cane vinegar evenly over the chicken and do not stir. Let it boil uncovered over medium heat for 4–5 minutes so the raw, sharp acid of the vinegar cooks off naturally.\n\nReduce the Sauce: Stir in the brown sugar (if using), turn the chicken pieces to coat in the sauce, and simmer uncovered for another 4–5 minutes until the sauce reduces to a thick, savory, glossy glaze. Serve hot with steamed white rice.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 12,
+    "dish_name": "Chicken Tinola",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Broth:",
+      "1 kg bone-in chicken pieces (thighs, drumsticks, and wings), cut into serving sizes",
+      "5–6 cups water or second rice washing (hugas-bigas)",
+      "2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "Salt to taste",
+      "Aromatics & Vegetables:",
+      "2 thumb-sized pieces fresh ginger (approx. 50 g), peeled and sliced into thin strips",
+      "1 medium yellow or red onion, peeled and sliced into wedges",
+      "4 cloves garlic, peeled and crushed",
+      "2 medium sayote (chayote), peeled, seed core removed, and cut into 1.5-inch wedges",
+      "1 large bunch fresh chili leaves (dahon ng sili) or malunggay (moringa) leaves, stripped from stems",
+      "1 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 30 mins | Servings: 5",
+    "recipe_id": 12,
+    "instructions": "Sauté Aromatics: Heat 1 tablespoon cooking oil in a deep soup pot over medium heat. Add the ginger strips, crushed garlic, and onion wedges; sauté for 2–3 minutes until the ginger releases its aroma and onions soften.\n\nSear Chicken in Fish Sauce: Add the chicken pieces and stir-fry for 4–5 minutes until the skin turns opaque and lightly golden. Pour in the 2 tablespoons of fish sauce and toss for 1 minute so the chicken absorbs the savory flavor.\n\nSimmer the Broth: Pour in the 5–6 cups of water (or hugas-bigas), bring to a boil, skim off any foam on the surface, then lower the heat, cover, and simmer for 20 minutes until the chicken is tender.\n\nCook the Sayote: Add the sayote wedges to the simmering broth, cover, and cook for 6–8 minutes until fork-tender.\n\nFinish with Greens: Stir in the chili leaves (or malunggay leaves) and ground black pepper. Turn off the heat immediately and cover for 1 minute so the residual heat wilts the leaves while keeping them bright green. Serve piping hot.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 13,
+    "dish_name": "Chicken Inasal",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Marinade:",
+      "1 kg chicken leg quarters (4 whole quarters), deeply slashed 2–3 times on the thickest meaty parts",
+      "1/3 cup fresh calamansi juice",
+      "1/4 cup cane vinegar (sukang tuba or Paombong)",
+      "3 stalks fresh lemongrass (tanglad), tough outer leaves removed, white bulbs smashed and finely minced",
+      "8 cloves garlic, peeled and finely minced",
+      "1 thumb-sized piece fresh ginger (approx. 30 g), peeled and finely grated",
+      "2 tbsp dark brown sugar",
+      "1 tbsp coarse salt",
+      "1/2 tsp freshly ground black pepper",
+      "Annatto Basting Oil (Sinamak/Atsuete Oil):",
+      "1/3 cup cooking oil infused with 2 tbsp annatto seeds (atsuete) (or 1/3 cup oil + 1 tsp annatto powder)",
+      "2 tbsp melted salted butter or margarine",
+      "1/2 tsp salt"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 25 mins (+ 4 hrs marinating) | Cook Time: 35 mins | Servings: 4",
+    "recipe_id": 13,
+    "instructions": "Prepare the Marinade: In a large mixing bowl, whisk together calamansi juice, cane vinegar, minced lemongrass, minced garlic, grated ginger, brown sugar, salt, and ground black pepper until the sugar and salt dissolve.\n\nMarinate the Chicken: Rub the marinade all over the chicken leg quarters, working it deep into the slashes and under the skin. Cover tightly and refrigerate for at least 4 hours or overnight.\n\nMake the Basting Oil: Warm the annatto oil and melted butter/margarine together in a small bowl with 1/2 teaspoon salt.\n\nGrill and Baste: Preheat an outdoor charcoal grill (ideal for smoky flavor) or a stovetop grill pan over medium heat and lightly oil the grates. Place the chicken skin-side up first and grill for 15–18 minutes per side, brushing generously with the annatto-butter basting oil every 5 minutes, until the skin is blistered, charred in spots, and internal juices run completely clear.\n\nServe: Serve hot with garlic rice, extra annatto oil to drizzle over the rice, and a dipping sauce of soy sauce, calamansi, and crushed siling labuyo.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 14,
+    "dish_name": "Chicken Afritada",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Sauce:",
+      "1 kg chicken pieces (bone-in thighs, legs, and breast cut into serving pieces)",
+      "1 cup tomato sauce",
+      "1 cup chicken broth or water",
+      "1 medium red onion, peeled and diced",
+      "5 cloves garlic, peeled and minced",
+      "2 dried bay leaves",
+      "1 1/2 tbsp fish sauce (patis)",
+      "1 tsp granulated sugar",
+      "1/2 tsp freshly ground black pepper",
+      "2 tbsp cooking oil",
+      "Vegetables:",
+      "2 medium potatoes, peeled and cut into 1-inch cubes",
+      "1 large carrot, peeled and sliced diagonally into chunks",
+      "1 medium red bell pepper, cored, seeded, and cut into 1-inch squares",
+      "1/2 cup frozen or canned green peas"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 35 mins | Servings: 5",
+    "recipe_id": 14,
+    "instructions": "Par-Fry Potatoes and Carrots: Heat 2 tablespoons cooking oil in a deep skillet or pot over medium heat. Fry the cubed potatoes and sliced carrots for 2–3 minutes until lightly golden on the outside; remove with a slotted spoon and set aside.\n\nSauté Aromatics and Sear Chicken: In the same pot, sauté the minced garlic and diced onion for 2 minutes until soft. Add the chicken pieces and sear over medium-high heat for 4–5 minutes until lightly browned on all sides. Season with fish sauce and ground black pepper.\n\nBraise in Tomato Sauce: Pour in the tomato sauce, chicken broth, and bay leaves. Stir well, bring to a boil, lower the heat to medium-low, cover, and simmer for 20 minutes until the chicken is tender.\n\nCook the Vegetables: Add the par-fried potatoes, carrots, and 1 teaspoon sugar. Cover and simmer for 7–8 minutes until the potatoes and carrots are easily pierced with a fork.\n\nFinish: Stir in the red bell pepper squares and green peas; simmer uncovered for 2–3 minutes until the bell peppers are tender-crisp and the sauce has thickened. Discard bay leaves and serve warm.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 15,
+    "dish_name": "Sinampalukang Manok",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Tamarind Broth:",
+      "1 kg bone-in chicken pieces (thighs, drumsticks, and wings)",
+      "1 1/2 cups fresh young tamarind leaves (usbong ng sampalok) and blossoms, stripped from tough stems",
+      "1 packet (40 g) tamarind soup base mix (or 1 cup fresh mashed young tamarind broth)",
+      "7 cups water",
+      "2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "Aromatics & Vegetables:",
+      "2 medium ripe tomatoes, quartered",
+      "1 large red onion, peeled and quartered",
+      "1 thumb-sized piece fresh ginger (approx. 30 g), peeled and cut into thin strips",
+      "4 cloves garlic, peeled and crushed",
+      "1 bunch yardlong string beans (sitaw), trimmed and cut into 2-inch pieces",
+      "3 pieces siling haba (long green chilies)",
+      "1 tbsp cooking oil"
+    ],
+    "meal_times": "{Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 35 mins | Servings: 5",
+    "recipe_id": 15,
+    "instructions": "Sauté Aromatics: Heat 1 tablespoon cooking oil in a deep soup pot over medium heat. Sauté the ginger strips, crushed garlic, quartered onion, and quartered tomatoes for 3 minutes until the tomatoes soften and release their juices.\n\nBrown the Chicken: Add the chicken pieces and stir-fry over medium-high heat for 4–5 minutes until lightly browned. Season with 2 tablespoons fish sauce and toss for 1 minute.\n\nSimmer the Broth: Pour in the 7 cups of water, bring to a boil, skim off any surface foam, cover, and simmer over medium-low heat for 20 minutes until the chicken is tender.\n\nAdd Tamarind Base and String Beans: Stir in the tamarind soup base mix (or fresh young tamarind extract), string beans, and whole siling haba; simmer covered for 5 minutes until the beans are tender-crisp.\n\nFinish with Tamarind Leaves: Scatter the fresh young tamarind leaves and ground black pepper over the soup, simmer for 1–2 minutes until the leaves wilt and impart a bright herbal tartness, and serve piping hot.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 16,
+    "dish_name": "Filipino Chicken Curry",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Curry Sauce:",
+      "1 kg bone-in chicken pieces (thighs, drumsticks, and wings)",
+      "1 1/2 cups coconut milk (gata)",
+      "1 cup chicken broth or water",
+      "2 1/2 to 3 tbsp yellow curry powder",
+      "2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "Salt to taste",
+      "Aromatics & Vegetables:",
+      "2 medium potatoes, peeled and cut into 1.5-inch cubes",
+      "1 large carrot, peeled and sliced diagonally into chunks",
+      "1 medium red bell pepper, cored, seeded, and cut into 1-inch squares",
+      "1 medium yellow onion, peeled and diced",
+      "5 cloves garlic, peeled and minced",
+      "1 thumb-sized piece fresh ginger (approx. 25 g), peeled and minced",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 35 mins | Servings: 5",
+    "recipe_id": 16,
+    "instructions": "Par-Fry Potatoes and Carrots: Heat 2 tablespoons cooking oil in a wide pot or deep skillet over medium heat. Fry the potato cubes and carrot chunks for 2–3 minutes until lightly golden on the edges; remove and set aside.\n\nSauté Aromatics and Bloom Curry: In the same pot, sauté the minced garlic, diced onion, and minced ginger for 2 minutes until fragrant. Add the chicken pieces and sear for 4–5 minutes until lightly browned. Pour in the fish sauce and sprinkle the curry powder over the chicken, stirring continuously for 1 minute to toast and bloom the curry spices.\n\nSimmer Chicken in Broth: Pour in 1 cup of chicken broth or water, bring to a boil, cover, and simmer over medium-low heat for 15 minutes until the chicken is nearly tender.\n\nAdd Coconut Milk and Root Vegetables: Stir in the coconut milk, par-fried potatoes, and carrots. Simmer uncovered over low heat for 8–10 minutes (do not boil rapidly so the coconut milk stays smooth) until the potatoes and carrots are fork-tender.\n\nFinish: Add the red bell pepper squares and ground black pepper; simmer for 2–3 minutes until the bell peppers are crisp-tender and the sauce reaches a creamy consistency. Adjust salt if needed and serve hot.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 17,
+    "dish_name": "Chicken Sopas",
+    "category": "Chicken Specialties",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Chicken & Broth:",
+      "400 g boneless, skinless chicken breast",
+      "7 cups water (for boiling chicken and creating broth)",
+      "1 chicken bouillon cube (optional, for deeper richness)",
+      "1 1/2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "Salt to taste",
+      "Pasta, Dairy & Vegetables:",
+      "250 g elbow macaroni",
+      "1 cup evaporated milk (full-cream)",
+      "1 large carrot, peeled and finely diced",
+      "1 stalk celery, finely chopped",
+      "1/4 small green cabbage, cored and thinly shredded",
+      "2–3 pieces red hotdogs, sliced diagonally (optional)",
+      "1 medium yellow onion, peeled and diced",
+      "4 cloves garlic, peeled and minced",
+      "2 tbsp salted butter or margarine"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 20 mins | Cook Time: 30 mins | Servings: 6",
+    "recipe_id": 17,
+    "instructions": "Poach and Shred the Chicken: Bring 7 cups of water to a boil in a soup pot, add the chicken breast, and simmer for 15 minutes until cooked through. Remove the chicken (keep the 6–7 cups of broth hot in the pot), let it cool slightly, and shred into bite-sized strips using two forks.\n\nSauté Aromatics and Meats: In a separate large pot, melt 2 tablespoons butter over medium heat. Sauté the minced garlic, diced onion, and chopped celery for 2–3 minutes until fragrant. Add the shredded chicken and sliced hotdogs, stir-frying for 2 minutes, then season with fish sauce.\n\nCook Macaroni and Carrots: Pour the reserved hot chicken broth (and bouillon cube, if using) into the pot and bring to a boil. Stir in the elbow macaroni and diced carrots; boil uncovered over medium heat for 8–9 minutes, stirring occasionally, until the macaroni is al dente and carrots are tender.\n\nAdd Milk and Cabbage: Lower the heat to medium-low, pour in the evaporated milk, and add the shredded cabbage.\n\nSimmer Gently and Serve: Simmer gently for 2–3 minutes until the cabbage wilts slightly (avoid a hard boil after adding milk so it does not curdle). Season with ground black pepper and salt to taste, and serve warm.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 18,
+    "dish_name": "Pork Sinigang",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Sour Broth:",
+      "1 kg pork spare ribs or pork belly (liempo), cut into 2-inch chunks",
+      "8 cups water or second rice washing (hugas-bigas)",
+      "1 packet (40–44 g) tamarind soup base mix (sinigang sa sampalok mix) — or 1 cup fresh young tamarind broth",
+      "2 tbsp fish sauce (patis)",
+      "2 medium ripe tomatoes, quartered",
+      "1 large red onion, peeled and quartered",
+      "3 pieces siling haba (long green chilies)",
+      "Vegetables:",
+      "1 medium white radish (labanos), peeled and sliced diagonally into 1/4-inch rounds",
+      "1 bunch yardlong string beans (sitaw), trimmed and cut into 2-inch lengths",
+      "2 medium Asian eggplants (talong), ends trimmed and sliced diagonally",
+      "6–8 pieces fresh okra, stems trimmed",
+      "1 large bunch water spinach (kangkong), tough stems trimmed and leaves separated"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 55 mins | Servings: 6",
+    "recipe_id": 18,
+    "instructions": "Simmer Pork and Aromatics: Place the pork ribs/belly, 8 cups water (or hugas-bigas), quartered tomatoes, and quartered onion in a large soup pot. Bring to a rolling boil over high heat, skim off all scum that rises to the surface, then cover, lower the heat to medium-low, and simmer for 45–50 minutes until the pork is tender.\n\nSour and Season the Broth: Stir in the tamarind soup base mix and fish sauce until completely dissolved. Taste the broth and adjust sourness or saltiness with extra patis.\n\nAdd Firm Vegetables: Add the sliced labanos and string beans to the simmering broth; cook covered for 5 minutes.\n\nAdd Tender Vegetables: Add the sliced eggplants, okra, and whole siling haba; simmer for another 4–5 minutes until tender.\n\nWilt the Kangkong and Serve: Lay the kangkong leaves on top, cover the pot, turn off the heat, and let sit for 1–2 minutes until the leaves wilt while remaining bright green. Serve piping hot with fish sauce and crushed chili on the side.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 19,
+    "dish_name": "Pork Adobo",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Marinade:",
+      "1 kg pork belly (liempo) or pork shoulder (kasim), cut into 2-inch cubes",
+      "1/2 cup soy sauce",
+      "1 whole head garlic (10–12 cloves), peeled and crushed",
+      "1 tsp whole black peppercorns",
+      "3 dried bay leaves (laurel)",
+      "Braising & Glazing:",
+      "1/3 cup cane vinegar or white vinegar",
+      "1 cup water",
+      "1 tbsp dark brown sugar (optional)",
+      "1 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 35 mins | Cook Time: 45 mins | Servings: 5",
+    "recipe_id": 19,
+    "instructions": "Marinate the Pork: Combine the pork cubes, soy sauce, half of the crushed garlic, whole peppercorns, and bay leaves in a bowl. Toss thoroughly, cover, and marinate in the refrigerator for at least 30 minutes (or up to 4 hours).\n\nSear the Pork: Heat 1 tablespoon cooking oil in a heavy pot or Dutch oven over medium-high heat. Sauté the remaining crushed garlic for 1 minute until golden, then add the drained pork cubes (reserve the marinade) and sear for 5–6 minutes, turning occasionally, until deeply browned on all sides.\n\nBraise Until Fork-Tender: Pour in the reserved marinade and 1 cup of water. Bring to a boil, skim off any foam, cover tightly, lower the heat to low, and simmer for 35–40 minutes until the pork is meltingly tender.\n\nAdd Vinegar Without Stirring: Pour the cane vinegar evenly into the pot and do not stir. Let it boil uncovered over medium heat for 4–5 minutes so the harsh vinegar acidity evaporates.\n\nGlaze and Serve: Stir in the brown sugar (if using) and simmer uncovered for 5–8 minutes, turning the pork occasionally, until the liquid reduces to a rich, glossy sauce coating every piece. Serve hot with steamed rice.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 20,
+    "dish_name": "Pork Menudo",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Meats & Marinade:",
+      "750 g pork shoulder (kasim) or pork belly, cut into uniform 1/2-inch dice",
+      "200 g pork liver, membrane removed and cut into 1/2-inch dice",
+      "3 tbsp soy sauce",
+      "2 tbsp fresh calamansi juice",
+      "1/2 tsp ground black pepper",
+      "Sauce & Vegetables:",
+      "1 cup tomato sauce",
+      "1 1/2 cups pork broth or water",
+      "2 medium potatoes, peeled and cut into 1/2-inch dice",
+      "1 large carrot, peeled and cut into 1/2-inch dice",
+      "1 medium red bell pepper, cored, seeded, and cut into 1/2-inch dice",
+      "1/3 cup seedless raisins (optional)",
+      "1 medium red onion, peeled and diced",
+      "4 cloves garlic, peeled and minced",
+      "2 dried bay leaves",
+      "1 tsp granulated sugar",
+      "2 tbsp cooking oil",
+      "Salt to taste"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 30 mins | Cook Time: 35 mins | Servings: 6",
+    "recipe_id": 20,
+    "instructions": "Marinate Pork and Par-Fry Vegetables: Toss the diced pork with soy sauce, calamansi juice, and black pepper; marinate for 20 minutes. Meanwhile, heat 2 tablespoons cooking oil in a deep skillet over medium heat and fry the diced potatoes and carrots for 2 minutes until lightly browned; remove and set aside.\n\nSauté Aromatics and Pork: In the same skillet, sauté the minced garlic and diced onion for 2 minutes until fragrant. Drain the pork (reserve the marinade), add the pork to the pan, and cook over medium-high heat for 4–5 minutes until browned.\n\nSimmer in Tomato Sauce: Pour in the reserved marinade, tomato sauce, 1.5 cups water/broth, and bay leaves. Bring to a boil, cover, lower the heat, and simmer for 20–25 minutes until the pork is tender.\n\nAdd Liver, Potatoes, and Carrots: Stir in the diced pork liver, par-fried potatoes, carrots, raisins (if using), and 1 teaspoon sugar. Simmer uncovered for 6–8 minutes until the vegetables are tender and the liver is cooked through.\n\nFinish: Add the diced red bell pepper, cook for 2 more minutes, season with salt to taste, discard bay leaves, and serve warm.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 21,
+    "dish_name": "Pork Sisig",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Boiling Aromatics:",
+      "750 g pork face (maskara — ears, cheeks, snout) or pork belly (liempo)",
+      "150 g chicken liver, trimmed and finely chopped",
+      "1 tsp whole black peppercorns, 2 dried bay leaves, and 1 tbsp salt (for boiling)",
+      "Sisig Seasoning & Mix-Ins:",
+      "2 large red onions, peeled and finely chopped (divided)",
+      "4–5 pieces siling labuyo (bird's eye chilies), finely chopped",
+      "1/4 cup fresh calamansi juice",
+      "3 tbsp soy sauce",
+      "2 tbsp mayonnaise (optional, for creamy Kapampangan/Manila fusion style)",
+      "2 tbsp salted butter or margarine",
+      "1/2 tsp freshly ground black pepper",
+      "1 large raw egg (for cracking onto the hot sizzling plate)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 25 mins | Cook Time: 1 hr | Servings: 5",
+    "recipe_id": 21,
+    "instructions": "Boil Until Tender: Place the pork in a large pot, cover with water, and add peppercorns, bay leaves, and 1 tablespoon salt. Bring to a boil, skim off scum, and simmer covered for 45–50 minutes until tender. Drain and let cool slightly.\n\nGrill/Broil and Chop: Grill the boiled pork over hot charcoal (or broil in an oven/air fryer at 200°C) for 6–8 minutes per side until the skin blisters and turns crispy and smoky. Transfer to a cutting board and chop finely into 1/4-inch dice.\n\nCook Onions and Chicken Liver: Melt 2 tablespoons butter in a wide skillet over medium heat. Sauté half of the chopped red onions and the finely chopped chicken liver for 3–4 minutes until the liver is fully cooked; mash the liver slightly with the back of a spoon so it coats the pork.\n\nToss the Sisig: Add the chopped grilled pork, soy sauce, calamansi juice, remaining raw red onions (for crunch), chopped siling labuyo, ground black pepper, and mayonnaise (if using). Toss vigorously over high heat for 2–3 minutes until sizzling and well combined.\n\nServe Sizzling: Transfer immediately onto a preheated cast-iron sizzling plate, crack a raw egg directly onto the center (to be mixed in at the table), and serve with extra calamansi halves.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 22,
+    "dish_name": "Lechon Kawali",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork & Boiling Aromatics:",
+      "1 kg whole slab pork belly (liempo), skin-on, cut into 2 manageable rectangular blocks",
+      "6 cups water (enough to submerge the pork)",
+      "1 whole head garlic, halved crosswise",
+      "1 tbsp whole black peppercorns",
+      "3 dried bay leaves",
+      "1 1/2 tbsp coarse rock salt (1 tbsp for boiling, 1/2 tbsp for skin rub)",
+      "For Deep-Frying:",
+      "3–4 cups cooking oil (neutral high-smoke-point oil like canola or vegetable oil)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins (+ 4 hrs air-drying) | Cook Time: 1 hr 5 mins | Servings: 5",
+    "recipe_id": 22,
+    "instructions": "Simmer Until Tender: Place the pork belly slabs in a deep pot with 6 cups water, halved garlic, whole peppercorns, bay leaves, and 1 tablespoon rock salt. Bring to a boil, skim off any foam, cover, and simmer over medium-low heat for 45–50 minutes until the meat is tender when pierced with a fork (do not overboil or the skin will fall off).\n\nPrick and Air-Dry the Skin: Remove the pork from the broth and place on a wire rack skin-side up. Pat dry thoroughly with paper towels, prick the skin densely all over with the tines of a fork or meat tenderizer (avoid piercing deep into the meat), and rub the remaining 1/2 tablespoon salt evenly onto the skin. Refrigerate uncovered on the wire rack for at least 4 hours (or overnight) until the skin feels dry and leathery.\n\nDeep-Fry Until Blistered: Heat 3–4 cups cooking oil in a deep pot or wok over medium-high heat to 180°C (350°F). Carefully lower the pork belly into the hot oil (keep a splatter screen or lid handy as residual moisture may pop) and deep-fry for 12–15 minutes, turning once or twice, until the skin puffs up into golden, crispy cracklings.\n\nRest and Chop: Transfer to a wire rack to drain excess oil and rest for 5 minutes so the juices redistribute. Chop into 1-inch bite-sized pieces and serve with lechon liver sauce or spiced vinegar (sinamak).",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 23,
+    "dish_name": "Bicol Express",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Meat & Coconut Base:",
+      "750 g pork belly (liempo), skin on or off, cut into 1-inch by 1/2-inch strips",
+      "2 cups thin coconut milk (gata, second extraction or canned coconut milk diluted slightly)",
+      "1 cup thick coconut cream (kakang gata, first extraction)",
+      "3 tbsp sautéed shrimp paste (bagoong alamang)",
+      "Chilies & Aromatics:",
+      "6–8 pieces siling haba (long green chilies), sliced diagonally into 1/2-inch pieces",
+      "3–4 pieces siling labuyo (red bird's eye chilies), thinly sliced (remove seeds for milder heat)",
+      "1 medium red onion, peeled and diced",
+      "5 cloves garlic, peeled and minced",
+      "1 thumb-sized piece fresh ginger (approx. 25 g), peeled and minced",
+      "1 tbsp cooking oil",
+      "1/2 tsp ground black pepper"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 35 mins | Servings: 5",
+    "recipe_id": 23,
+    "instructions": "Sauté Aromatics: Heat 1 tablespoon cooking oil in a deep skillet or wok over medium heat. Sauté the minced garlic, diced onion, and minced ginger for 2 minutes until soft and fragrant.\n\nRender the Pork Belly: Add the pork belly strips and cook over medium-high heat for 5–7 minutes, stirring regularly, until the meat turns lightly golden and renders some of its natural fat.\n\nBloom the Shrimp Paste: Push the pork to the side, add the bagoong alamang to the center of the pan, and stir-fry for 1–2 minutes until aromatic, then toss to coat the pork evenly.\n\nSimmer in Coconut Milk: Pour in the 2 cups of thin coconut milk, bring to a gentle boil, then reduce heat to medium-low. Simmer uncovered for 20–25 minutes, stirring occasionally so the milk does not scorch, until the pork is tender and the liquid reduces by half.\n\nFinish with Coconut Cream and Chilies: Pour in the 1 cup of thick coconut cream and add the sliced siling haba, siling labuyo, and ground black pepper. Simmer gently over low heat for 6–8 minutes until the sauce thickens into a rich, creamy coat and natural coconut oil begins to glisten on the surface. Serve hot with plenty of steamed rice.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 24,
+    "dish_name": "Lumpiang Shanghai",
+    "category": "Pork Staples",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Pork Filling:",
+      "500 g ground pork (with 20%–30% fat for moistness)",
+      "1 medium carrot, peeled and very finely minced (or grated and squeezed dry)",
+      "1 medium white or red onion, peeled and very finely minced",
+      "4 cloves garlic, peeled and finely minced",
+      "3 stalks green onions, thinly sliced",
+      "1 large whole egg (acts as binder)",
+      "2 tbsp soy sauce",
+      "1 tsp sesame oil (optional)",
+      "1 tsp fine salt",
+      "1/2 tsp freshly ground black pepper",
+      "Wrappers & Frying:",
+      "25–30 pieces spring roll (lumpia) wrappers, separated carefully",
+      "2 tbsp water in a small bowl (for sealing edges)",
+      "2 1/2 cups cooking oil (for deep-frying)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 30 mins | Cook Time: 15 mins | Servings: 6 (approx. 25–30 rolls)",
+    "recipe_id": 24,
+    "instructions": "Prepare the Filling: In a large mixing bowl, combine the ground pork, finely minced carrot, onion, garlic, green onions, whole egg, soy sauce, sesame oil (if using), salt, and ground black pepper. Mix thoroughly with a fork or clean hands until completely uniform and sticky.\n\nRoll the Lumpia: Lay one lumpia wrapper flat on a clean surface in a diamond or square orientation. Spoon about 1.5 tablespoons of meat filling along the bottom edge, shaping it into a thin, even log about 1/2-inch thick. Fold the left and right sides inward over the ends of the filling, roll tightly upward from the bottom, and dab the top edge with water to seal firmly. Repeat with remaining filling.\n\nDeep-Fry Until Golden and Crisp: Heat 2.5 cups cooking oil in a wide skillet or wok over medium heat to 175°C (350°F) (avoid overly high heat so the wrappers do not burn before the pork cooks inside). Fry the rolls in batches without crowding for 4–5 minutes, turning occasionally, until deeply golden brown and crisp.\n\nDrain and Serve: Transfer to a wire rack or paper towel-lined plate to drain excess oil, slice each roll diagonally into 2–3 bite-sized pieces, and serve hot with sweet chili sauce or banana ketchup.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 25,
+    "dish_name": "Beef Kaldereta",
+    "category": "Beef Dishes",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "​Meat & Braising Base:",
+      "2 lbs (900 g) beef chuck roast (cut into 1.5-inch cubes)",
+      "3 tbsp soy sauce",
+      "1 cup tomato sauce",
+      "1½ cups beef broth",
+      "3 dried bay leaves",
+      "½ tsp freshly ground black pepper",
+      "1 tsp salt",
+      "​Aromatics & Vegetables:",
+      "3 tbsp cooking oil",
+      "6 cloves garlic (minced)",
+      "1 large yellow onion (chopped)",
+      "2–3 Thai bird's eye chilies (siling labuyo, finely minced)",
+      "2 medium Yukon gold potatoes (peeled and cut into 1-inch cubes)",
+      "1 large carrot (peeled and cut into 1-inch chunks)",
+      "1 red bell pepper and 1 green bell pepper (cored and cut into 1-inch squares)",
+      "⅓ cup pitted green olives",
+      "​Richness Thickener:",
+      "⅓ cup (85 g) Filipino liver spread (such as Reno)",
+      "½ cup shredded sharp cheddar cheese",
+      "​"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 1 hour 45 mins | Yield: 6 servings",
+    "recipe_id": 25,
+    "instructions": "​Par-Fry Vegetables & Sear Beef: Heat 3 tbsp oil in a heavy Dutch oven or pot over medium-high heat. Fry the cubed potatoes and carrots for 3–4 minutes until lightly browned on the edges; remove with a slotted spoon and set aside (this prevents them from disintegrating later). Pat the beef cubes dry, season with salt and pepper, and sear in batches for 3–4 minutes per side until a deep brown crust forms; transfer to a plate.\n\n​Sauté Aromatics & Braise: Lower heat to medium and sauté the garlic, onion, and siling labuyo in the pot drippings for 3 minutes, scraping up the browned bits. Return the beef to the pot and pour in the soy sauce, tomato sauce, beef broth, and bay leaves. Bring to a boil, reduce heat to low, cover tightly, and simmer for 1.5 hours (or 30 minutes in an electric pressure cooker) until the beef is tender.\n\n​Emulsify Liver Spread & Cheese: Remove the bay leaves. Stir the liver spread into the simmering sauce until completely dissolved, then add the shredded cheddar cheese in two additions, stirring until velvety and smooth.\n\n​Finish with Vegetables: Add the par-fried potatoes, carrots, bell peppers, and green olives. Simmer uncovered over medium-low heat for 8–10 minutes until the potatoes are fork-tender, the peppers are bright, and the sauce coats the back of a spoon. Adjust seasoning with salt and black pepper before serving.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 26,
+    "dish_name": "Bulalo",
+    "category": "Beef Dishes",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "Meat & Broth:",
+      "1.5 kg beef shanks (kenchi) with thick bone marrow centers",
+      "10 cups cold water (plus extra for initial parboiling)",
+      "1 large white onion, peeled and quartered",
+      "1 tbsp whole black peppercorns",
+      "2 tbsp fish sauce (patis)",
+      "Coarse salt to taste",
+      "Vegetables:",
+      "2 ears sweet yellow corn, husked and cut into 2-inch rounds",
+      "2 medium potatoes, peeled and halved (optional)",
+      "1/2 small green cabbage, core intact and cut into 4 wedges",
+      "1 bunch pechay (bok choy), roots trimmed and leaves separated",
+      "3 stalks green onions, cut into 2-inch lengths"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 2 hrs 30 mins | Servings: 6",
+    "recipe_id": 26,
+    "instructions": "Parboil to Clean the Bones: Place the beef shanks in a large stockpot, cover completely with cold water, and bring to a rolling boil over high heat. Boil for 5 minutes to draw out blood and impurities, then drain in a colander and rinse the beef and pot thoroughly under running water.\n\nSlow-Simmer the Broth: Return the cleaned beef shanks to the pot and add 10 cups of fresh cold water, quartered onion, and whole black peppercorns. Bring to a boil, skim off any remaining surface foam, then lower the heat to the lowest simmer. Cover and cook for 2 to 2.5 hours (or 45–50 minutes in a pressure cooker) until the meat is fall-off-the-bone tender and the marrow is soft.\n\nCook Hearty Vegetables: Add the corn rounds and halved potatoes to the simmering broth. Cook covered over medium heat for 12–15 minutes until the potatoes are fork-tender.\n\nSeason and Add Leafy Greens: Stir in the fish sauce and adjust with salt to taste. Lay the cabbage wedges on top and simmer for 3 minutes, then tuck in the pechay leaves and green onions.\n\nServe: Simmer for 1–2 more minutes until the pechay turns vibrant green and tender-crisp. Ladle into large bowls ensuring each portion gets meat, marrow, broth, and vegetables, and serve with fish sauce, calamansi, and crushed chili on the side.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 27,
+    "dish_name": "Bistek Tagalog",
+    "category": "Beef Dishes",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "Beef & Marinade:",
+      "750 g beef sirloin or tenderloin, thinly sliced (1/4-inch thick) across the grain and lightly pounded",
+      "1/3 cup soy sauce",
+      "1/4 cup fresh calamansi juice (about 8–10 calamansi)",
+      "5 cloves garlic, peeled and minced",
+      "1/2 tsp freshly ground black pepper",
+      "Onions & Sauce:",
+      "2 large white or yellow onions, peeled and sliced into 1/4-inch thick rings",
+      "1/2 cup water or beef broth",
+      "3 tbsp cooking oil (divided)",
+      "1/2 tsp granulated sugar (optional, to balance citrus)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 35 mins | Cook Time: 15 mins | Servings: 4",
+    "recipe_id": 27,
+    "instructions": "Marinate the Beef: In a shallow bowl, combine soy sauce, calamansi juice, minced garlic, and ground black pepper. Submerge the beef slices in the marinade, toss to coat, cover, and marinate for at least 30 minutes at room temperature (or up to 2 hours chilled).\n\nPar-Cook the Onion Garnish: Heat 1 tablespoon cooking oil in a wide skillet over medium heat. Add half of the onion rings and sear for 60–90 seconds just until lightly browned at the edges while remaining crisp-tender. Transfer to a plate and set aside.\n\nSear the Beef: Drain the beef slices (reserve every drop of the marinade). Heat the remaining 2 tablespoons cooking oil in the same skillet over high heat until smoking slightly. Sear the beef in a single layer in two batches for 1–2 minutes per side until browned; transfer seared beef to a plate.\n\nSimmer the Sauce: Lower the heat to medium, toss the remaining raw onion rings into the pan for 1 minute, then pour in the reserved marinade, 1/2 cup water, and sugar (if using), scraping up any browned bits from the bottom of the skillet. Simmer for 3–4 minutes until slightly reduced.\n\nCombine and Serve: Return the seared beef and any accumulated plate juices back into the skillet, simmer for 1–2 minutes to warm through, arrange the reserved seared onion rings on top, and serve hot.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 28,
+    "dish_name": "Beef Pares",
+    "category": "Beef Dishes",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "Beef & Aromatics:",
+      "2 lbs (900 g) beef brisket (with a thin fat cap, cut into 1.5-inch cubes)",
+      "2 tbsp cooking oil",
+      "6 cloves garlic (lightly crushed)",
+      "1 large yellow onion (quartered)",
+      "2.5-inch piece fresh ginger (peeled and smashed)",
+      "​Braising Liquid & Spices:",
+      "½ cup soy sauce",
+      "⅓ cup dark brown sugar",
+      "4 cups water or beef broth",
+      "3 whole star anise pods",
+      "1 cinnamon stick (2-inch piece)",
+      "1 tsp whole black peppercorns",
+      "½ tsp salt",
+      "​Thickener & Garnish:",
+      "2 tbsp cornstarch dissolved in 3 tbsp cold water",
+      "½ cup chopped scallions",
+      "3 tbsp crispy fried garlic",
+      "steamed garlic fried rice (sinangag) and",
+      "clear beef broth for serving"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 2 hours | Yield: 6 servings",
+    "recipe_id": 28,
+    "instructions": "​Sear Aromatics & Beef: Heat 2 tbsp oil in a large heavy pot over medium-high heat. Add the crushed garlic, quartered onion, and smashed ginger; sauté for 2–3 minutes until aromatic and lightly blistered. Add the beef brisket cubes and sear for 5–6 minutes, turning occasionally, until browned on multiple sides.\n\n​Braise with Spices: Pour in the soy sauce, water, brown sugar, star anise, cinnamon stick, peppercorns, and salt. Stir to dissolve the sugar, bring to a boil over high heat, and skim off any surface scum.\n\n​Slow Simmer: Reduce the heat to low, cover with a tight-fitting lid, and simmer gently for 1.5–2 hours until the brisket is melt-in-your-mouth tender.\n\n​Strain & Thicken Gravy: Use a slotted spoon to fish out and discard the star anise pods, cinnamon stick, ginger, and onion pieces. Bring the braising liquid to a gentle boil over medium heat, stir the cornstarch slurry again, and pour it slowly into the pot while stirring constantly. Simmer for 2–3 minutes until the sauce turns glossy and coats the beef. Garnish with scallions and fried garlic.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 29,
+    "dish_name": "Beef Mechado",
+    "category": "Beef Dishes",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "​Beef & Marinade:",
+      "2 lbs (900 g) beef chuck or bottom round (cut into 2-inch cubes; optionally larded with thin strips of pork back fat threaded through the center)",
+      "¼ cup soy sauce",
+      "3 tbsp fresh calamansi juice (or lemon juice), 4 cloves garlic (minced)",
+      "½ tsp ground black pepper",
+      "​Sauce & Aromatics:",
+      "3 tbsp cooking oil",
+      "1 medium yellow onion (sliced into rings)",
+      "4 cloves garlic (minced)",
+      "1 cup tomato sauce",
+      "1½ cups beef broth or water",
+      "2 dried bay leaves",
+      "1 tsp whole black peppercorns",
+      "1½ tsp dark brown sugar",
+      "salt to taste",
+      "​Vegetables:",
+      "2 medium potatoes (peeled and quartered)",
+      "1 large carrot (peeled and sliced into ¾-inch rounds)",
+      "1 red bell pepper (cut into thick strips)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 40 mins (includes marinating) | Cook Time: 1 hour 45 mins | Yield: 6 servings",
+    "recipe_id": 29,
+    "instructions": "​Marinate the Beef: In a glass bowl, combine the beef cubes, soy sauce, calamansi juice, 4 cloves minced garlic, and ground black pepper. Toss thoroughly, cover, and marinate in the refrigerator for at least 30 minutes (up to 2 hours). Drain the beef, reserving every drop of the marinade.\n\n​Par-Fry Vegetables & Brown Beef: Heat 3 tbsp oil in a heavy pot over medium-high heat. Lightly fry the potatoes and carrots for 3 minutes until golden at the edges; remove and set aside. In the same oil, sear the marinated beef cubes in batches for 3–4 minutes until browned on all sides; set aside.\n\n​Simmer the Stew: Lower heat to medium and sauté the remaining minced garlic and sliced onion for 3 minutes until softened. Return the beef to the pot along with the reserved marinade, tomato sauce, beef broth, bay leaves, and whole peppercorns. Bring to a boil, reduce heat to low, cover, and simmer for 1.5 hours until the beef is fork-tender.\n\n​Add Vegetables & Balance Acidity: Stir in the par-fried potatoes, carrots, bell pepper strips, and brown sugar (to balance the tomato and calamansi acidity). Simmer uncovered for 10–12 minutes until the vegetables are tender and the gravy reduces to a rich, glossy consistency. Season with salt if needed.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  },
+  {
+    "dish_id": 30,
+    "dish_name": "Sinigang na Hipon",
+    "category": "Fish & Fresh Seafood",
+    "main_ingredient": "shrimp",
+    "ingredients_raw": [
+      "Shrimp & Broth:",
+      "500 g medium-to-large fresh shrimp (hipon), whiskers and sharp horn trimmed, deveined (leave heads and shells on for rich broth)",
+      "6 cups water or second rice washing (hugas-bigas)",
+      "1 packet (40 g) tamarind soup base mix (sinigang sa sampalok)",
+      "2 tbsp fish sauce (patis)",
+      "2 medium ripe tomatoes, quartered",
+      "1 medium red onion, peeled and quartered",
+      "3 pieces siling haba",
+      "Vegetables:",
+      "1 medium white radish (labanos), peeled and sliced diagonally into 1/4-inch rounds",
+      "1 bunch yardlong string beans (sitaw), trimmed and cut into 2-inch lengths",
+      "2 medium Asian eggplants (talong), ends trimmed and sliced diagonally",
+      "6 pieces fresh okra, stems trimmed",
+      "1 bunch water spinach (kangkong), trimmed and leaves separated"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 20 mins | Servings: 4–5",
+    "recipe_id": 30,
+    "instructions": "Simmer Aromatic Base: In a soup pot, bring the 6 cups of water (or hugas-bigas), quartered tomatoes, and quartered onion to a boil over medium-high heat. Simmer for 5 minutes until the tomatoes soften and tint the broth.\n\nSeason with Tamarind and Patis: Stir in the tamarind soup base mix and fish sauce until dissolved.\n\nCook Vegetables in Stages: Add the sliced labanos and string beans first; simmer for 4 minutes. Next, add the sliced eggplants, okra, and whole siling haba; simmer for another 3–4 minutes until tender.\n\nCook the Shrimp and Kangkong Quickly: Drop the shrimp into the simmering broth and cook for 3–4 minutes just until their shells turn bright orange-pink and curl into a C-shape. Immediately lay the kangkong leaves on top, cover, and turn off the heat so the shrimp stay plump and tender. Serve hot.",
+    "linked_ingredients": [
+      "shrimp"
+    ]
+  },
+  {
+    "dish_id": 31,
+    "dish_name": "Ginataang Tilapia",
+    "category": "Fish & Fresh Seafood",
+    "main_ingredient": "tilapia",
+    "ingredients_raw": [
+      "Fish & Greens:",
+      "2 whole fresh tilapia (approx. 350–400 g each), scaled, gutted, gills removed, washed, and scored twice diagonally on each side",
+      "1 bunch pechay (bok choy) or mustard greens (mustasa), trimmed and washed",
+      "1/2 tsp coarse salt (for seasoning fish)",
+      "Cooking oil for pan-frying",
+      "Coconut Sauce & Aromatics:",
+      "1 1/2 cups thin coconut milk (gata)",
+      "1/2 cup thick coconut cream (kakang gata)",
+      "1 thumb-sized piece fresh ginger (approx. 25 g), peeled and cut into thin matchsticks",
+      "1 medium red onion, peeled and sliced",
+      "4 cloves garlic, peeled and minced",
+      "3 pieces siling haba (long green chilies)",
+      "1 1/2 tbsp fish sauce (patis)",
+      "1/2 tsp ground black pepper",
+      "1 tbsp cooking oil (for sautéing)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 20 mins | Servings: 4",
+    "recipe_id": 31,
+    "instructions": "Pan-Fry the Tilapia: Pat the tilapia thoroughly dry with paper towels and rub lightly with 1/2 teaspoon salt. Heat 1/3 cup cooking oil in a wide skillet over medium-high heat and pan-fry the tilapia for 3–4 minutes per side until the skin is lightly golden and firm (this keeps the fish from breaking apart in the sauce). Drain on paper towels.\n\nSauté Aromatics: In a clean wide pan, heat 1 tablespoon cooking oil over medium heat. Sauté the ginger matchsticks, minced garlic, and sliced onion for 2 minutes until fragrant.\n\nSimmer Fish in Coconut Milk: Pour in the 1 1/2 cups of thin coconut milk and fish sauce; bring to a gentle simmer. Carefully nestle the pan-fried tilapia into the sauce and simmer over low heat for 6–7 minutes, spooning the coconut milk over the fish occasionally.\n\nFinish with Coconut Cream and Greens: Pour in the thick coconut cream and add the siling haba, pechay leaves, and ground black pepper. Simmer gently for 2–3 minutes until the pechay wilts and the sauce thickens into a rich glaze. Serve hot.",
+    "linked_ingredients": [
+      "tilapia"
+    ]
+  },
+  {
+    "dish_id": 32,
+    "dish_name": "Relyenong Bangus",
+    "category": "Fish & Fresh Seafood",
+    "main_ingredient": "milkfish",
+    "ingredients_raw": [
+      "Fish & Skin Marinade:",
+      "1 large whole milkfish (bangus, approx. 800–900 g), scaled and gutted through the gill opening (keep belly skin intact, head and tail attached)",
+      "2 tbsp soy sauce + 2 tbsp fresh calamansi juice (for marinating the skin)",
+      "Stuffing:",
+      "Flaked, deboned flesh extracted from the bangus",
+      "1 medium carrot, peeled and very finely diced",
+      "1 medium potato, peeled and very finely diced",
+      "1/2 cup frozen or canned green peas",
+      "1 medium red onion, peeled and finely chopped",
+      "4 cloves garlic, peeled and minced",
+      "1/4 cup seedless raisins (optional)",
+      "1 large whole egg, beaten (binds the stuffing)",
+      "2 tbsp soy sauce",
+      "1/2 tsp fine salt and 1/2 tsp ground black pepper",
+      "2 tbsp cooking oil (for sautéing stuffing) + 1 1/2 cups cooking oil (for frying)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 45 mins | Cook Time: 20 mins | Servings: 5",
+    "recipe_id": 32,
+    "instructions": "Extract the Flesh Without Tearing Skin: Gently bend the bangus back and forth to loosen the meat from the skin. Snap the spine near the head and tail and pull it out through the gill opening. Insert a long-handled spoon through the neck cavity and carefully scrape out all the flesh, leaving the skin, head, and tail intact.\n\nMarinate the Fish Skin: Rub the empty bangus skin inside and out with 2 tablespoons soy sauce and 2 tablespoons calamansi juice; set aside for 15 minutes.\n\nCook and Debone the Flesh: Steam or boil the scraped bangus flesh for 5–6 minutes until opaque. Let cool, then carefully flake the meat with your fingers, removing every single pin bone.\n\nCook the Stuffing: Heat 2 tablespoons oil in a skillet over medium heat. Sauté the minced garlic, chopped onion, diced carrot, and diced potato for 4–5 minutes until tender. Add the flaked deboned bangus, green peas, raisins, 2 tablespoons soy sauce, salt, and black pepper; stir-fry for 3 minutes until well combined and moisture evaporates. Transfer to a bowl to cool slightly, then mix in the beaten egg.\n\nStuff, Seal, and Fry: Pat the marinated fish skin dry. Pack the stuffing firmly back into the skin until it regains its plump fish shape, and sew the neck opening shut with kitchen twine or secure with toothpicks. Heat 1.5 cups oil in a wide pan over medium heat and fry the stuffed bangus for 5–6 minutes per side until golden brown and crisp. Drain, rest for 5 minutes, and slice into 1-inch thick rounds.",
+    "linked_ingredients": [
+      "milkfish"
+    ]
+  },
+  {
+    "dish_id": 33,
+    "dish_name": "Bangus Paksiw",
+    "category": "Fish & Fresh Seafood",
+    "main_ingredient": "milkfish",
+    "ingredients_raw": [
+      "Fish & Vegetables:",
+      "1 large whole milkfish (bangus, about 1.5 lbs / 680 g)scaled, gutted, fins trimmed, and sliced crosswise into 5 steaks (about 1.5 inches thick); 3 green finger chilies (siling haba)",
+      "​Aromatics & Broth:",
+      "¾ cup cane vinegar (sukang paombong or white cane vinegar)",
+      "½ cup water",
+      "1 head garlic (cloves peeled and smashed with the flat of a knife)",
+      "2.5-inch piece fresh ginger (peeled and sliced into ¼-inch coins)",
+      "1 medium red onion (sliced into wedges)",
+      "1 tbsp fish sauce (patis)",
+      "1 tsp whole black peppercorns",
+      "½ tsp coarse sea salt",
+      "1 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 20 mins (plus 4–12 hrs marinating) | Cook Time: 30 mins | Yield: 4 servings\n​Ingredients",
+    "recipe_id": 33,
+    "instructions": "​Marinate Chicken: Whisk together the minced lemongrass, calamansi juice, cane vinegar, garlic, ginger, brown sugar, salt, and black pepper until sugar dissolves. Rub thoroughly into the slashed chicken leg quarters, cover, and refrigerate for at least 4 hours or overnight.\n\n​Make Atsuete Basting Oil: In a small saucepan over medium-low heat, warm the ¼ cup cooking oil with the annatto seeds and crushed garlic for 2–3 minutes until the oil turns deep red-orange (do not burn the seeds). Strain into a small bowl and stir in the 2 tbsp butter until melted.\n\n​Grill & Baste: Preheat a charcoal grill (or oven broiler) to medium heat (375°F / 190°C). Place chicken skin-side up first and grill for 25–30 minutes total, flipping every 5 minutes and brushing generously with the warm atsuete butter oil after every turn, until the skin is blistered and charred in spots and the internal thigh temperature reaches 175°F (80°C).\n\n​Serve: Serve over steamed rice drizzled with extra atsuete oil alongside the soy-vinegar-calamansi dipping sauce.",
+    "linked_ingredients": [
+      "milkfish"
+    ]
+  },
+  {
+    "dish_id": 35,
+    "dish_name": "Ginataang Hipon",
+    "category": "Ginataang Dishes",
+    "main_ingredient": "shrimp",
+    "ingredients_raw": [
+      "Seafood & Coconut Base:",
+      "500 g medium-to-large fresh shrimp (hipon), whiskers and sharp rostrum trimmed, deveined (keep shells and heads on for maximum flavor, or peel leaving tails intact)",
+      "1 1/2 cups thin coconut milk (gata)",
+      "1/2 cup thick coconut cream (kakang gata)",
+      "1 1/2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "Aromatics & Vegetables:",
+      "1 cup squash (kalabasa), peeled and cut into 1-inch cubes (optional)",
+      "1 bunch string beans (sitaw), trimmed and cut into 2-inch pieces (optional)",
+      "1 medium red onion, peeled and diced",
+      "4 cloves garlic, peeled and minced",
+      "1 thumb-sized piece fresh ginger (approx. 20 g), peeled and julienned",
+      "2–3 pieces siling haba (long green chilies), sliced diagonally",
+      "1 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 15 mins | Servings: 4",
+    "recipe_id": 35,
+    "instructions": "Sauté Aromatics: Heat 1 tablespoon cooking oil in a wide skillet over medium heat. Sauté the minced garlic, diced onion, and julienned ginger for 2 minutes until fragrant.\n\nSimmer Coconut Milk and Optional Veggies: Pour in the 1 1/2 cups of thin coconut milk and fish sauce; bring to a gentle simmer. If including squash and string beans, add the squash first and simmer for 4 minutes, then add the string beans for 2 minutes.\n\nCook the Shrimp: Lay the shrimp evenly in the simmering coconut milk and pour in the 1/2 cup of thick coconut cream along with the sliced siling haba and ground black pepper.\n\nFinish Quickly: Simmer gently over medium-low heat for 4–5 minutes, turning the shrimp halfway through, just until the shells turn bright orange-pink, the flesh turns opaque, and the coconut sauce thickens slightly. Do not overcook or the shrimp will become rubbery. Serve immediately with warm steamed rice.",
+    "linked_ingredients": [
+      "shrimp"
+    ]
+  },
+  {
+    "dish_id": 37,
+    "dish_name": "Express na Tokwa",
+    "category": "Ginataang Dishes",
+    "main_ingredient": "tofu",
+    "ingredients_raw": [
+      "Tofu & Coconut Sauce:",
+      "400 g extra-firm tofu (tokwa), drained, pressed dry, and cut into 3/4-inch cubes",
+      "1 1/2 cups thin coconut milk (gata)",
+      "1/2 cup thick coconut cream (kakang gata)",
+      "1 1/2 tbsp sautéed shrimp paste (bagoong alamang)",
+      "Aromatics & Chilies:",
+      "4–5 pieces siling haba (long green chilies), sliced diagonally",
+      "2–3 pieces siling labuyo (bird's eye chilies), finely chopped",
+      "1 medium red onion, peeled and diced",
+      "4 cloves garlic, peeled and minced",
+      "1 thumb-sized piece fresh ginger (approx. 20 g), peeled and minced",
+      "1/2 tsp ground black pepper",
+      "Cooking oil for frying tofu + 1 tbsp for sautéing"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 20 mins | Servings: 4",
+    "recipe_id": 37,
+    "instructions": "Crisp the Tofu: Pat the tofu cubes completely dry with paper towels. Heat 1 cup cooking oil in a skillet over medium-high heat and fry the tofu cubes for 5–6 minutes, turning occasionally, until golden brown and crispy on all sides. Drain on paper towels and set aside.\n\nSauté Aromatics and Bagoong: Pour off the frying oil, leaving 1 tablespoon in the pan over medium heat. Sauté the minced garlic, diced onion, and minced ginger for 2 minutes until fragrant. Stir in the bagoong alamang and cook for 1 minute.\n\nSimmer Coconut Milk: Pour in the 1 1/2 cups of thin coconut milk, bring to a gentle simmer, and cook uncovered for 5 minutes until slightly reduced.\n\nCombine Tofu and Coconut Cream: Gently fold in the crispy fried tofu cubes, thick coconut cream, sliced siling haba, siling labuyo, and ground black pepper.\n\nThicken and Serve: Simmer over low heat for 5–7 minutes until the coconut cream thickens into a rich sauce clinging to the tofu and natural coconut oil starts to appear. Serve hot with steamed rice.",
+    "linked_ingredients": [
+      "tofu"
+    ]
+  },
+  {
+    "dish_id": 39,
+    "dish_name": "Ginisang Munggo",
+    "category": "Vegetables & Tofu",
+    "main_ingredient": "mung beans",
+    "ingredients_raw": [
+      "Beans & Proteins:",
+      "1 cup dried green mung beans (munggo), picked over and rinsed",
+      "5 cups water (for boiling beans, plus extra if needed)",
+      "200 g pork belly (liempo), cut into 1/2-inch cubes",
+      "150 g small shrimp, peeled and deveined (optional)",
+      "Aromatics, Greens & Toppings:",
+      "1 cup fresh malunggay (moringa) leaves or spinach (alugbati)",
+      "1 small bitter melon (ampalaya), halved, seeded, and thinly sliced (optional)",
+      "2 medium ripe tomatoes, diced",
+      "1 medium red onion, peeled and chopped",
+      "4 cloves garlic, peeled and minced",
+      "2 tbsp fish sauce (patis)",
+      "1/2 tsp ground black pepper",
+      "2 tbsp cooking oil",
+      "1/2 cup crushed pork chicharon (for garnish)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 45 mins | Servings: 5",
+    "recipe_id": 39,
+    "instructions": "Boil the Mung Beans: Combine the rinsed mung beans and 5 cups water in a pot. Bring to a boil over medium-high heat, then reduce heat to medium-low and simmer uncovered for 30–35 minutes until the beans are completely soft and splitting open. Lightly mash a portion of the beans with the back of a spoon to naturally thicken the soup; set aside with its cooking liquid.\n\nSauté Aromatics and Pork: In a separate deep pot, heat 2 tablespoons cooking oil over medium heat. Sauté the minced garlic and chopped onion for 2 minutes, then add the diced tomatoes and cook for 3 minutes until soft and juicy. Add the pork belly cubes and cook for 5 minutes until lightly browned.\n\nAdd Shrimp and Boiled Munggo: Stir in the peeled shrimp and fish sauce, cooking for 1 minute until the shrimp turn pink. Pour the cooked mung beans and their liquid into the pot, bring to a simmer, and cook for 5 minutes (add 1/2 cup hot water if you prefer a soupier consistency).\n\nWilt the Greens and Serve: Stir in the sliced ampalaya (if using) for 2 minutes, then add the malunggay leaves and ground black pepper. Simmer for 1 minute until the greens are tender, ladle into bowls, top generously with crushed chicharon, and serve hot.",
+    "linked_ingredients": [
+      "mung beans"
+    ]
+  },
+  {
+    "dish_id": 40,
+    "dish_name": "Ginisang Sayote",
+    "category": "Vegetables & Tofu",
+    "main_ingredient": "sayote",
+    "ingredients_raw": [
+      "Vegetables & Protein:",
+      "3 medium sayote (chayote), peeled, halved, seed core scooped out, and cut into thin 2-inch strips",
+      "200 g ground pork or thinly sliced chicken breast",
+      "1 medium carrot, peeled and julienned (optional, for color)",
+      "Aromatics & Seasonings:",
+      "2 medium ripe tomatoes, diced",
+      "1 medium red onion, peeled and chopped",
+      "4 cloves garlic, peeled and minced",
+      "1/2 cup chicken broth or water",
+      "1 1/2 tbsp fish sauce (patis)",
+      "1/4 tsp freshly ground black pepper",
+      "2 tbsp cooking oil"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Time: 15 mins | Cook Time: 12 mins | Servings: 4",
+    "recipe_id": 40,
+    "instructions": "Sauté Aromatics: Heat 2 tablespoons cooking oil in a wide skillet or wok over medium heat. Sauté the minced garlic and chopped onion for 1–2 minutes until fragrant, then add the diced tomatoes and cook for 2 minutes until softened and pulpy.\n\nBrown the Meat: Add the ground pork (or sliced chicken breast) and stir-fry over medium-high heat for 4–5 minutes, breaking up any lumps, until cooked through and lightly browned. Season with fish sauce and ground black pepper.\n\nStir-Fry the Sayote: Add the sayote strips and julienned carrots into the skillet; toss well for 2 minutes so the vegetables absorb the savory drippings.\n\nSteam-Simmer Until Crisp-Tender: Pour in 1/2 cup chicken broth or water, cover with a lid, and simmer over medium heat for 4–5 minutes until the sayote turns translucent around the edges while retaining a pleasant crunch. Taste, adjust seasoning if needed, and serve immediately.",
+    "linked_ingredients": [
+      "sayote"
+    ]
+  },
+  {
+    "dish_id": 41,
+    "dish_name": "Tokwa’t Baboy",
+    "category": "Vegetables & Tofu",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Tofu & Pork:",
+      "400 g extra-firm tofu (tokwa), drained, pressed dry, and cut into 3/4-inch cubes",
+      "350 g pork belly (liempo) or pork ears (tenga ng baboy)",
+      "1 tsp whole peppercorns, 2 bay leaves, and 1 tsp salt (for boiling pork)",
+      "1 1/2 cups cooking oil (for deep-frying tofu)",
+      "Vinegar-Soy Sauce Dressing:",
+      "3/4 cup cane vinegar (sukang Paombong)",
+      "1/4 cup soy sauce",
+      "1 tbsp dark brown sugar",
+      "1 medium red onion, peeled and finely diced",
+      "2–3 pieces siling labuyo (bird's eye chilies), finely chopped",
+      "2 stalks green onions, thinly sliced",
+      "1/4 tsp freshly ground black pepper"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 35 mins | Servings: 4–5",
+    "recipe_id": 41,
+    "instructions": "Boil the Pork: Place the pork belly or pork ears in a pot with enough water to cover, peppercorns, bay leaves, and 1 teaspoon salt. Bring to a boil, skim off scum, and simmer covered for 30–35 minutes until tender. Drain, cool slightly, and slice into 1/2-inch bite-sized pieces.\n\nDeep-Fry the Tofu: Pat the tofu cubes completely dry with paper towels. Heat 1.5 cups cooking oil in a skillet over medium-high heat and fry the tofu cubes for 5–6 minutes, turning occasionally, until golden brown and crispy on all sides. Drain on paper towels.\n\nWhisk the Vinegar-Soy Dressing: In a bowl, combine the cane vinegar, soy sauce, brown sugar, diced red onion, chopped siling labuyo, and ground black pepper, stirring until the sugar dissolves completely.\n\nCombine and Serve: Arrange the crispy fried tofu cubes and sliced boiled pork together on a serving platter. Pour the vinegar-soy sauce mixture generously over the top (or serve the dressing on the side so the tofu stays extra crunchy), garnish with sliced green onions, and serve immediately.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 42,
+    "dish_name": "Pancit Bihon Guisado",
+    "category": "Noodles & Pasta (Pancit)",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "Noodles & Proteins:",
+      "250 g dried bihon (thin rice vermicelli noodles)",
+      "200 g chicken breast, boiled in 3.5 cups water and shredded (reserve 3 cups of the boiling broth)",
+      "150 g pork belly, thinly sliced into small strips",
+      "150 g small shrimp, peeled and deveined (optional)",
+      "Vegetables & Seasonings:",
+      "1 large carrot, peeled and cut into thin matchsticks",
+      "1/4 small green cabbage, cored and thinly shredded",
+      "1 cup snow peas (sitsaro) or thinly sliced green beans, strings removed",
+      "1 medium red onion, peeled and thinly sliced",
+      "5 cloves garlic, peeled and minced",
+      "1/4 cup soy sauce",
+      "1 1/2 tbsp oyster sauce",
+      "1/2 tsp freshly ground black pepper",
+      "2 tbsp cooking oil",
+      "Calamansi halves and chopped green onions for garnish"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 25 mins | Cook Time: 20 mins | Servings: 6",
+    "recipe_id": 42,
+    "instructions": "Soak the Bihon Noodles: Submerge the dried bihon noodles in a large bowl of room-temperature water for 10 minutes just until pliable (do not oversoak or they will turn mushy); drain thoroughly in a colander.\n\nSauté Aromatics and Meats: Heat 2 tablespoons cooking oil in a large wok over medium-high heat. Sauté the minced garlic and sliced onion for 2 minutes until fragrant. Add the pork belly strips and stir-fry for 4 minutes until lightly browned, then add the shredded chicken and shrimp (if using) for 1–2 minutes.\n\nPar-Cook Vegetables and Simmer Broth: Toss in the carrot matchsticks and snow peas for 1 minute, then pour in the 3 cups of reserved chicken broth, soy sauce, oyster sauce, and ground black pepper. Bring to a full boil.\n\nAbsorb Broth into Noodles: Add the drained bihon noodles to the boiling broth and toss continuously with two wooden spoons or tongs over medium heat for 3–4 minutes until the noodles soften and absorb all the savory liquid.\n\nFinish with Cabbage and Serve: Fold in the shredded cabbage and toss for 1–2 minutes until crisp-tender. Transfer to a platter, garnish with green onions, and serve hot with fresh calamansi halves.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 43,
+    "dish_name": "Pancit Palabok",
+    "category": "Noodles & Pasta (Pancit)",
+    "main_ingredient": "shrimp",
+    "ingredients_raw": [
+      "Noodles & Palabok Gravy:",
+      "400 g thin round rice noodles (bihon or thin palabok noodles)",
+      "3 cups shrimp broth (simmered from shrimp heads/shells and strained)",
+      "1/3 cup annatto (atsuete) oil",
+      "1/3 cup cornstarch dissolved in 1/2 cup cold water",
+      "150 g ground pork",
+      "1/3 cup tinapa (smoked fish) flakes, deboned",
+      "2 tbsp fish sauce (patis)",
+      "1 medium onion, peeled and finely chopped",
+      "5 cloves garlic, peeled and minced",
+      "1/2 tsp freshly ground black pepper",
+      "Toppings:",
+      "200 g medium shrimp, boiled and peeled",
+      "2 blocks firm tofu (tokwa), fried golden and cut into 1/2-inch cubes",
+      "2 hard-boiled eggs, peeled and sliced",
+      "1/2 cup crushed pork chicharon",
+      "2 tbsp toasted crispy garlic bits",
+      "3 stalks green onions, thinly sliced",
+      "Calamansi halves"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 30 mins | Cook Time: 25 mins | Servings: 6",
+    "recipe_id": 43,
+    "instructions": "Cook the Noodles: Boil the thin rice noodles in water for 3–4 minutes until tender, drain thoroughly in a colander, and arrange neatly on a wide serving platter.\n\nSauté Ground Pork and Aromatics: Heat the annatto oil in a saucepan over medium heat. Sauté the minced garlic and chopped onion for 2 minutes until soft. Add the ground pork and cook for 4–5 minutes, breaking up lumps, until browned. Stir in half of the tinapa flakes and fish sauce.\n\nMake the Orange Gravy: Pour in the 3 cups of shrimp broth and bring to a boil. Give the cornstarch slurry a quick stir and whisk it slowly into the boiling broth. Simmer over medium-low heat for 3–4 minutes, stirring continuously, until thick, smooth, and glossy. Season with ground black pepper.\n\nAssemble and Garnish: Ladle the hot orange palabok gravy generously over the bed of noodles. Layer on the boiled shrimp, crispy fried tofu cubes, sliced hard-boiled eggs, crushed chicharon, remaining tinapa flakes, toasted garlic bits, and sliced green onions. Serve immediately with calamansi.",
+    "linked_ingredients": [
+      "shrimp"
+    ]
+  },
+  {
+    "dish_id": 44,
+    "dish_name": "Pancit Malabon",
+    "category": "Noodles & Pasta (Pancit)",
+    "main_ingredient": "shrimp",
+    "ingredients_raw": [
+      "Noodles & Orange Shrimp Sauce:",
+      "400 g thick round rice noodles (pancit luglug or thick palabok noodles)",
+      "3 cups rich shrimp broth (made by simmering peeled shrimp heads and shells in water for 15 minutes, then straining)",
+      "1/2 cup annatto (atsuete) oil (made by steeping 3 tbsp annatto seeds in 1/2 cup warm oil, then straining)",
+      "3 tbsp all-purpose flour (or cornstarch) dissolved in 1/3 cup cold water",
+      "1/3 cup tinapa (smoked fish) flakes, bones carefully removed",
+      "1/2 cup crushed pork chicharon (divided)",
+      "2 tbsp fish sauce (patis)",
+      "1 medium onion, peeled and finely chopped",
+      "5 cloves garlic, peeled and minced",
+      "1/2 tsp freshly ground black pepper",
+      "Traditional Toppings:",
+      "250 g medium shrimp, boiled, peeled, and halved lengthwise",
+      "200 g pork belly, boiled until tender and thinly sliced",
+      "3 hard-boiled eggs, peeled and sliced into wedges or rounds",
+      "2 tbsp toasted crispy garlic bits",
+      "3 stalks green onions, thinly sliced",
+      "Calamansi halves"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 30 mins | Cook Time: 25 mins | Servings: 6",
+    "recipe_id": 44,
+    "instructions": "Cook the Thick Noodles: Bring a large pot of water to a boil and cook the thick round rice noodles for 8–10 minutes (or per package instructions) until tender yet chewy. Drain thoroughly, toss with 1 tablespoon oil to prevent sticking, and set aside.\n\nPrepare the Malabon Sauce: Heat the remaining annatto oil in a wide skillet or wok over medium heat. Sauté the minced garlic and chopped onion for 2 minutes until soft. Stir in half of the tinapa flakes and half of the crushed chicharon, cooking for 1 minute.\n\nThicken with Shrimp Broth: Pour in the 3 cups of strained shrimp broth and fish sauce; bring to a boil. Slowly whisk in the flour/cornstarch slurry and simmer over medium-low heat for 3–4 minutes, stirring constantly, until thick, glossy, and vibrant orange. Season with ground black pepper.\n\nToss Noodles in Sauce: Unlike palabok where sauce is ladled on top, add the cooked thick noodles directly into the wok of orange sauce and toss thoroughly until every strand is heavily coated.\n\nPlate and Garnish: Transfer the saucy noodles onto a large platter and arrange the boiled shrimp, pork belly slices, hard-boiled eggs, remaining tinapa flakes, remaining crushed chicharon, toasted garlic, and green onions on top. Serve with calamansi..",
+    "linked_ingredients": [
+      "shrimp"
+    ]
+  },
+  {
+    "dish_id": 45,
+    "dish_name": "Lomi",
+    "category": "Noodles & Pasta (Pancit)",
+    "main_ingredient": "pork",
+    "ingredients_raw": [
+      "Noodles & Meats:",
+      "500 g fresh thick lomi egg noodles",
+      "200 g pork belly, thinly sliced",
+      "150 g boneless chicken breast, thinly sliced",
+      "150 g pork liver, thinly sliced",
+      "4 pieces meatballs or kikiam, sliced (optional)",
+      "Broth, Thickener & Eggs:",
+      "6 cups rich chicken or pork broth",
+      "2 tbsp soy sauce",
+      "1 tbsp fish sauce (patis)",
+      "3 tbsp cornstarch dissolved in 1/3 cup cold water (slurry)",
+      "2 large eggs, lightly beaten",
+      "1 cup shredded green cabbage or pechay",
+      "1 medium onion, peeled and chopped",
+      "4 cloves garlic, peeled and minced",
+      "2 tbsp cooking oil",
+      "1/2 tsp freshly ground black pepper",
+      "Toppings:",
+      "Chopped green onions, toasted garlic bits, crushed chicharon, and calamansi halves"
+    ],
+    "meal_times": "{Dinner}",
+    "description": "Prep Time: 20 mins | Cook Time: 20 mins | Servings: 5",
+    "recipe_id": 45,
+    "instructions": "Sauté Aromatics and Meats: Heat 2 tablespoons cooking oil in a large soup pot over medium heat. Sauté the minced garlic and chopped onion for 2 minutes until fragrant. Add the sliced pork belly and chicken breast, stir-frying for 4 minutes until lightly browned, then add the sliced pork liver and meatballs and cook for 2 minutes.\n\nBuild the Broth: Stir in the soy sauce and fish sauce, then pour in the 6 cups of broth and bring to a rolling boil.\n\nCook the Lomi Noodles: Add the fresh lomi noodles (do not rinse them beforehand, as their surface starch helps give the soup body) and simmer for 4–5 minutes until tender.\n\nThicken and Add Cabbage: Stir the cornstarch slurry well and pour it gradually into the boiling soup while stirring constantly until the broth transforms into a thick, velvety gravy. Stir in the shredded cabbage and ground black pepper, cooking for 1 minute.\n\nRibbon the Eggs and Serve: Lower the heat and slowly drizzle the beaten eggs in a thin stream while stirring gently with a fork to create silky egg ribbons. Ladle into bowls and top with green onions, toasted garlic, chicharon, and calamansi on the side.",
+    "linked_ingredients": [
+      "pork"
+    ]
+  },
+  {
+    "dish_id": 46,
+    "dish_name": "Arroz Caldo",
+    "category": "Soups, Porridges & Snacks",
+    "main_ingredient": "chicken",
+    "ingredients_raw": [
+      "​Rice & Protein:",
+      "1 cup (200 g) glutinous white rice (malagkit)",
+      "½ cup (100 g) jasmine rice",
+      "1.5 lbs (680 g) bone-in, skin-on chicken thighs and wings (cut into 2-inch serving pieces)",
+      "​Aromatics & Oils:",
+      "3 tbsp cooking oil",
+      "1 head garlic (6 cloves thinly sliced for frying, 6 cloves finely minced)",
+      "1 medium yellow onion (finely diced)",
+      "2.5-inch piece fresh ginger (peeled and sliced into thin matchsticks)",
+      "​Broth & Seasonings:",
+      "7 cups chicken broth (plus 1 cup hot water on standby)",
+      "2½ tbsp fish sauce (patis)",
+      "½ tsp kasubha (safflower threads) or ½ tsp turmeric powder",
+      "¾ tsp freshly ground black pepper",
+      "1 tsp salt",
+      "​Garnishes & Condiments:",
+      "4 hard-boiled eggs (peeled and halved)",
+      "4 stalks scallions (thinly sliced)",
+      "6 calamansi halves",
+      "extra patis and",
+      "freshly ground black pepper"
+    ],
+    "meal_times": "{Breakfast,Dinner}",
+    "description": "Prep Time: 15 mins | Cook Time: 40 mins | Yield: 6 servings",
+    "recipe_id": 46,
+    "instructions": "Rinse Rice & Fry Garlic: Combine the glutinous and jasmine rice in a bowl, rinse twice with cold water until mostly clear, and drain well. Heat 3 tbsp oil in a heavy-bottomed pot over medium heat. Add the thinly sliced garlic and fry for 2–3 minutes, stirring constantly, until golden brown. Immediately scoop out onto a paper towel-lined plate (it will crisp as it cools).\n\n​Sauté Aromatics & Chicken: In the remaining garlic-infused oil over medium heat, sauté the ginger matchsticks for 1½ minutes until fragrant. Add the minced garlic and diced onion; cook for 3 minutes until soft and translucent. Add the chicken pieces, season with 1 tsp salt and ½ tsp black pepper, and sear for 5 minutes until lightly browned on all sides.\n\n​Toast Rice & Simmer: Pour in the patis and let it sizzle for 30 seconds. Add the drained rice and kasubha threads; stir continuously for 2 minutes to coat the grains in oil and aromatics. Pour in the 7 cups of chicken broth and bring to a boil over medium-high heat.\n\n​Cook to Porridge Consistency: Lower the heat to medium-low, cover partially, and simmer for 25–30 minutes. Stir every 4–5 minutes—scraping the bottom of the pot—so the glutinous rice does not scorch. If the porridge becomes thicker than heavy cream before the rice grains fully burst, stir in ½ to 1 cup of hot water.\n\n\n​Serve: Taste and adjust with additional patis and black pepper. Ladle into deep bowls and top generously with crispy fried garlic, scallions, and halved boiled eggs, with calamansi on the side.",
+    "linked_ingredients": [
+      "chicken"
+    ]
+  },
+  {
+    "dish_id": 47,
+    "dish_name": "Lugaw at Tokwa",
+    "category": "Soups, Porridges & Snacks",
+    "main_ingredient": "tofu",
+    "ingredients_raw": [
+      "Porridge (Lugaw):",
+      "3/4 cup glutinous rice (malagkit) + 1/4 cup regular jasmine rice, mixed and rinsed well",
+      "7–8 cups chicken broth (or water + 1 chicken bouillon cube)",
+      "1 large thumb-sized piece fresh ginger (approx. 40 g), peeled and cut into thin matchsticks",
+      "1 medium yellow onion, peeled and diced",
+      "4 cloves garlic, peeled and minced",
+      "2 tbsp fish sauce (patis)",
+      "1/2 tsp freshly ground black pepper",
+      "2 tbsp cooking oil",
+      "Toppings (Tokwa & Garnish):",
+      "250 g extra-firm tofu (tokwa), pressed dry, cut into 3/4-inch cubes, and fried until crisp",
+      "3 hard-boiled eggs, peeled and halved",
+      "3 tbsp toasted crispy garlic bits",
+      "3 stalks green onions, thinly sliced",
+      "Calamansi halves and soy-vinegar dip on the side"
+    ],
+    "meal_times": "{Breakfast}",
+    "description": "Prep Time: 15 mins | Cook Time: 35 mins | Servings: 4–5",
+    "recipe_id": 47,
+    "instructions": "Fry the Tofu Cubes: Heat 1/2 cup cooking oil in a skillet over medium-high heat and deep-fry the tofu cubes for 5 minutes until golden brown and crispy on all sides. Drain on paper towels.\n\nSauté Aromatics and Toast Rice: In a heavy-bottomed soup pot, heat 2 tablespoons cooking oil over medium heat. Sauté the ginger matchsticks, minced garlic, and diced onion for 2–3 minutes until aromatic. Add the drained rice and stir-fry for 1–2 minutes until the grains are coated in oil and slightly translucent; stir in the fish sauce.\n\nSimmer Into Creamy Porridge: Pour in 7 cups of chicken broth and bring to a boil over medium-high heat. Immediately reduce the heat to low and simmer uncovered for 25–30 minutes, stirring every 3–4 minutes from the bottom of the pot so the glutinous rice does not stick or scorch, until the grains burst into a thick, creamy porridge (add extra hot broth or water if it becomes too thick).\n\nAssemble and Serve: Ladle the steaming lugaw into bowls and top generously with crispy fried tofu cubes, halved hard-boiled eggs, toasted garlic bits, chopped green onions, and a crack of black pepper. Serve with calamansi.",
+    "linked_ingredients": [
+      "tofu"
+    ]
+  },
+  {
+    "dish_id": 48,
+    "dish_name": "Beef Batchoy",
+    "category": "Soups, Porridges & Snacks",
+    "main_ingredient": "beef",
+    "ingredients_raw": [
+      "Broth & Meats:",
+      "1.5 lbs (680 g) bone-in beef shank or brisket",
+      "½ lb (225 g) pork tenderloin or pork belly",
+      "¼ lb (115 g) pork liver (thinly sliced into strips)",
+      "10 cups water",
+      "1 medium yellow onion (quartered)",
+      "1 tbsp whole black peppercorns",
+      "2 bay leaves",
+      "​Flavor Base & Seasonings:",
+      "1 tbsp cooking oil",
+      "1 tbsp sautéed shrimp paste (bagoong alamang)",
+      "5 cloves garlic (minced)",
+      "1 small onion (finely diced)",
+      "3 tbsp fish sauce (patis)",
+      "1 tbsp dark brown sugar",
+      "½ tsp ground black pepper",
+      "​Noodles & Garnishes:",
+      "1 lb (450 g) fresh yellow miki noodles",
+      "¾ cup crushed pork chicharon (cracklings)",
+      "¼ cup fried garlic bits",
+      "½ cup chopped scallions",
+      "6 raw egg yolks (optional, traditional for hot broth)"
+    ],
+    "meal_times": "{Lunch,Dinner}",
+    "description": "Prep Time: 25 mins | Cook Time: 2 hours | Yield: 6 servings",
+    "recipe_id": 48,
+    "instructions": "​Simmer the Master Broth: Place the beef shank, pork belly/tenderloin, quartered onion, peppercorns, bay leaves, and 10 cups water in a large stockpot. Bring to a boil over high heat, skimming off all grey foam that rises to the surface for the first 10 minutes. Lower heat to a gentle simmer, cover, and cook for 1.5–2 hours until the beef is fork-tender. Remove the meats, let cool slightly, and slice thinly; strain the broth through a fine-mesh sieve into a clean pot.\n\n​Build the Guisado Base: Heat 1 tbsp oil in a skillet over medium heat. Sauté the minced garlic and diced onion for 2 minutes until fragrant. Stir in the bagoong alamang and fry for 2 minutes. Add the sliced pork liver and stir-fry for 2 minutes until just cooked through (do not overcook or it turns grainy).\n\n​Enrich the Broth: Transfer the liver and bagoong mixture into the strained beef broth. Bring to a simmer over medium heat and season with patis, brown sugar, and ground black pepper. Simmer for 10 minutes to meld the umami flavors.\n\n​Blanch Noodles & Assemble: Bring a separate pot of water to a boil and blanch the fresh miki noodles for 1 minute to remove excess surface starch; drain well and divide among 6 large soup bowls. Top each mound of noodles with sliced beef, pork, and pork liver. Ladle the piping-hot broth directly over the bowls, crack a raw egg yolk into the center if desired, and finish generously with crushed chicharon, fried garlic, and scallions.",
+    "linked_ingredients": [
+      "beef"
+    ]
+  }
+]

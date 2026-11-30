@@ -20,6 +20,7 @@ class LogoutConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final textTheme = Theme.of(context).textTheme;
 
     return Dialog(

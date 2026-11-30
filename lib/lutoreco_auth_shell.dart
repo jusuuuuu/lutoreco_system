@@ -19,10 +19,10 @@ class LutoRecoAuthShell extends StatelessWidget {
   static const Color _warmOrange = Color(0xFFB76B49);
 
   Color get _panelStart =>
-      AppColors.isDark ? const Color(0xFF653528) : _warmBrown;
+      AppColors.blendColors(_warmBrown, const Color(0xFF653528));
 
   Color get _panelEnd =>
-      AppColors.isDark ? const Color(0xFF8C4B35) : _warmOrange;
+      AppColors.blendColors(_warmOrange, const Color(0xFF8C4B35));
 
   // ============================================
   // LUTORECO LOGO
@@ -126,7 +126,7 @@ class LutoRecoAuthShell extends StatelessWidget {
   // LEFT BRANDING PANEL
   // ============================================
 
-  Widget _marketingPanel(bool desktop) {
+  Widget _marketingPanel(bool desktop, {bool compact = false}) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -190,8 +190,8 @@ class LutoRecoAuthShell extends StatelessWidget {
 
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: desktop ? 40 : 25,
-              vertical: desktop ? 38 : 21,
+              horizontal: desktop ? 40 : (compact ? 20 : 25),
+              vertical: desktop ? 38 : (compact ? 14 : 21),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,18 +199,19 @@ class LutoRecoAuthShell extends StatelessWidget {
               children: [
                 _brand(),
 
-                if (desktop) const Spacer() else const SizedBox(height: 23),
+                if (desktop)
+                  const Spacer()
+                else
+                  SizedBox(height: compact ? 12 : 23),
 
-                _heroBadge(),
-
-                const SizedBox(height: 22),
+                if (!compact) ...[_heroBadge(), const SizedBox(height: 22)],
 
                 Text(
                   isRegistration
                       ? 'Less waste.\nMore good food.'
                       : 'Cook what you\nalready have.',
                   style: TextStyle(
-                    fontSize: desktop ? 35 : 28,
+                    fontSize: desktop ? 35 : (compact ? 23 : 28),
                     height: 1.08,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -1.3,
@@ -218,7 +219,7 @@ class LutoRecoAuthShell extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 14),
+                SizedBox(height: compact ? 7 : 14),
 
                 Text(
                   isRegistration
@@ -317,7 +318,7 @@ class LutoRecoAuthShell extends StatelessWidget {
               const SizedBox(width: 10),
 
               Text(
-                isRegistration ? 'Create your account' : 'Welcome back',
+                isRegistration ? 'Create your account' : 'Sign in to LutoReco',
                 style: TextStyle(
                   color: AppColors.primary,
                   fontSize: 12,
@@ -340,11 +341,11 @@ class LutoRecoAuthShell extends StatelessWidget {
   // RIGHT FORM PANEL
   // ============================================
 
-  Widget _rightPanel(bool desktop) {
+  Widget _rightPanel(bool desktop, {bool compact = false}) {
     final content = Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: desktop ? 38 : 25,
-        vertical: desktop ? 32 : 28,
+        horizontal: desktop ? 38 : (compact ? 20 : 25),
+        vertical: desktop ? 32 : (compact ? 18 : 28),
       ),
       child: Center(child: _formContent()),
     );
@@ -361,7 +362,9 @@ class LutoRecoAuthShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final desktop = MediaQuery.sizeOf(context).width >= 1000;
+    final compact = MediaQuery.sizeOf(context).width < 600;
 
     final page = desktop
         ? SizedBox(
@@ -376,7 +379,10 @@ class LutoRecoAuthShell extends StatelessWidget {
           )
         : Column(
             mainAxisSize: MainAxisSize.min,
-            children: [_marketingPanel(false), _rightPanel(false)],
+            children: [
+              _marketingPanel(false, compact: compact),
+              _rightPanel(false, compact: compact),
+            ],
           );
 
     return Scaffold(

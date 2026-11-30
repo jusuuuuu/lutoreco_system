@@ -214,6 +214,7 @@ class _ProfileToolState extends State<_ProfileTool> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return PopScope(
       canPop: !_saving,
       child: Dialog(

@@ -1,12 +1,19 @@
+import 'app_navigation.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'admin_dashboard_page.dart';
 import 'api_client.dart';
 import 'captcha_checkbox.dart';
+import 'captcha_checkbox_android.dart';
 import 'app_theme.dart';
 import 'dashboard_page.dart';
+import 'scan_history.dart';
+import 'favorites.dart';
 import 'lutoreco_auth_shell.dart';
 import 'register_page.dart';
+import 'forgot_password_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -78,6 +85,10 @@ class _LoginPageState extends State<LoginPage> {
         captchaToken: token,
       );
       if (!mounted) return;
+      ScanHistory.clear();
+      Favorites.clear();
+      if (AppNavigation.signIn(user.role)) return;
+
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (context) => user.role == 'admin'
@@ -100,8 +111,11 @@ class _LoginPageState extends State<LoginPage> {
   void _openRegister() {
     FocusScope.of(context).unfocus();
 
-    Navigator.of(context).push<void>(
-      PageRouteBuilder<void>(
+    AppNavigation.push<void>(
+      context,
+      'register',
+      (settings) => PageRouteBuilder<void>(
+        settings: settings,
         transitionDuration: const Duration(milliseconds: 380),
         reverseTransitionDuration: const Duration(milliseconds: 320),
         pageBuilder: (context, animation, secondaryAnimation) {
@@ -129,8 +143,39 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  void _showForgotMessage() {
-    _showMessage('Password recovery is not connected yet.');
+  Future<void> _openForgotPassword() async {
+    if (_loading) return;
+
+    FocusScope.of(context).unfocus();
+
+    final identifier = _usernameController.text.trim();
+
+    final success = await AppNavigation.push<bool>(
+      context,
+      'forgot-password',
+      (settings) => MaterialPageRoute<bool>(
+        settings: settings,
+        builder: (_) => ForgotPasswordPage(
+          initialEmail: identifier.contains('@') ? identifier : '',
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _captchaToken = null;
+      _captchaReset++;
+    });
+
+    if (success == true) {
+      _passwordController.clear();
+
+      _showMessage(
+        'Password reset successfully. '
+        'Please log in using your new password.',
+      );
+    }
   }
 
   InputDecoration _inputDecoration({
@@ -225,7 +270,7 @@ class _LoginPageState extends State<LoginPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Hello again 👋',
+            'Welcome! 👋',
             style: TextStyle(
               fontSize: 27,
               fontWeight: FontWeight.w800,
@@ -261,6 +306,9 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 20),
           _fieldLabel('Password'),
           TextFormField(
+            key: kIsWeb
+                ? ValueKey('login-password-$_hidePassword-$_captchaReset')
+                : null,
             controller: _passwordController,
             validator: _validatePassword,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -281,7 +329,7 @@ class _LoginPageState extends State<LoginPage> {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: _showForgotMessage,
+              onPressed: _loading ? null : _openForgotPassword,
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
               ),
@@ -296,12 +344,24 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(height: 12),
-          CaptchaCheckbox(
-            resetVersion: _captchaReset,
-            onToken: (token) {
-              if (mounted) setState(() => _captchaToken = token);
-            },
-          ),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+            AndroidCaptchaCheckbox(
+              resetVersion: _captchaReset,
+              onToken: (token) {
+                if (mounted) {
+                  setState(() => _captchaToken = token);
+                }
+              },
+            )
+          else
+            CaptchaCheckbox(
+              resetVersion: _captchaReset,
+              onToken: (token) {
+                if (mounted) {
+                  setState(() => _captchaToken = token);
+                }
+              },
+            ),
           const SizedBox(height: 18),
           SizedBox(
             width: double.infinity,
@@ -340,6 +400,15 @@ class _LoginPageState extends State<LoginPage> {
                     ),
             ),
           ),
+          if (_loading) ...[
+            const SizedBox(height: 10),
+            Text(
+              'Connecting securely. The cloud server may take '
+              'a moment to wake up.',
+              style: TextStyle(fontSize: 12, color: AppColors.textSoft),
+              textAlign: TextAlign.center,
+            ),
+          ],
           const SizedBox(height: 26),
           _sectionDivider(),
           const SizedBox(height: 17),
@@ -369,6 +438,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return LutoRecoAuthShell(
       isRegistration: false,
       onSwitch: _openRegister,

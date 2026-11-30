@@ -10,6 +10,7 @@ class LutoLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final hat = CustomPaint(
       painter: _ChefHatPainter(withCircle ? AppColors.onPrimary : Colors.white),
     );

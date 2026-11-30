@@ -1,3 +1,6 @@
+import 'app_navigation.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:camera/camera.dart' hide XFile;
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +22,9 @@ import 'results_page.dart';
 import 'logout_confirmation_dialog.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  final int? webTab;
+
+  const DashboardPage({super.key, this.webTab});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -54,9 +59,22 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   void initState() {
     super.initState();
+    _selectedIndex = widget.webTab ?? 0;
     ApiClient.profileRevision.addListener(_profileChanged);
-    Favorites.ingredients = _ingredients;
+    Favorites.refresh();
+    ScanHistory.refresh();
     _refreshRecommendations();
+  }
+
+  @override
+  void didUpdateWidget(covariant DashboardPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    final tab = widget.webTab;
+
+    if (tab != null && tab != _selectedIndex) {
+      _selectTab(tab, fromRouter: true);
+    }
   }
 
   void _profileChanged() {
@@ -73,7 +91,9 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   // Fetches ranked Filipino dishes (with photos, ingredients, and steps) from PostgreSQL
-  Future<void> _refreshRecommendations() async {
+  Future<void> _refreshRecommendations({
+    List<int> historyIds = const [],
+  }) async {
     final request = ++_recommendationRequest;
     final selected = List<String>.of(_ingredients);
     setState(() {
@@ -83,7 +103,10 @@ class _DashboardPageState extends State<DashboardPage> {
     });
     if (selected.isEmpty) return;
     try {
-      final results = await ApiClient.recommend(selected);
+      final results = await ApiClient.recommend(
+        selected,
+        historyIds: historyIds,
+      );
       if (!mounted || request != _recommendationRequest) return;
       setState(() {
         _topDishes = results;
@@ -98,7 +121,20 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  void _selectTab(int index) {
+  void _selectTab(int index, {bool fromRouter = false}) {
+    if (!fromRouter &&
+        AppNavigation.web?.selectSection('user', index) == true) {
+      return;
+    }
+
+    if (index == 2 || index == 3) {
+      ScanHistory.refresh();
+    }
+
+    if (index == 3) {
+      Favorites.refresh();
+    }
+
     setState(() {
       _selectedIndex = index;
     });
@@ -109,8 +145,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
     if (!mounted || !confirmed) return;
 
-    ApiClient.logout();
+    await ApiClient.logout();
     Favorites.clear();
+    ScanHistory.clear();
+
+    if (!mounted) return;
+
+    if (AppNavigation.signOut()) return;
 
     Navigator.pushAndRemoveUntil(
       context,
@@ -127,8 +168,44 @@ class _DashboardPageState extends State<DashboardPage> {
         throw Exception('No camera found on this device');
       }
 
+      // Prefer rear cameras on mobile devices and
+      // front-facing webcams on desktop browsers.
+      final mobileDevice =
+          defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS;
+
+      final preferredDirection = mobileDevice
+          ? CameraLensDirection.back
+          : CameraLensDirection.front;
+
+      CameraDescription? preferredCamera;
+
+      for (final camera in cameras) {
+        if (camera.lensDirection == preferredDirection) {
+          preferredCamera = camera;
+          break;
+        }
+      }
+
+      // Some browsers do not report lens direction.
+      // Use descriptive device labels as a fallback.
+      if (preferredCamera == null) {
+        final pattern = mobileDevice
+            ? RegExp(r'\b(back|rear|environment|world)\b', caseSensitive: false)
+            : RegExp(r'\b(front|user|facetime)\b', caseSensitive: false);
+
+        for (final camera in cameras) {
+          if (pattern.hasMatch(camera.name)) {
+            preferredCamera = camera;
+            break;
+          }
+        }
+      }
+
+      final selectedCamera = preferredCamera ?? cameras.first;
+
       final controller = CameraController(
-        cameras.first,
+        selectedCamera,
         ResolutionPreset.medium,
         enableAudio: false,
       );
@@ -269,10 +346,13 @@ class _DashboardPageState extends State<DashboardPage> {
     });
 
     try {
-      final rawDetected = await ApiClient.scanPhotos(photos: _pickedPhotos);
+      final scanResult = await ApiClient.scanPhotosWithHistory(
+        photos: _pickedPhotos,
+      );
+
       if (!mounted) return;
 
-      final detectedMap = rawDetected as Map;
+      final detectedMap = scanResult.ingredients;
 
       setState(() {
         _scanning = false;
@@ -296,23 +376,20 @@ class _DashboardPageState extends State<DashboardPage> {
         });
       });
 
-      await _refreshRecommendations();
+      AppNavigation.web?.selectSection('user', 0);
+
+      await _refreshRecommendations(historyIds: scanResult.historyIds);
+
       if (!mounted) return;
 
-      final count = detectedMap.length;
-      if (count > 0) {
-        final best = _topDishes.isNotEmpty ? _topDishes.first : null;
-        ScanHistory.add(
-          ingredients: detectedMap.keys.map((k) => k.toString()).toList(),
-          bestDishName: best?.dish.name,
-          bestScore: best?.score,
-        );
+      if (ApiClient.currentUser?.role == 'user') {
+        await ScanHistory.refresh();
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _scanning = false;
-        _scanError = 'Something went wrong while scanning. Check that the backend is running and try again.';
+        _scanError = 'Could not scan or save your photos. Check your photo and server connection, then try again.';
       });
     }
   }
@@ -325,10 +402,14 @@ class _DashboardPageState extends State<DashboardPage> {
       return;
     }
 
-    Navigator.push(
+    final selected = List<String>.of(_ingredients);
+
+    AppNavigation.push<void>(
       context,
-      MaterialPageRoute(
-        builder: (context) => ResultsPage(ingredients: List.of(_ingredients)),
+      'recommendations',
+      (settings) => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => ResultsPage(ingredients: List.of(selected)),
       ),
     );
   }
@@ -563,7 +644,11 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             const SizedBox(height: 2),
             Text(
-              _dragging ? 'Let go to scan up to 10 photos' : 'Point your camera, drag and drop, or upload up to 10 photos',
+              _dragging
+                  ? 'Let go to scan up to 10 photos'
+                  : MediaQuery.sizeOf(context).width < 600
+                  ? 'Take a photo or choose up to 10 photos from your gallery.'
+                  : 'Point your camera, drag and drop, or upload up to 10 photos',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),
@@ -627,7 +712,11 @@ class _DashboardPageState extends State<DashboardPage> {
                 child: ElevatedButton.icon(
                   onPressed: _captureAndScan,
                   icon: const Icon(Icons.camera_alt, size: 18),
-                  label: const Text('Capture & Scan'),
+                  label: Text(
+                    MediaQuery.sizeOf(context).width < 600
+                        ? 'Scan now'
+                        : 'Capture & Scan',
+                  ),
                 ),
               ),
             ],
@@ -638,6 +727,8 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _photoPreview() {
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    final photoSize = compact ? 100.0 : 140.0;
     return DropTarget(
       onDragEntered: (_) => setState(() => _dragging = true),
       onDragExited: (_) => setState(() => _dragging = false),
@@ -660,7 +751,7 @@ class _DashboardPageState extends State<DashboardPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 140,
+              height: photoSize,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _pickedPhotos.length,
@@ -673,8 +764,8 @@ class _DashboardPageState extends State<DashboardPage> {
                         borderRadius: BorderRadius.circular(8),
                         child: Image.memory(
                           photo.bytes,
-                          width: 140,
-                          height: 140,
+                          width: photoSize,
+                          height: photoSize,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -709,7 +800,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             const SizedBox(height: 10),
             Text(
-              '${_pickedPhotos.length} of 10 photo${_pickedPhotos.length == 1 ? '' : 's'} uploaded',
+              '${_pickedPhotos.length} / 10 photos added',
               style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),
             if (_pickedPhotos.length < 10) ...[

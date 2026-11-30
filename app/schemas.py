@@ -20,6 +20,7 @@ class DishOut(BaseModel):
 
 
 class DishResultOut(BaseModel):
+    matched_count: int = 0
     dish: DishOut
     score: float          # 0.0 to 1.0, same as the Flutter UI uses
     missing: list[str]

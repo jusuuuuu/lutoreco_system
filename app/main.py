@@ -1,25 +1,31 @@
 import hashlib
+import os
+from threading import Lock
 import hmac
 import re
 import secrets
-import shutil
 import traceback
 import uuid
 from pathlib import Path
-from typing import Annotated, List, Optional
+from typing import Annotated, List, Literal, Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from .production_security import configure_production
 from fastapi.openapi.utils import get_openapi
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
+from PIL import Image, UnidentifiedImageError
 from sqlalchemy import func, or_, text
 from sqlalchemy.orm import Session
-from ultralytics import YOLO
+from fastapi.responses import Response as ScanPhotoResponse
+from .scan_storage import ScanPhotoError, save_scan_photo
 
 from . import models, recommender, registration_security as security
 from .database import get_db
-from . import admin_security, profile_security
+from . import admin_security, profile_security, saved_activity
+from .mobile_captcha import router as mobile_captcha_router
+from .password_reset import router as password_reset_router
+from .session_activity import router as session_activity_router
 from .schemas import DishResultOut, RecommendRequest
 
 load_dotenv()
@@ -27,17 +33,59 @@ load_dotenv()
 app = FastAPI(title="LutoReco API")
 app.include_router(admin_security.router)
 app.include_router(profile_security.router)
+app.include_router(saved_activity.router)
+app.include_router(mobile_captcha_router)
+app.include_router(password_reset_router)
+app.include_router(session_activity_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+configure_production(app)
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "best.pt"
-model = YOLO(str(MODEL_PATH))
+
+_server_model = None
+_server_model_lock = Lock()
+
+
+def _server_yolo_enabled():
+    return os.getenv(
+        "SERVER_YOLO_ENABLED", "true"
+    ).strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+
+
+def _predict_desktop_photo(path):
+    global _server_model
+
+    if not _server_yolo_enabled():
+        raise HTTPException(
+            503,
+            "Server-side image detection is disabled."
+        )
+
+    with _server_model_lock:
+
+        if _server_model is None:
+            from ultralytics import YOLO
+
+            _server_model = YOLO(str(MODEL_PATH))
+
+        return [
+            (
+                str(result.names[int(box.cls[0])]),
+                float(box.conf[0])
+            )
+            for result in _server_model(
+                str(path),
+                imgsz=416,
+                conf=0.40,
+                iou=0.70,
+                rect=False,
+                agnostic_nms=False,
+                max_det=300
+            )
+            for box in result.boxes
+        ]
 
 
 @app.get("/health")
@@ -45,9 +93,133 @@ def health_check():
     return {"status": "ok"}
 
 
+@app.get("/api/scan/photos/{history_id}")
+def get_scan_photo(
+    history_id: int,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, _ = identity
+    uid = account["user_id"]
+
+    if history_id <= 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Photograph not found."
+        )
+
+    photograph = db.execute(
+        text("""
+            SELECT p.image_bytes
+            FROM lutoreco.scan_photo p
+            JOIN lutoreco.history h
+                ON h.history_id = p.history_id
+            WHERE h.history_id = :history_id
+              AND h.user_id = :user_id
+        """),
+        {
+            "history_id": history_id,
+            "user_id": uid
+        }
+    ).scalar_one_or_none()
+
+    # Return the same response for unavailable photos
+    # and photos owned by another account.
+    if photograph is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Photograph not found."
+        )
+
+    return ScanPhotoResponse(
+        content=bytes(photograph),
+        media_type="image/jpeg",
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        }
+    )
+
+
 @app.post("/api/recommendations", response_model=list[DishResultOut])
 def recommend(body: RecommendRequest, db: Session = Depends(get_db)):
-    return recommender.recommend(db, body.ingredients, body.history_id)
+    if body.history_id is not None:
+        raise HTTPException(
+            400,
+            "Use the authenticated scan recommendation endpoint."
+        )
+
+    return recommender.recommend(db, body.ingredients)
+
+
+class ScanRecommendRequest(RecommendRequest):
+    history_ids: list[int] = Field(
+        min_length=1,
+        max_length=10
+    )
+
+
+@app.post(
+    "/api/scan/recommendations",
+    response_model=list[DishResultOut]
+)
+def recommend_and_save(
+    body: ScanRecommendRequest,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, _ = identity
+    uid = account["user_id"]
+
+    history_ids = sorted(set(body.history_ids))
+
+    if any(hid <= 0 for hid in history_ids):
+        raise HTTPException(400, "Invalid history ID.")
+
+    histories = (
+        db.query(models.History.history_id)
+        .filter(
+            models.History.history_id.in_(history_ids),
+            models.History.user_id == uid
+        )
+        .order_by(models.History.history_id)
+        .with_for_update()
+        .all()
+    )
+
+    if len(histories) != len(history_ids):
+        raise HTTPException(
+            403,
+            "Scan history is unavailable for this account."
+        )
+
+    results = recommender.recommend(
+        db,
+        body.ingredients
+    )
+
+    # Replace previous recommendations for these
+    # scan records instead of creating duplicates.
+    db.query(models.Recommendation).filter(
+        models.Recommendation.history_id.in_(history_ids)
+    ).delete(synchronize_session=False)
+
+    for history_id in history_ids:
+        for result in results:
+            db.add(
+                models.Recommendation(
+                    history_id=history_id,
+                    dish_id=result.dish.id,
+                    match_score=round(
+                        result.score * 100,
+                        2
+                    )
+                )
+            )
+
+    db.commit()
+
+    return results
 
 
 MAX_PHOTOS = 10
@@ -92,83 +264,152 @@ YOLO_TO_DB_NAME = {
 }
 
 
+class MobileDetection(BaseModel):
+    ingredient: Literal[
+        "chicken", "pork", "beef", "milkfish", "tilapia",
+        "shrimp", "egg", "eggplant", "sayote", "mung beans"
+    ]
+    confidence: float = Field(strict=True, gt=0.40, le=1.0, allow_inf_nan=False)
+
+
 @app.post("/api/scan")
 def scan_photos(
     files: Annotated[List[UploadFile], File(description="Upload ingredient photos")],
-    user_id: int = 1,
+    mobile_detections: Annotated[Optional[str], Form(max_length=20000)] = None,
+    user_id: Optional[int] = None,
+    identity=Depends(profile_security.require_profile),
     db: Session = Depends(get_db),
 ):
-    if len(files) > MAX_PHOTOS:
+    account, _ = identity
+    uid = account["user_id"]
+    if user_id is not None and user_id != uid:
+        raise HTTPException(403, "You cannot scan for another account.")
+    if not 1 <= len(files) <= MAX_PHOTOS:
+        raise HTTPException(400, f"Upload 1 to {MAX_PHOTOS} photos.")
+
+    mobile = None
+    if mobile_detections is not None:
+        try:
+            mobile = TypeAdapter(list[list[MobileDetection]]).validate_json(mobile_detections)
+        except ValidationError:
+            raise HTTPException(400, "Invalid mobile detection data.")
+        if len(mobile) != len(files) or any(len(row) > 10 for row in mobile):
+            raise HTTPException(400, "Detections must match the uploaded photos.")
+
+    if mobile is None and not _server_yolo_enabled():
         raise HTTPException(
-            status_code=400, detail=f"Please upload at most {MAX_PHOTOS} photos at a time."
+            503,
+            "Server-side detection is disabled. Use Android detection."
         )
+
     for f in files:
         ext = Path(f.filename or "").suffix.lower()
         if f.content_type not in ALLOWED_TYPES or ext not in ALLOWED_EXTS:
-            raise HTTPException(
-                status_code=400, detail=f"'{f.filename}' is not a JPG, PNG or WEBP image."
-            )
+            raise HTTPException(400, "Choose a JPG, PNG or WEBP image.")
 
     Path("uploads").mkdir(exist_ok=True)
+    created = []
     best = {}
     photos = []
-
     try:
-        for f in files:
-            ext = Path(f.filename or "").suffix.lower() or ".jpg"
-            path = f"uploads/{uuid.uuid4().hex}{ext}"
-            with open(path, "wb") as buffer:
-                shutil.copyfileobj(f.file, buffer)
+        for index, f in enumerate(files):
+            ext = Path(f.filename or "").suffix.lower()
+            path = Path("uploads") / f"{uuid.uuid4().hex}{ext}"
+            created.append(path)
+            size = 0
+            with path.open("wb") as buffer:
+                while chunk := f.file.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > 25 * 1024 * 1024:
+                        raise HTTPException(413, "Each photo must be at most 25 MB.")
+                    buffer.write(chunk)
+            if not size:
+                raise HTTPException(400, "An uploaded photo is empty.")
 
-            history = models.History(user_id=user_id, scan_image=path)
+            try:
+                with Image.open(path) as image:
+                    if image.format not in {"JPEG", "PNG", "WEBP"}:
+                        raise HTTPException(400, "Unsupported image format.")
+                    if image.width * image.height > 50_000_000:
+                        raise HTTPException(400, "Photo resolution is too large.")
+                    image.verify()
+            except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+                raise HTTPException(400, "Invalid image file.")
+
+            found = {}
+            if mobile is not None:
+                for detection in mobile[index]:
+                    name = detection.ingredient
+                    found[name] = max(detection.confidence, found.get(name, 0.0))
+            else:
+                for label, confidence in _predict_desktop_photo(path):
+                    raw_name = (
+                        label.replace("_", " ").replace("-", " ")
+                        .strip().lower()
+                    )
+                    name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
+                    found[name] = max(confidence, found.get(name, 0.0))
+
+            history = models.History(user_id=uid, scan_image=path.as_posix())
             db.add(history)
             db.flush()
 
-            found = {}
-            for r in model(path, imgsz=416, conf=0.35):
-                for box in r.boxes:
-                    raw_name = (
-                        model.names[int(box.cls[0])]
-                        .replace("_", " ")
-                        .replace("-", " ")
-                        .strip()
-                        .lower()
-                    )
-                    name = YOLO_TO_DB_NAME.get(raw_name, raw_name)
-                    found[name] = max(float(box.conf[0]), found.get(name, 0.0))
+            # Archive the photograph using the same
+            # transaction as the scan history.
+            try:
+                save_scan_photo(
+                    db,
+                    history.history_id,
+                    path
+                )
+            except ScanPhotoError as error:
+                raise HTTPException(
+                    status_code=400,
+                    detail=str(error)
+                ) from error
 
             for name, conf in found.items():
-                ing = (
-                    db.query(models.Ingredient)
-                    .filter(func.lower(models.Ingredient.ingredient_name) == name)
-                    .first()
-                )
+                ing = db.query(models.Ingredient).filter(
+                    func.lower(models.Ingredient.ingredient_name) == name
+                ).first()
                 if ing:
-                    db.add(
-                        models.DetectedIngredient(
-                            history_id=history.history_id,
-                            ingredient_id=ing.ingredient_id,
-                            confidence_score=round(conf * 100, 2),
-                        )
-                    )
+                    db.add(models.DetectedIngredient(
+                        history_id=history.history_id,
+                        ingredient_id=ing.ingredient_id,
+                        confidence_score=round(conf * 100, 2),
+                    ))
                 best[name] = max(conf, best.get(name, 0.0))
-
-            photos.append(
-                {
-                    "history_id": history.history_id,
-                    "filename": f.filename,
-                    "detections": [
-                        {"ingredient": n, "confidence": round(c, 4)}
-                        for n, c in found.items()
-                    ],
-                }
-            )
-
+            photos.append({
+                "history_id": history.history_id,
+                "filename": f.filename,
+                "detections": [
+                    {"ingredient": n, "confidence": round(c, 4)}
+                    for n, c in found.items()
+                ],
+            })
         db.commit()
-    except Exception as e:
+    except Exception as error:
         db.rollback()
-        print("ERROR:\n", traceback.format_exc())
-        raise HTTPException(status_code=500, detail=str(e))
+        for path in created:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                traceback.print_exc()
+        if isinstance(error, HTTPException):
+            raise
+        traceback.print_exc()
+        raise HTTPException(500, "Scan could not be saved.") from error
+
+    else:
+        # PostgreSQL now contains the archived photos.
+        # Cloud mode no longer needs local originals.
+        # Preserve original files in desktop mode.
+        if not _server_yolo_enabled():
+            for path in created:
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    traceback.print_exc()
 
     return {
         "status": "success",
@@ -195,30 +436,25 @@ class LoginRequest(BaseModel):
     identifier: str
     password: str
     captcha_token: str = ""
+    idle_managed: bool = False
 
 
 def _hash_password(password: str) -> str:
-    salt = secrets.token_hex(16)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000
-    ).hex()
-    return f"{salt}${digest}"
+    from .password_security import hash_password
+
+    return hash_password(password)
 
 
 def _verify_password(password: str, stored: str) -> bool:
-    if "$" not in stored:
-        return hmac.compare_digest(password, stored)
-    salt, expected = stored.split("$", 1)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000
-    ).hex()
-    return hmac.compare_digest(digest, expected)
+    from .password_security import verify_password
+
+    return verify_password(password, stored)
 
 
 class ChangePasswordRequest(BaseModel):
     user_id: int
-    current_password: str
-    new_password: str
+    current_password: str = Field(min_length=1, max_length=1024)
+    new_password: str = Field(min_length=1, max_length=64)
 
 
 def _validate_new_password(password: str) -> None:
@@ -320,8 +556,22 @@ def login_user(body: LoginRequest, db: Session = Depends(get_db)):
             or "user"
         )
 
-    token = admin_security.issue_admin_token(db, user.user_id) if role == "admin" else None
-    profile_token, preferred_meals = profile_security.issue_session(db, user.user_id) if role == "user" else (None, [])
+    from .password_security import needs_upgrade
+
+    password_upgraded = (
+        role in ("admin", "user")
+        and needs_upgrade(user.password)
+    )
+
+    if password_upgraded:
+        user.password = _hash_password(body.password)
+        db.flush()
+
+    token = admin_security.issue_admin_token(db, user.user_id, body.idle_managed) if role == "admin" else None
+    profile_token, preferred_meals = profile_security.issue_session(db, user.user_id, body.idle_managed) if role == "user" else (None, [])
+
+    if password_upgraded:
+        db.commit()
 
     return {
         "admin_token": token,
@@ -339,32 +589,115 @@ def login_user(body: LoginRequest, db: Session = Depends(get_db)):
 
 
 @app.post("/api/auth/change-password")
-def change_password(body: ChangePasswordRequest, db: Session = Depends(get_db)):
+def change_password(
+    body: ChangePasswordRequest,
+    identity=Depends(profile_security.require_profile),
+    db: Session = Depends(get_db),
+):
+    account, token = identity
+    uid = account["user_id"]
+
+    # Never authorize password changes using
+    # the client-supplied user ID alone.
+    if body.user_id != uid:
+        raise HTTPException(
+            403,
+            "You cannot change another account's password."
+        )
+
+    if account["locked"]:
+        raise HTTPException(
+            429,
+            "Too many incorrect passwords. Try again in 15 minutes."
+        )
+
     _validate_new_password(body.new_password)
 
-    user = (
-        db.query(models.User)
-        .filter(models.User.user_id == body.user_id)
-        .with_for_update()
-        .first()
+    if not _verify_password(
+        body.current_password,
+        account["password"]
+    ):
+        count = (
+            1 if account["lock_expired"]
+            else account["failed_attempts"] + 1
+        )
+
+        db.execute(
+            text("""
+                UPDATE lutoreco.profile_session
+                SET failed_attempts = :count,
+                    locked_until = CASE
+                        WHEN :count >= 5
+                        THEN now() + interval '15 minutes'
+                        ELSE NULL
+                    END
+                WHERE token_digest = :token
+            """),
+            {
+                "count": count,
+                "token": token
+            }
+        )
+
+        db.commit()
+
+        if count >= 5:
+            raise HTTPException(
+                429,
+                "Too many incorrect passwords. Try again in 15 minutes."
+            )
+
+        raise HTTPException(
+            401,
+            "Current password is incorrect."
+        )
+
+    # Reset the shared password verification counter.
+    db.execute(
+        text("""
+            UPDATE lutoreco.profile_session
+            SET failed_attempts = 0,
+                locked_until = NULL
+            WHERE token_digest = :token
+        """),
+        {"token": token}
     )
 
-    if not user or not _verify_password(body.current_password, user.password):
-        raise HTTPException(
-            status_code=401,
-            detail="Current password is incorrect."
-        )
-
     if body.current_password == body.new_password:
+        db.commit()
+
         raise HTTPException(
-            status_code=400,
-            detail="New password must be different from your current password.",
+            400,
+            "New password must be different from your current password."
         )
 
-    if user.role != "user" or user.is_banned:
-        raise HTTPException(403, "Use the administrator email verification flow or contact support.")
+    new_hash = _hash_password(body.new_password)
 
-    user.password = _hash_password(body.new_password)
+    db.execute(
+        text("""
+            UPDATE lutoreco.users
+            SET password = :password
+            WHERE user_id = :uid
+        """),
+        {
+            "password": new_hash,
+            "uid": uid
+        }
+    )
+
+    # Keep the current authenticated session active.
+    # Revoke all other sessions for this account.
+    db.execute(
+        text("""
+            DELETE FROM lutoreco.profile_session
+            WHERE user_id = :uid
+              AND token_digest <> :token
+        """),
+        {
+            "uid": uid,
+            "token": token
+        }
+    )
 
     db.commit()
 
