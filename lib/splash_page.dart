@@ -15,8 +15,10 @@ class LutoSplashPage extends StatefulWidget {
 
 class _LutoSplashPageState extends State<LutoSplashPage>
     with SingleTickerProviderStateMixin {
-  static const Color _brand = Color(0xFFA45639);
-  static const Color _cream = Color(0xFFFFF5E9);
+  bool get _dark => Theme.of(context).brightness == Brightness.dark;
+
+  Color get _brand => _dark ? const Color(0xFF101C18) : const Color(0xFF526B30);
+  static const Color _cream = Color(0xFFFDF4E7);
 
   static const Duration _introDuration = Duration(milliseconds: 2300);
 
@@ -175,7 +177,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             angle: -2.45,
             progress: progress,
             appearance: 0.16,
-            color: const Color(0xFFFFE4D0),
+            color: const Color(0xFFFFD5B2),
           ),
 
           // Cooking utensils.
@@ -184,7 +186,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             angle: -0.55,
             progress: progress,
             appearance: 0.22,
-            color: const Color(0xFFFFE4D0),
+            color: const Color(0xFFFFD5B2),
           ),
 
           // Fresh ingredients.
@@ -193,7 +195,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             angle: 0.78,
             progress: progress,
             appearance: 0.28,
-            color: const Color(0xFFD9E8C7),
+            color: const Color(0xFFDDEABF),
           ),
 
           // Decorative sparkle.
@@ -202,7 +204,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             angle: 2.30,
             progress: progress,
             appearance: 0.34,
-            color: const Color(0xFFFFDDA6),
+            color: const Color(0xFFFFD7A4),
           ),
 
           // Main LutoReco chef hat.
@@ -217,15 +219,12 @@ class _LutoSplashPageState extends State<LutoSplashPage>
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    Colors.white.withValues(alpha: 0.25),
-                    Colors.white.withValues(alpha: 0.08),
-                  ],
+                  colors: [const Color(0xFF7D9951), const Color(0xFF344C28)],
                 ),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF542318).withValues(alpha: 0.24),
+                    color: const Color(0xFF101C18).withValues(alpha: 0.24),
                     blurRadius: 30,
                     offset: const Offset(0, 14),
                   ),
@@ -253,8 +252,16 @@ class _LutoSplashPageState extends State<LutoSplashPage>
           opacity: nameReveal,
           child: Transform.translate(
             offset: Offset(0, 16 * (1 - nameReveal)),
-            child: const Text(
-              'LutoReco',
+            child: const Text.rich(
+              TextSpan(
+                text: 'Luto',
+                children: [
+                  TextSpan(
+                    text: 'Reco',
+                    style: TextStyle(color: Color(0xFFFFD5B2)),
+                  ),
+                ],
+              ),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 48,
@@ -274,13 +281,14 @@ class _LutoSplashPageState extends State<LutoSplashPage>
           child: Transform.translate(
             offset: Offset(0, 10 * (1 - taglineReveal)),
             child: const Text(
-              'SCAN. DISCOVER. COOK.',
+              'Sarap ng lutong bahay.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 2.4,
-                color: Color(0xFFFFDDC6),
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+                fontStyle: FontStyle.italic,
+                letterSpacing: 0.1,
+                color: Color(0xFFFFD5B2),
               ),
             ),
           ),
@@ -297,7 +305,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
               fontSize: 15,
               height: 1.5,
               fontWeight: FontWeight.w400,
-              color: Color(0xFFFFE9DA),
+              color: Color(0xFFF4F1E8),
             ),
           ),
         ),
@@ -328,7 +336,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             child: Container(
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFFFD2AF), Colors.white],
+                  colors: [Color(0xFFB8CF96), Color(0xFFFFD5B2)],
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -342,7 +350,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: const SystemUiOverlayStyle(
+      value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
@@ -361,7 +369,7 @@ class _LutoSplashPageState extends State<LutoSplashPage>
             return Stack(
               fit: StackFit.expand,
               children: [
-                // Animated terracotta gradient.
+                // Animated olive / forest gradient.
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -370,13 +378,17 @@ class _LutoSplashPageState extends State<LutoSplashPage>
                       colors: [
                         Color.lerp(
                           _brand,
-                          const Color(0xFF793C2A),
+                          _dark
+                              ? const Color(0xFF0B1511)
+                              : const Color(0xFF293F26),
                           backgroundReveal,
                         )!,
                         _brand,
                         Color.lerp(
                           _brand,
-                          const Color(0xFFD38A67),
+                          _dark
+                              ? const Color(0xFF304C3B)
+                              : const Color(0xFF496334),
                           backgroundReveal,
                         )!,
                       ],
@@ -415,6 +427,20 @@ class _LutoSplashPageState extends State<LutoSplashPage>
                               const SizedBox(height: 56),
 
                               _introIndicator(progress),
+                              const SizedBox(height: 14),
+                              Opacity(
+                                opacity: _phase(progress, 0.62, 0.90),
+                                child: const Text(
+                                  'MADE FOR EVERY KUSINA',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Color(0xFFDDEABF),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 2.0,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -458,21 +484,21 @@ class _SplashBackgroundPainter extends CustomPainter {
 
     canvas.drawCircle(
       Offset(w * (1.02 - progress * 0.06), h * 0.12),
-      w * 0.56,
+      math.min(w * 0.56, h * 0.72),
       paint,
     );
 
     // Large translucent circle near the lower left.
-    paint.color = const Color(0xFFFFD0AD).withValues(alpha: 0.09 * reveal);
+    paint.color = const Color(0xFFE6B18A).withValues(alpha: 0.09 * reveal);
 
     canvas.drawCircle(
       Offset(w * -0.05, h * (0.76 - progress * 0.04)),
-      w * 0.57,
+      math.min(w * 0.57, h * 0.72),
       paint,
     );
 
     // Small accent circle.
-    paint.color = const Color(0xFFFFE9D1).withValues(alpha: 0.07 * reveal);
+    paint.color = const Color(0xFFB8CF96).withValues(alpha: 0.07 * reveal);
 
     canvas.drawCircle(Offset(w * 0.91, h * 0.94), w * 0.30, paint);
 
@@ -485,6 +511,27 @@ class _SplashBackgroundPainter extends CustomPainter {
     canvas.drawCircle(Offset(w * 0.97, h * 0.12), w * 0.65, paint);
 
     canvas.drawCircle(Offset(w * 0.02, h * 0.81), w * 0.66, paint);
+
+    // Culinary botanical accents drawn without image assets.
+    final scale = math.min(w, h) * 0.29;
+
+    _sprig(
+      canvas,
+      Offset(w * 0.08, h * 0.89),
+      scale,
+      -0.35,
+      reveal,
+      const Color(0xFFB8CF96),
+    );
+
+    _sprig(
+      canvas,
+      Offset(w * 0.94, h * 0.08),
+      scale * 0.85,
+      2.65,
+      reveal,
+      const Color(0xFFE6B18A),
+    );
 
     // Small glowing decorative dots.
     paint.style = PaintingStyle.fill;
@@ -501,6 +548,49 @@ class _SplashBackgroundPainter extends CustomPainter {
 
       canvas.drawCircle(Offset(x, y + movement), 1.5 + (i % 3) * 0.8, paint);
     }
+  }
+
+  void _sprig(
+    Canvas canvas,
+    Offset origin,
+    double size,
+    double angle,
+    double reveal,
+    Color color,
+  ) {
+    canvas.save();
+    canvas.translate(origin.dx, origin.dy);
+    canvas.rotate(angle);
+    canvas.scale(size, size);
+
+    final stem = Paint()
+      ..color = color.withValues(alpha: 0.30 * reveal)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.012
+      ..strokeCap = StrokeCap.round;
+
+    final stemPath = Path()
+      ..moveTo(0, 0)
+      ..quadraticBezierTo(0.12, -0.5, 0.03, -1);
+
+    canvas.drawPath(stemPath, stem);
+
+    final leaf = Paint()..color = color.withValues(alpha: 0.18 * reveal);
+
+    for (var i = 0; i < 5; i++) {
+      final y = -0.18 - i * 0.16;
+      final side = i.isEven ? 1.0 : -1.0;
+
+      final path = Path()
+        ..moveTo(0.05, y)
+        ..quadraticBezierTo(side * 0.26, y - 0.01, side * 0.32, y - 0.23)
+        ..quadraticBezierTo(side * 0.09, y - 0.22, 0.05, y)
+        ..close();
+
+      canvas.drawPath(path, leaf);
+    }
+
+    canvas.restore();
   }
 
   @override
