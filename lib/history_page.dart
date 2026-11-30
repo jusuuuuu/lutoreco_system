@@ -15,12 +15,20 @@ class HistoryPage extends StatelessWidget {
 
   Widget _chip(String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: AppColors.chip,
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.14)),
       ),
-      child: Text(text, style: TextStyle(fontSize: 12, color: AppColors.text)),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: AppColors.text,
+        ),
+      ),
     );
   }
 
@@ -30,6 +38,10 @@ class HistoryPage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: AppColors.border),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -41,12 +53,12 @@ class HistoryPage extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: AppColors.chip,
-                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.accentSoft,
+                      borderRadius: BorderRadius.circular(13),
                     ),
                     child: Icon(
                       Icons.photo_camera_outlined,
-                      color: AppColors.primary,
+                      color: AppColors.accent,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -57,8 +69,8 @@ class HistoryPage extends StatelessWidget {
                         Text(
                           record.when,
                           style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
                             color: AppColors.text,
                           ),
                         ),
@@ -107,8 +119,8 @@ class HistoryPage extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.restaurant_menu,
-                      size: 16,
-                      color: AppColors.primary,
+                      size: 18,
+                      color: AppColors.accent,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
@@ -124,6 +136,12 @@ class HistoryPage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: AppColors.chip,
+                    foregroundColor: AppColors.text,
+                    side: BorderSide(color: AppColors.border),
+                    textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   onPressed: record.ingredients.isEmpty
                       ? null
                       : () {
@@ -155,17 +173,43 @@ class HistoryPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.history, size: 44, color: AppColors.textSoft),
+            Container(
+              width: 78,
+              height: 78,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Icon(
+                Icons.history_rounded,
+                size: 38,
+                color: AppColors.accent,
+              ),
+            ),
             const SizedBox(height: 10),
             Text(
               'No scans yet',
               style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
+                fontSize: 21,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.4,
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
+            Text(
+              'Balik-kusina.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 16,
+                fontFamily: 'Georgia',
+                fontFamilyFallback: const ['Noto Serif', 'serif'],
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
               'Your past scans will show up here. Try your first one!',
               textAlign: TextAlign.center,
@@ -211,12 +255,24 @@ class HistoryPage extends StatelessWidget {
                 Text(
                   'History',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
                     color: AppColors.text,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
+                Text(
+                  'Balik-kusina.',
+                  style: TextStyle(
+                    color: AppColors.accent,
+                    fontSize: 16,
+                    fontFamily: 'Georgia',
+                    fontFamilyFallback: const ['Noto Serif', 'serif'],
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Text(
                   'Your past scans',
                   style: TextStyle(color: AppColors.textSoft),

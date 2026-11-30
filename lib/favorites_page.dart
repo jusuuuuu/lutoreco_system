@@ -19,17 +19,43 @@ class FavoritesPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.favorite_border, size: 44, color: AppColors.textSoft),
+            Container(
+              width: 78,
+              height: 78,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Icon(
+                Icons.favorite_border_rounded,
+                size: 36,
+                color: AppColors.accent,
+              ),
+            ),
             const SizedBox(height: 10),
             Text(
               'No saved dishes yet',
               style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
+                fontSize: 21,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.4,
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
+            Text(
+              'Mga paboritong lutuin.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 16,
+                fontFamily: 'Georgia',
+                fontFamilyFallback: const ['Noto Serif', 'serif'],
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
               'Tap the heart on a dish to save it here.',
               textAlign: TextAlign.center,
@@ -59,12 +85,24 @@ class FavoritesPage extends StatelessWidget {
             Text(
               'Your saved dishes',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
+            Text(
+              'Mga paboritong lutuin.',
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 16,
+                fontFamily: 'Georgia',
+                fontFamilyFallback: const ['Noto Serif', 'serif'],
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
               results.length == 1 ? '1 dish' : '${results.length} dishes',
               style: TextStyle(color: AppColors.textSoft),

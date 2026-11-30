@@ -237,7 +237,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.background,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -246,8 +246,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           Text(
             'Password requirements',
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
               color: AppColors.text,
             ),
           ),
@@ -318,12 +318,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           width: 54,
                           height: 54,
                           decoration: BoxDecoration(
-                            color: AppColors.chip,
-                            borderRadius: BorderRadius.circular(14),
+                            color: AppColors.accentSoft,
+                            borderRadius: BorderRadius.circular(17),
                           ),
                           child: Icon(
                             Icons.lock_outline,
-                            color: AppColors.primary,
+                            color: AppColors.accent,
                             size: 28,
                           ),
                         ),
@@ -332,7 +332,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           'Keep your account secure',
                           style: TextStyle(
                             fontSize: 24,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
                             color: AppColors.text,
                           ),
                         ),

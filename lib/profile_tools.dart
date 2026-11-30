@@ -97,6 +97,7 @@ class _ProfileToolState extends State<_ProfileTool> {
         enabled: !_saving,
         decoration: const InputDecoration(
           labelText: 'Username',
+          hintText: 'Enter your username',
           helperText: '6–20 characters',
           prefixIcon: Icon(Icons.person_outline),
         ),
@@ -137,6 +138,7 @@ class _ProfileToolState extends State<_ProfileTool> {
         enableSuggestions: false,
         decoration: InputDecoration(
           labelText: 'Current password',
+          hintText: 'Enter your current password',
           prefixIcon: const Icon(Icons.lock_outline),
           suffixIcon: IconButton(
             tooltip: _hidden ? 'Show password' : 'Hide password',
@@ -171,8 +173,12 @@ class _ProfileToolState extends State<_ProfileTool> {
           child: Material(
             color: _meals.contains(meal) ? AppColors.chip : AppColors.surface,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(
+                color: _meals.contains(meal)
+                    ? AppColors.primary
+                    : AppColors.border,
+              ),
             ),
             clipBehavior: Clip.antiAlias,
             child: CheckboxListTile(
@@ -183,7 +189,9 @@ class _ProfileToolState extends State<_ProfileTool> {
                     : meal == 'Lunch'
                     ? Icons.wb_sunny_outlined
                     : Icons.dark_mode_outlined,
-                color: AppColors.primary,
+                color: _meals.contains(meal)
+                    ? AppColors.primary
+                    : AppColors.textSoft,
               ),
               value: _meals.contains(meal),
               onChanged: _saving
@@ -236,12 +244,12 @@ class _ProfileToolState extends State<_ProfileTool> {
                     alignment: Alignment.centerLeft,
                     child: CircleAvatar(
                       radius: 27,
-                      backgroundColor: AppColors.chip,
+                      backgroundColor: AppColors.accentSoft,
                       child: Icon(
                         widget.preferences
                             ? Icons.restaurant_outlined
                             : Icons.edit_outlined,
-                        color: AppColors.primary,
+                        color: AppColors.accent,
                         size: 26,
                       ),
                     ),
@@ -251,8 +259,9 @@ class _ProfileToolState extends State<_ProfileTool> {
                     widget.preferences ? 'Food preferences' : 'Edit profile',
                     style: TextStyle(
                       color: AppColors.text,
-                      fontSize: 23,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
                     ),
                   ),
                   const SizedBox(height: 8),

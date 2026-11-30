@@ -68,9 +68,10 @@ class ProfilePage extends StatelessWidget {
                 Text(
                   number,
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primary,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                    color: AppColors.accent,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -88,8 +89,20 @@ class ProfilePage extends StatelessWidget {
 
   Widget _row(IconData icon, String text, VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
-      title: Text(text, style: TextStyle(color: AppColors.text)),
+      leading: Container(
+        width: 38,
+        height: 38,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.chip,
+          borderRadius: BorderRadius.circular(11),
+        ),
+        child: Icon(icon, color: AppColors.primary, size: 20),
+      ),
+      title: Text(
+        text,
+        style: TextStyle(color: AppColors.text, fontWeight: FontWeight.w600),
+      ),
       trailing: Icon(Icons.chevron_right, color: AppColors.textSoft),
       onTap: onTap,
     );
@@ -104,6 +117,27 @@ class ProfilePage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            Text(
+              'Your profile',
+              style: TextStyle(
+                color: AppColors.text,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Ang iyong kusina.',
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 16,
+                fontFamily: 'Georgia',
+                fontFamilyFallback: const ['Noto Serif', 'serif'],
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: 16),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -111,11 +145,11 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 30,
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: AppColors.accentSoft,
                       child: Icon(
                         Icons.person,
-                        size: 32,
-                        color: AppColors.onPrimary,
+                        size: 30,
+                        color: AppColors.accent,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -126,8 +160,9 @@ class ProfilePage extends StatelessWidget {
                           Text(
                             _name,
                             style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.35,
                               color: AppColors.text,
                             ),
                           ),
@@ -197,13 +232,28 @@ class ProfilePage extends StatelessWidget {
                   ),
                   const Divider(height: 1),
                   SwitchListTile(
-                    secondary: Icon(
-                      Icons.dark_mode_outlined,
-                      color: AppColors.primary,
+                    secondary: Container(
+                      width: 38,
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.accentSoft,
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Icon(
+                        AppColors.isDark
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                        color: AppColors.accent,
+                        size: 20,
+                      ),
                     ),
                     title: Text(
                       'Dark mode',
-                      style: TextStyle(color: AppColors.text),
+                      style: TextStyle(
+                        color: AppColors.text,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     value: AppColors.isDark,
                     onChanged: (value) => AppColors.setDark(value),
@@ -226,6 +276,12 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.error,
+                side: BorderSide(
+                  color: AppColors.error.withValues(alpha: 0.45),
+                ),
+              ),
               onPressed: onLogout,
               icon: const Icon(Icons.logout, size: 18),
               label: const Text('Logout'),

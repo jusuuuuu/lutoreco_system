@@ -27,9 +27,12 @@ class LogoutConfirmationDialog extends StatelessWidget {
       alignment: Alignment.center,
       backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
+      elevation: 8,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(26),
+        side: BorderSide(color: AppColors.border),
+      ),
       child: SizedBox(
         width: 390,
         child: SingleChildScrollView(
@@ -43,12 +46,12 @@ class LogoutConfirmationDialog extends StatelessWidget {
                 width: 66,
                 height: 66,
                 decoration: BoxDecoration(
-                  color: AppColors.chip,
-                  shape: BoxShape.circle,
+                  color: AppColors.accentSoft,
+                  borderRadius: BorderRadius.circular(22),
                 ),
                 child: Icon(
                   Icons.logout_rounded,
-                  color: AppColors.primary,
+                  color: AppColors.accent,
                   size: 28,
                 ),
               ),
@@ -62,7 +65,7 @@ class LogoutConfirmationDialog extends StatelessWidget {
                 style: textTheme.headlineSmall?.copyWith(
                   color: AppColors.text,
                   fontSize: 24,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                   letterSpacing: -0.7,
                 ),
               ),
@@ -119,13 +122,16 @@ class LogoutConfirmationDialog extends StatelessWidget {
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     backgroundColor: AppColors.surface,
-                    foregroundColor: AppColors.text,
+                    foregroundColor: AppColors.error,
                     minimumSize: const Size(0, 49),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 14,
                     ),
-                    side: BorderSide(color: AppColors.border, width: 1),
+                    side: BorderSide(
+                      color: AppColors.error.withValues(alpha: 0.45),
+                      width: 1,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
