@@ -67,7 +67,11 @@ class _CaptchaCheckboxState extends State<CaptchaCheckbox> {
     builder: (context, snapshot) {
       if (snapshot.hasError) {
         return TextButton(
-          onPressed: () => setState(() => _siteKey = _loadKey()),
+          onPressed: () {
+            setState(() {
+              _siteKey = _loadKey();
+            });
+          },
           child: const Text('CAPTCHA unavailable. Retry'),
         );
       }
