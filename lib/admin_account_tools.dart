@@ -112,7 +112,10 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
     validator: validator,
     decoration: InputDecoration(
       labelText: label,
+      hintText: label,
       errorMaxLines: 3,
+      filled: true,
+      fillColor: AppColors.background,
       suffixIcon: IconButton(
         tooltip: _hidden[i] ? 'Show password' : 'Hide password',
         onPressed: _busy
@@ -147,12 +150,23 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(
-                    verify
-                        ? Icons.mark_email_read_outlined
-                        : Icons.lock_outline,
-                    color: AppColors.primary,
-                    size: 38,
+                  Center(
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.accentSoft,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Icon(
+                        verify
+                            ? Icons.mark_email_read_outlined
+                            : Icons.lock_outline,
+                        color: AppColors.accent,
+                        size: 30,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -160,8 +174,9 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.text,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 23,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.4,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -208,6 +223,8 @@ class _AdminPasswordDialogState extends State<_AdminPasswordDialog> {
                       ],
                       decoration: const InputDecoration(
                         labelText: 'Verification code',
+                        hintText: 'Enter six-digit code',
+                        prefixIcon: Icon(Icons.pin_outlined),
                       ),
                       validator: (v) => RegExp(r'^[0-9]{6}$').hasMatch(v ?? '')
                           ? null
@@ -275,20 +292,34 @@ Future<bool> confirmUserAction(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(
-                  destructive
-                      ? Icons.warning_amber_rounded
-                      : Icons.check_circle_outline,
-                  color: destructive ? AppColors.error : AppColors.primary,
-                  size: 42,
+                Center(
+                  child: Container(
+                    width: 70,
+                    height: 70,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: destructive
+                          ? AppColors.error.withValues(alpha: 0.10)
+                          : AppColors.goodSoft,
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: Icon(
+                      destructive
+                          ? Icons.warning_amber_rounded
+                          : Icons.check_circle_outline,
+                      color: destructive ? AppColors.error : AppColors.good,
+                      size: 34,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
                     color: AppColors.text,
                   ),
                 ),
@@ -313,6 +344,11 @@ Future<bool> confirmUserAction(
                     foregroundColor: destructive
                         ? AppColors.error
                         : AppColors.primary,
+                    side: BorderSide(
+                      color: destructive
+                          ? AppColors.error.withValues(alpha: 0.45)
+                          : AppColors.primary,
+                    ),
                   ),
                   onPressed: () => Navigator.pop(ctx, true),
                   child: Text(action),

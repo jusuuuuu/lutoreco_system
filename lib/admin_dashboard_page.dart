@@ -43,8 +43,8 @@ class AdminDashboardPage extends StatefulWidget {
 class _AdminDashboardPageState extends State<AdminDashboardPage> {
   static const double _desktopBreakpoint = 850;
 
-  static const Color _terracottaDark = Color(0xFF8E402E);
-  static const Color _terracottaLight = Color(0xFFC97B57);
+  static const Color _forestDark = Color(0xFF354B29);
+  static const Color _forestLight = Color(0xFF526B30);
 
   static const List<_AdminMenuItem> _menu = [
     _AdminMenuItem(
@@ -342,10 +342,13 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [_terracottaDark, _terracottaLight],
+          colors: [
+            AppColors.blendColors(_forestDark, const Color(0xFF101C18)),
+            AppColors.blendColors(_forestLight, const Color(0xFF304C3B)),
+          ],
         ),
         borderRadius: BorderRadius.circular(22),
       ),
@@ -362,7 +365,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   height: 230,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.13),
+                    color: const Color(0x18FFD5B2),
                   ),
                 ),
               ),
@@ -376,7 +379,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   height: 210,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.08),
+                    color: const Color(0x10FFD5B2),
                   ),
                 ),
               ),
@@ -392,15 +395,15 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.17),
+                      color: const Color(0xFFFFE0C2),
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: const Text(
-                      '✦ LUTORECO ADMIN WORKSPACE',
+                      'LUTORECO ADMIN WORKSPACE',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFF354B29),
                         fontSize: 10,
-                        letterSpacing: 0.6,
+                        letterSpacing: 0.8,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -422,7 +425,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.6,
-                      color: Color(0xFFFFF0E8),
+                      color: Color(0xFFFFF9F2),
                     ),
                   ),
                   SizedBox(height: compact ? 12 : 20),
@@ -431,8 +434,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     icon: const Icon(Icons.menu_book_outlined, size: 18),
                     label: const Text('Manage recipes'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: _terracottaDark,
+                      backgroundColor: const Color(0xFFFFF9F2),
+                      foregroundColor: _forestDark,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(11),
@@ -453,6 +456,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     required String label,
     required String description,
     required IconData icon,
+    required bool warmAccent,
   }) {
     return _panel(
       padding: const EdgeInsets.all(16),
@@ -463,18 +467,23 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.chip,
-              borderRadius: BorderRadius.circular(12),
+              color: warmAccent ? AppColors.accentSoft : AppColors.chip,
+              borderRadius: BorderRadius.circular(13),
             ),
             alignment: Alignment.center,
-            child: Icon(icon, color: AppColors.primary, size: 21),
+            child: Icon(
+              icon,
+              color: warmAccent ? AppColors.accent : AppColors.primary,
+              size: 21,
+            ),
           ),
           const SizedBox(height: 14),
           Text(
             value,
             style: TextStyle(
-              fontSize: 27,
+              fontSize: 30,
               fontWeight: FontWeight.w800,
+              letterSpacing: -0.8,
               color: AppColors.text,
             ),
           ),
@@ -527,6 +536,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                 label: 'Total recipes',
                 description: 'Filipino dishes in database',
                 icon: Icons.menu_book_outlined,
+                warmAccent: false,
               ),
             ),
             SizedBox(
@@ -538,6 +548,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     ? 'LutoReco accounts'
                     : 'Accounts in lutoreco.users',
                 icon: Icons.people_outline_rounded,
+                warmAccent: true,
               ),
             ),
           ],
@@ -561,8 +572,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           child: Row(
             children: [
               Container(
-                width: 43,
-                height: 43,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: AppColors.chip,
                   borderRadius: BorderRadius.circular(12),
@@ -570,8 +581,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                 child: recipe.imageUrl == null || recipe.imageUrl!.isEmpty
                     ? Icon(
                         Icons.restaurant_menu_rounded,
-                        color: AppColors.primary,
-                        size: 20,
+                        color: AppColors.accent,
+                        size: 22,
                       )
                     : ClipRRect(
                         borderRadius: BorderRadius.circular(12),
@@ -592,8 +603,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     Text(
                       recipe.dishName,
                       style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
                         color: AppColors.text,
                       ),
                     ),
@@ -611,7 +622,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   icon: Icon(
                     Icons.edit_outlined,
                     size: 19,
-                    color: AppColors.primary,
+                    color: AppColors.accent,
                   ),
                   onPressed: () => _openRecipeForm(existing: recipe),
                 ),
@@ -706,6 +717,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Delete'),
           ),
@@ -1147,20 +1162,34 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              user.role == 'admin'
-                                  ? 'ADMIN'
-                                  : user.isBanned
-                                  ? 'BANNED'
-                                  : 'ACTIVE',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
                                 color: user.role == 'admin'
-                                    ? AppColors.primary
+                                    ? AppColors.accentSoft
                                     : user.isBanned
-                                    ? AppColors.error
-                                    : AppColors.good,
+                                    ? AppColors.error.withValues(alpha: 0.10)
+                                    : AppColors.goodSoft,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                user.role == 'admin'
+                                    ? 'ADMIN'
+                                    : user.isBanned
+                                    ? 'BANNED'
+                                    : 'ACTIVE',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: user.role == 'admin'
+                                      ? AppColors.accent
+                                      : user.isBanned
+                                      ? AppColors.error
+                                      : AppColors.good,
+                                ),
                               ),
                             ),
                           ],
@@ -1177,7 +1206,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                   minimumSize: const Size(0, 38),
                                   foregroundColor: user.isBanned
                                       ? AppColors.good
-                                      : AppColors.primary,
+                                      : AppColors.accent,
                                 ),
                                 onPressed: _userActionBusy
                                     ? null
@@ -1277,9 +1306,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       Text(
                         '${row['total']} dishes',
                         style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.accent,
                         ),
                       ),
                     ],
@@ -1321,9 +1350,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                         Text(
                           '${row['detections']}x',
                           style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.accent,
                           ),
                         ),
                       ],
@@ -1386,10 +1415,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: AppColors.chip,
+                      color: AppColors.accentSoft,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Icon(Icons.person_outline, color: AppColors.primary),
+                    child: Icon(Icons.person_outline, color: AppColors.accent),
                   ),
                   const SizedBox(width: 13),
                   Expanded(
@@ -1444,9 +1473,12 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     AppColors.isDark
                         ? Icons.dark_mode_outlined
                         : Icons.light_mode_outlined,
-                    color: AppColors.primary,
+                    color: AppColors.accent,
                   ),
-                  title: const Text('Dark mode'),
+                  title: const Text(
+                    'Dark mode',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   subtitle: const Text('Switch between light and dark themes.'),
                   value: AppColors.isDark,
                   onChanged: (_) => _toggleTheme(),
@@ -1567,18 +1599,27 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'LutoReco',
+                Text.rich(
+                  TextSpan(
+                    text: 'Luto',
+                    children: [
+                      TextSpan(
+                        text: 'Reco',
+                        style: TextStyle(color: AppColors.accent),
+                      ),
+                    ],
+                  ),
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
                   ),
                 ),
                 Text(
                   'ADMIN PANEL',
                   style: TextStyle(
-                    color: AppColors.primary,
+                    color: AppColors.accent,
                     letterSpacing: 1.2,
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
@@ -1623,6 +1664,15 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     ),
                   ),
                 ),
+                if (selected)
+                  Container(
+                    width: 4,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -1699,7 +1749,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               border: Border.all(color: AppColors.border),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, size: 20, color: AppColors.primary),
+            child: Icon(icon, size: 20, color: AppColors.accent),
           ),
         ),
       ),
@@ -1803,7 +1853,19 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
   Widget _mainContent() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: AppColors.primary),
+            const SizedBox(height: 16),
+            Text(
+              'Loading admin workspace...',
+              style: TextStyle(color: AppColors.textSoft),
+            ),
+          ],
+        ),
+      );
     }
 
     if (_loadError != null) {

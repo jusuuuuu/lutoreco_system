@@ -157,6 +157,8 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
             ? 'One step per line'
             : null,
         alignLabelWithHint: lines > 1,
+        filled: true,
+        fillColor: AppColors.background,
       ),
       validator: mandatory
           ? (v) => (v ?? '').trim().isEmpty ? 'This field is required.' : null
@@ -169,7 +171,7 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
     Theme.of(context);
     final existing = widget.existing;
     final placeholder = Center(
-      child: Icon(Icons.image_outlined, color: AppColors.primary, size: 42),
+      child: Icon(Icons.image_outlined, color: AppColors.accent, size: 42),
     );
     final image = _image;
     final path = existing?.imageUrl;
@@ -194,18 +196,19 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
                   Text(
                     existing == null ? 'Add Filipino Dish' : 'Edit Dish',
                     style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
                       color: AppColors.text,
                     ),
                   ),
                   const SizedBox(height: 16),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(18),
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
                       child: ColoredBox(
-                        color: AppColors.chip,
+                        color: AppColors.accentSoft,
                         child: image != null
                             ? Image.memory(
                                 image,
@@ -225,6 +228,9 @@ class _AdminRecipeFormState extends State<_AdminRecipeForm> {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 44),
+                      backgroundColor: AppColors.chip,
+                      foregroundColor: AppColors.text,
+                      side: BorderSide(color: AppColors.border),
                     ),
                     onPressed: _busy ? null : _pick,
                     icon: const Icon(Icons.photo_library_outlined),
