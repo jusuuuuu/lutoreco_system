@@ -65,8 +65,23 @@ class _ResultsPageState extends State<ResultsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
+                    'Anong ulam natin ngayon?',
+                    style: TextStyle(
+                      color: AppColors.accent,
+                      fontSize: 20,
+                      fontFamily: 'Georgia',
+                      fontFamilyFallback: const ['Noto Serif', 'serif'],
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
                     'Your ingredients',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSoft),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.text,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -87,6 +102,7 @@ class _ResultsPageState extends State<ResultsPage> {
                             item,
                             style: TextStyle(
                               fontSize: 13,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.text,
                             ),
                           ),

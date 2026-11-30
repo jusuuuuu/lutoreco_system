@@ -19,7 +19,7 @@ class RecipePage extends StatelessWidget {
     final path = result.dish.image;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(20),
       child: AspectRatio(
         aspectRatio: 16 / 7,
         child: Stack(
@@ -40,14 +40,31 @@ class RecipePage extends StatelessWidget {
     );
   }
 
-  Widget _sectionTitle(String text) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        color: AppColors.text,
-      ),
+  Widget _sectionTitle(String text, IconData icon) {
+    return Row(
+      children: [
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: AppColors.accentSoft,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, color: AppColors.text, size: 19),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.3,
+              color: AppColors.text,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -59,7 +76,7 @@ class RecipePage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 7),
-            child: Icon(Icons.circle, size: 7, color: AppColors.primary),
+            child: Icon(Icons.circle, size: 7, color: AppColors.accent),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -68,7 +85,7 @@ class RecipePage extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 color: AppColors.text,
-                height: 1.4,
+                height: 1.55,
               ),
             ),
           ),
@@ -84,19 +101,19 @@ class RecipePage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 26,
-            height: 26,
+            width: 34,
+            height: 34,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
+              color: AppColors.accent,
+              borderRadius: BorderRadius.circular(11),
             ),
             child: Text(
               '$number',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.onPrimary,
+                color: AppColors.onAccent,
               ),
             ),
           ),
@@ -108,7 +125,7 @@ class RecipePage extends StatelessWidget {
                 text,
                 style: TextStyle(
                   fontSize: 14,
-                  height: 1.4,
+                  height: 1.55,
                   color: AppColors.text,
                 ),
               ),
@@ -141,13 +158,25 @@ class RecipePage extends StatelessWidget {
                 Text(
                   dish.name,
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.65,
                     color: AppColors.text,
                   ),
                 ),
+                const SizedBox(height: 5),
+                Text(
+                  'Lutong may pagmamahal.',
+                  style: TextStyle(
+                    color: AppColors.accent,
+                    fontSize: 16,
+                    fontFamily: 'Georgia',
+                    fontFamilyFallback: const ['Noto Serif', 'serif'],
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
                 const SizedBox(height: 18),
-                _sectionTitle('Ingredients'),
+                _sectionTitle('Ingredients', Icons.restaurant_menu_rounded),
                 const SizedBox(height: 8),
                 Card(
                   child: Padding(
@@ -166,7 +195,7 @@ class RecipePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 18),
-                _sectionTitle('Steps'),
+                _sectionTitle('Steps', Icons.soup_kitchen_outlined),
                 const SizedBox(height: 8),
                 Card(
                   child: Padding(

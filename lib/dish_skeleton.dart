@@ -57,6 +57,10 @@ class _DishSkeletonGridState extends State<DishSkeletonGrid>
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: AppColors.border),
+      ),
       child: FadeTransition(
         opacity: _pulse,
         child: Column(

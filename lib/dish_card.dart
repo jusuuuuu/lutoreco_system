@@ -69,7 +69,7 @@ class _DishCardState extends State<DishCard> {
             child: Material(
               color: AppColors.surface,
               shape: const CircleBorder(),
-              elevation: 1,
+              elevation: 2,
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: Favorites.store.busy
@@ -91,12 +91,23 @@ class _DishCardState extends State<DishCard> {
                         }
                       },
                 child: SizedBox(
-                  width: 34,
-                  height: 34,
-                  child: Icon(
-                    _favorite ? Icons.favorite : Icons.favorite_border,
-                    size: 18,
-                    color: _favorite ? AppColors.primary : AppColors.text,
+                  width: 40,
+                  height: 40,
+                  child: AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 180),
+                    transitionBuilder: (child, animation) =>
+                        ScaleTransition(scale: animation, child: child),
+                    child: Icon(
+                      _favorite ? Icons.favorite : Icons.favorite_border,
+                      key: ValueKey(_favorite),
+                      semanticLabel: _favorite
+                          ? 'Remove from saved dishes'
+                          : 'Save dish',
+                      size: 20,
+                      color: _favorite ? AppColors.accent : AppColors.text,
+                    ),
                   ),
                 ),
               ),
@@ -113,6 +124,10 @@ class _DishCardState extends State<DishCard> {
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: AppColors.border),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -128,7 +143,8 @@ class _DishCardState extends State<DishCard> {
                     result.dish.name,
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.25,
                       color: AppColors.text,
                     ),
                   ),
@@ -142,6 +158,10 @@ class _DishCardState extends State<DishCard> {
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size(0, 36),
+                        backgroundColor: AppColors.chip,
+                        foregroundColor: AppColors.primary,
+                        side: BorderSide(color: AppColors.border),
+                        textStyle: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       onPressed: () {
                         final selectedDish = result;
