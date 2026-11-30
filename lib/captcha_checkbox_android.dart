@@ -22,11 +22,15 @@ class AndroidCaptchaCheckbox extends StatefulWidget {
 }
 
 class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
+  static const double _normalHeight = 132;
+  static const double _challengeHeight = 540;
+
   WebViewController? _controller;
 
-  bool _expanded = false;
   bool _verified = false;
-  bool _loading = false;
+  bool _loading = true;
+
+  double _height = _normalHeight;
 
   String? _error;
 
@@ -36,7 +40,36 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
   int _generation = 0;
 
   bool _isCurrent(int generation) {
-    return mounted && generation == _generation && _expanded && !_verified;
+    return mounted && generation == _generation;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleLoad();
+  }
+
+  void _scheduleLoad() {
+    final generation = _generation;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_isCurrent(generation)) {
+        unawaited(_loadVerification());
+      }
+    });
+  }
+
+  void _invalidate() {
+    _generation++;
+
+    _expiryTimer?.cancel();
+    _loadingTimer?.cancel();
+
+    _controller = null;
+    _verified = false;
+    _loading = true;
+    _height = _normalHeight;
+    _error = null;
   }
 
   @override
@@ -44,107 +77,83 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.resetVersion != widget.resetVersion) {
-      _generation++;
-
-      _expiryTimer?.cancel();
-      _loadingTimer?.cancel();
-
-      _controller = null;
-      _expanded = false;
-      _verified = false;
-      _loading = false;
-      _error = null;
+      _invalidate();
+      _scheduleLoad();
     }
   }
 
   @override
   void dispose() {
-    _generation++;
-
-    _expiryTimer?.cancel();
-    _loadingTimer?.cancel();
-
-    _controller = null;
-
+    _invalidate();
     super.dispose();
   }
 
-  void _resetVerification() {
-    if (!mounted) return;
-
-    _generation++;
-
-    _expiryTimer?.cancel();
-    _loadingTimer?.cancel();
-
-    setState(() {
-      _controller = null;
-      _expanded = false;
-      _verified = false;
-      _loading = false;
-      _error = null;
-    });
-
-    widget.onToken(null);
-  }
-
   void _completeVerification(String token, int generation) {
-    if (!_isCurrent(generation)) return;
+    if (!_isCurrent(generation) || _verified) return;
 
-    if (token.isEmpty || token.length > 4096) {
-      return;
-    }
-
-    _generation++;
+    if (token.isEmpty || token.length > 4096) return;
 
     _loadingTimer?.cancel();
     _expiryTimer?.cancel();
 
     setState(() {
-      _controller = null;
-      _expanded = false;
       _verified = true;
       _loading = false;
+      _height = _normalHeight;
       _error = null;
     });
 
+    // Keep the genuine Google checkbox visible.
     widget.onToken(token);
 
-    // Google tokens have a two-minute lifetime.
-    // Reset locally after 90 seconds for safety.
-    _expiryTimer = Timer(const Duration(seconds: 90), _resetVerification);
+    // Refresh locally before Google's token expires.
+    _expiryTimer = Timer(const Duration(seconds: 90), () {
+      if (_isCurrent(generation)) {
+        unawaited(_loadVerification());
+      }
+    });
   }
 
   void _showError(String message, int generation) {
     if (!_isCurrent(generation)) return;
 
-    _loadingTimer?.cancel();
-
     setState(() {
-      _generation++;
-      _controller = null;
+      _invalidate();
       _loading = false;
       _error = message;
     });
+
+    widget.onToken(null);
   }
 
-  Future<void> _openVerification() async {
-    if (_loading || _verified) return;
+  void _updateLayout(String state, int generation) {
+    if (!_isCurrent(generation)) return;
 
-    FocusScope.of(context).unfocus();
+    if (state != 'ready' && state != 'challenge') {
+      return;
+    }
 
-    _expiryTimer?.cancel();
     _loadingTimer?.cancel();
 
-    final generation = ++_generation;
+    final height = state == 'challenge' && !_verified
+        ? _challengeHeight
+        : _normalHeight;
+
+    if (_height == height && !_loading) return;
 
     setState(() {
-      _controller = null;
-      _expanded = true;
-      _verified = false;
-      _loading = true;
+      _height = height;
+      _loading = false;
       _error = null;
     });
+  }
+
+  Future<void> _loadVerification() async {
+    if (!mounted) return;
+
+    setState(_invalidate);
+
+    final generation = _generation;
 
     widget.onToken(null);
 
@@ -181,46 +190,40 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
         },
       );
 
+      await controller.addJavaScriptChannel(
+        'LutoCaptchaLayout',
+        onMessageReceived: (message) {
+          _updateLayout(message.message, generation);
+        },
+      );
+
       await controller.setNavigationDelegate(
         NavigationDelegate(
-          onPageStarted: (_) {
-            if (!_isCurrent(generation)) return;
-
-            setState(() {
-              _loading = true;
-              _error = null;
-            });
-          },
-
           onPageFinished: (_) async {
             if (!_isCurrent(generation)) return;
 
-            // Adjust only our hosted page's layout.
-            // Google's CAPTCHA and challenge remain
-            // unchanged.
             try {
-              await controller.runJavaScript('''
+              await controller.runJavaScript(r'''
                 (function () {
-                  if (document.getElementById(
-                    'lutoreco-inline-style'
-                  )) return;
+                  if (window.__lutoCaptchaInline) return;
+                  window.__lutoCaptchaInline = true;
 
+                  // Style only LutoReco's surrounding page.
+                  // Do not modify Google's CAPTCHA contents.
                   const style =
                     document.createElement('style');
-
-                  style.id = 'lutoreco-inline-style';
 
                   style.textContent = `
                     body {
                       margin: 0;
-                      padding: 12px 0;
+                      padding: 4px 0;
                       background: #ffffff;
                     }
 
                     .container {
-                      margin: 0 auto;
                       width: 100%;
                       max-width: 420px;
+                      margin: 0 auto;
                     }
 
                     .container > .brand,
@@ -230,37 +233,112 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
                     }
 
                     .captcha-wrapper {
-                      margin: 8px auto;
+                      margin: 4px auto;
                     }
 
                     #status {
-                      margin: 12px 8px;
-                      color: #60544e;
-                      line-height: 1.5;
+                      margin: 6px 4px;
+                      font-size: 11px;
+                      line-height: 1.3;
                     }
                   `;
 
                   document.head.appendChild(style);
+
+                  function visible(frame) {
+                    if (!frame) return false;
+
+                    for (
+                      let node = frame;
+                      node;
+                      node = node.parentElement
+                    ) {
+                      const css =
+                        window.getComputedStyle(node);
+
+                      if (
+                        css.display === 'none' ||
+                        css.visibility === 'hidden' ||
+                        Number(css.opacity) === 0
+                      ) {
+                        return false;
+                      }
+                    }
+
+                    const rect =
+                      frame.getBoundingClientRect();
+
+                    return (
+                      rect.width > 0 &&
+                      rect.height > 0 &&
+                      rect.right > 0 &&
+                      rect.left < window.innerWidth &&
+                      rect.bottom > 0
+                    );
+                  }
+
+                  let previousState = '';
+
+                  function reportLayout() {
+                    const frames = Array.from(
+                      document.querySelectorAll('iframe')
+                    );
+
+                    const challenge = frames.some(
+                      frame =>
+                        (frame.src || '').includes(
+                          '/bframe'
+                        ) && visible(frame)
+                    );
+
+                    const checkbox = frames.some(
+                      frame =>
+                        (frame.src || '').includes(
+                          '/anchor'
+                        ) && visible(frame)
+                    );
+
+                    const state = challenge
+                      ? 'challenge'
+                      : checkbox
+                        ? 'ready'
+                        : 'waiting';
+
+                    if (
+                      state !== previousState &&
+                      window.LutoCaptchaLayout
+                    ) {
+                      previousState = state;
+
+                      window.LutoCaptchaLayout
+                        .postMessage(state);
+                    }
+                  }
+
+                  reportLayout();
+
+                  window.setInterval(
+                    reportLayout,
+                    200
+                  );
                 })();
               ''');
             } catch (_) {
-              // The original hosted layout remains
-              // usable if styling cannot be applied.
+              // Preserve challenge usability if
+              // automatic layout observation fails.
+              if (!_isCurrent(generation)) return;
+
+              _loadingTimer?.cancel();
+
+              setState(() {
+                _loading = false;
+                _height = _challengeHeight;
+              });
             }
-
-            if (!_isCurrent(generation)) return;
-
-            _loadingTimer?.cancel();
-
-            setState(() {
-              _loading = false;
-            });
           },
 
           onWebResourceError: (error) {
-            if (error.isForMainFrame != true) {
-              return;
-            }
+            if (error.isForMainFrame != true) return;
 
             _showError(
               'Could not load security verification. '
@@ -306,180 +384,29 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
     }
   }
 
-  Widget _collapsedCard(ColorScheme colors) {
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: _verified ? Colors.green : colors.outlineVariant,
-        ),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: _verified ? null : _openVerification,
-        child: Padding(
-          padding: const EdgeInsets.all(15),
-          child: Row(
-            children: [
-              Icon(
-                _verified
-                    ? Icons.check_circle_rounded
-                    : Icons.verified_user_outlined,
-                color: _verified ? Colors.green : colors.primary,
-                size: 28,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _verified
-                          ? 'Verification completed'
-                          : 'Security verification',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _verified
-                          ? 'You can now log in.'
-                          : 'Tap to verify with Google',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                _verified ? Icons.check_rounded : Icons.expand_more_rounded,
-                color: _verified ? Colors.green : colors.primary,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _errorContent(ColorScheme colors) {
-    return Padding(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        children: [
-          Icon(
-            Icons.wifi_off_rounded,
-            color: colors.onSurfaceVariant,
-            size: 34,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            _error!,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: colors.onSurface),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: _openVerification,
-              child: const Text('Try again'),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _expandedCard(ColorScheme colors) {
-    final controller = _controller;
+  Widget _errorView() {
+    final colors = Theme.of(context).colorScheme;
 
     return Container(
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: 14,
-              top: 4,
-              bottom: 4,
-              right: 4,
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.verified_user_outlined,
-                  color: colors.primary,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
-                const Expanded(
-                  child: Text(
-                    'Security verification',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Reload verification',
-                  onPressed: _loading ? null : _openVerification,
-                  icon: const Icon(Icons.refresh_rounded, size: 20),
-                ),
-                IconButton(
-                  tooltip: 'Close verification',
-                  onPressed: _resetVerification,
-                  icon: const Icon(Icons.close_rounded, size: 20),
-                ),
-              ],
-            ),
+          Icon(Icons.wifi_off_rounded, color: colors.onSurfaceVariant),
+          const SizedBox(height: 8),
+          Text(
+            _error!,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: colors.onSurface),
           ),
-
-          if (_loading) const LinearProgressIndicator(minHeight: 2),
-
-          if (_error != null)
-            _errorContent(colors)
-          else if (controller == null)
-            const Padding(
-              padding: EdgeInsets.all(24),
-              child: Text(
-                'Loading secure verification...',
-                textAlign: TextAlign.center,
-              ),
-            )
-          else
-            SizedBox(
-              // Allow room for Google's image
-              // selection challenge, not just
-              // the initial checkbox.
-              height: 540,
-              width: double.infinity,
-              child: WebViewWidget(
-                controller: controller,
-                gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
-                  Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new),
-                },
-              ),
-            ),
-
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Text(
-              _loading
-                  ? 'Connecting securely to Google...'
-                  : 'Complete the verification here '
-                        'to continue signing in.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
-            ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: _loadVerification,
+            child: const Text('Retry CAPTCHA'),
           ),
         ],
       ),
@@ -488,8 +415,42 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final controller = _controller;
 
-    return _expanded ? _expandedCard(colors) : _collapsedCard(colors);
+    if (_error != null) {
+      return _errorView();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 6),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+
+        if (controller == null)
+          const SizedBox(
+            height: 85,
+            child: Center(child: Text('Loading CAPTCHA...')),
+          )
+        else
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: SizedBox(
+              height: _height,
+              width: double.infinity,
+              child: WebViewWidget(
+                key: ValueKey(_generation),
+                controller: controller,
+                gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
+                  Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new),
+                },
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }

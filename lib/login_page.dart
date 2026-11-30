@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -85,6 +87,8 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       ScanHistory.clear();
       Favorites.clear();
+      if (AppNavigation.signIn(user.role)) return;
+
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (context) => user.role == 'admin'
@@ -107,8 +111,11 @@ class _LoginPageState extends State<LoginPage> {
   void _openRegister() {
     FocusScope.of(context).unfocus();
 
-    Navigator.of(context).push<void>(
-      PageRouteBuilder<void>(
+    AppNavigation.push<void>(
+      context,
+      'register',
+      (settings) => PageRouteBuilder<void>(
+        settings: settings,
         transitionDuration: const Duration(milliseconds: 380),
         reverseTransitionDuration: const Duration(milliseconds: 320),
         pageBuilder: (context, animation, secondaryAnimation) {
@@ -143,8 +150,11 @@ class _LoginPageState extends State<LoginPage> {
 
     final identifier = _usernameController.text.trim();
 
-    final success = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(
+    final success = await AppNavigation.push<bool>(
+      context,
+      'forgot-password',
+      (settings) => MaterialPageRoute<bool>(
+        settings: settings,
         builder: (_) => ForgotPasswordPage(
           initialEmail: identifier.contains('@') ? identifier : '',
         ),

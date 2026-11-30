@@ -7,6 +7,9 @@ import 'package:http/http.dart' as http;
 
 import 'dish_data.dart';
 import 'session_activity.dart';
+import 'web_yolo_stub.dart'
+    if (dart.library.js_interop) 'web_yolo_engine.dart'
+    as web_yolo;
 
 typedef JsonMap = Map<String, dynamic>;
 
@@ -609,7 +612,9 @@ class ApiClient {
       throw Exception('Each photo must be nonempty and at most 25 MB.');
     }
 
-    final mobile = usesNativeDetection
+    final mobile = kIsWeb
+        ? await web_yolo.detectWebPhotos(selected.map((photo) => photo.bytes))
+        : usesNativeDetection
         ? await _detectOnAndroid(selected)
         : null;
     if (_profileToken != token || currentUser?.userId != user.userId) {
@@ -729,7 +734,17 @@ class ApiClient {
     if (preferred.isEmpty) return results;
     bool matches(DishResult r) =>
         r.dish.mealTimes.any((m) => preferred.contains(m.toLowerCase()));
-    return [...results.where(matches), ...results.where((r) => !matches(r))];
+    // Preserve ingredient coverage as the primary ranking.
+    // Apply food preferences only within the same coverage level.
+    final levels = results.map((result) => result.matchedCount).toSet().toList()
+      ..sort((a, b) => b.compareTo(a));
+
+    return [
+      for (final level in levels) ...[
+        ...results.where((r) => r.matchedCount == level && matches(r)),
+        ...results.where((r) => r.matchedCount == level && !matches(r)),
+      ],
+    ];
   }
 
   // ===================================================

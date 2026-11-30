@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
@@ -142,10 +144,14 @@ class _DishCardState extends State<DishCard> {
                         minimumSize: const Size(0, 36),
                       ),
                       onPressed: () {
-                        Navigator.push(
+                        final selectedDish = result;
+
+                        AppNavigation.push<void>(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) => RecipePage(result: result),
+                          'recipe',
+                          (settings) => MaterialPageRoute<void>(
+                            settings: settings,
+                            builder: (_) => RecipePage(result: selectedDish),
                           ),
                         );
                       },

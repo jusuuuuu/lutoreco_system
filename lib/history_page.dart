@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
@@ -125,9 +127,11 @@ class HistoryPage extends StatelessWidget {
                   onPressed: record.ingredients.isEmpty
                       ? null
                       : () {
-                          Navigator.push(
+                          AppNavigation.push<void>(
                             context,
-                            MaterialPageRoute(
+                            'history-recommendations',
+                            (settings) => MaterialPageRoute<void>(
+                              settings: settings,
                               builder: (context) => ResultsPage(
                                 ingredients: List.of(record.ingredients),
                               ),

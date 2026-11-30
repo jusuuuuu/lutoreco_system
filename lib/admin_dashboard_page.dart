@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,7 +27,14 @@ class AdminDashboardPage extends StatefulWidget {
   final VoidCallback? onThemeChanged;
   final VoidCallback? onLogout;
 
-  const AdminDashboardPage({super.key, this.onThemeChanged, this.onLogout});
+  final int? webSection;
+
+  const AdminDashboardPage({
+    super.key,
+    this.onThemeChanged,
+    this.onLogout,
+    this.webSection,
+  });
 
   @override
   State<AdminDashboardPage> createState() => _AdminDashboardPageState();
@@ -73,6 +82,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   @override
   void initState() {
     super.initState();
+
+    _selectedSection = _AdminSection.values[widget.webSection ?? 0];
+
     _greeting = _greetingFor(DateTime.now());
     _greetingTimer = Timer.periodic(const Duration(minutes: 1), (_) {
       if (!mounted) return;
@@ -157,7 +169,29 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     return 'Overview';
   }
 
-  void _changeSection(_AdminSection section, {bool fromDrawer = false}) {
+  @override
+  void didUpdateWidget(covariant AdminDashboardPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    final index = widget.webSection;
+
+    if (index != null && index != _selectedSection.index) {
+      _changeSection(_AdminSection.values[index], fromRouter: true);
+    }
+  }
+
+  void _changeSection(
+    _AdminSection section, {
+    bool fromDrawer = false,
+    bool fromRouter = false,
+  }) {
+    if (!fromRouter &&
+        AppNavigation.web?.selectSection('admin', section.index) == true) {
+      if (fromDrawer) Navigator.of(context).pop();
+
+      return;
+    }
+
     if (_selectedSection != section) {
       FocusManager.instance.primaryFocus?.unfocus();
 
@@ -195,6 +229,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
     await ApiClient.logout();
     if (!mounted) return;
+
+    if (AppNavigation.signOut()) return;
 
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (context) => const LoginPage()),
@@ -1475,6 +1511,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       widget.onLogout!();
       return;
     }
+    if (AppNavigation.signOut()) return;
+
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const LoginPage()),
       (route) => false,
@@ -1721,6 +1759,14 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             onPressed: _toggleTheme,
           ),
           const SizedBox(width: 9),
+          if (!desktop) ...[
+            _headerIcon(
+              icon: Icons.logout_rounded,
+              tooltip: 'Logout',
+              onPressed: _logout,
+            ),
+            const SizedBox(width: 9),
+          ],
           Tooltip(
             message: 'Admin settings',
             child: Material(

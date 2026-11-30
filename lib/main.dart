@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -24,10 +26,15 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   final _navigatorKey = GlobalKey<NavigatorState>();
+  late final _webRouter = LutoWebRouter(_navigatorKey);
 
   @override
   void initState() {
     super.initState();
+
+    if (kIsWeb) {
+      AppNavigation.web = _webRouter;
+    }
 
     WidgetsBinding.instance.addObserver(this);
 
@@ -44,6 +51,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    if (kIsWeb) {
+      AppNavigation.web = null;
+      _webRouter.dispose();
+    }
+
     WidgetsBinding.instance.removeObserver(this);
 
     HardwareKeyboard.instance.removeHandler(_handleKey);
@@ -77,6 +89,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
+      if (AppNavigation.signOut()) return;
+
       _navigatorKey.currentState?.pushAndRemoveUntil(
         MaterialPageRoute<void>(builder: (_) => const LoginPage()),
         (route) => false,
@@ -90,6 +104,24 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return AppThemeTransition(
       builder: (context, dark) {
+        if (kIsWeb) {
+          return MaterialApp.router(
+            title: 'LutoReco',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.current,
+            themeAnimationDuration: Duration.zero,
+            routeInformationParser: const LutoRouteParser(),
+            routerDelegate: _webRouter,
+            builder: (context, child) => Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (_) => _recordActivity(),
+              onPointerUp: (_) => _recordActivity(),
+              onPointerSignal: (_) => _recordActivity(),
+              child: child ?? const SizedBox.shrink(),
+            ),
+          );
+        }
+
         return MaterialApp(
           navigatorKey: _navigatorKey,
           title: 'LutoReco',
@@ -133,7 +165,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             );
           },
 
-          home: !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+          home: defaultTargetPlatform == TargetPlatform.android
               ? const LutoSplashPage()
               : const LoginPage(),
         );

@@ -9,7 +9,9 @@ import 'login_page.dart';
 import 'scan_history.dart';
 
 class SessionGate extends StatefulWidget {
-  const SessionGate({super.key});
+  final ValueChanged<AuthUser?>? onRestored;
+
+  const SessionGate({super.key, this.onRestored});
 
   @override
   State<SessionGate> createState() => _SessionGateState();
@@ -33,6 +35,10 @@ class _SessionGateState extends State<SessionGate> {
     if (user != null) {
       Favorites.clear();
       ScanHistory.clear();
+    }
+
+    if (mounted) {
+      widget.onRestored?.call(user);
     }
 
     return user;
@@ -59,6 +65,8 @@ class _SessionGateState extends State<SessionGate> {
       _discarding = false;
       _restoration = Future<AuthUser?>.value(null);
     });
+
+    widget.onRestored?.call(null);
   }
 
   Widget _loading() {

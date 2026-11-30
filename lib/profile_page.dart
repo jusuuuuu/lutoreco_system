@@ -1,3 +1,5 @@
+import 'app_navigation.dart';
+
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
@@ -20,9 +22,13 @@ class ProfilePage extends StatelessWidget {
 
   void _openSaved(BuildContext context) {
     Favorites.refresh();
-    Navigator.push(
+    AppNavigation.push<void>(
       context,
-      MaterialPageRoute(builder: (context) => const FavoritesPage()),
+      'favorites',
+      (settings) => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => const FavoritesPage(),
+      ),
     );
   }
 
@@ -33,9 +39,14 @@ class ProfilePage extends StatelessWidget {
       return;
     }
 
-    final changed = await Navigator.of(
+    final changed = await AppNavigation.push<bool>(
       context,
-    ).push<bool>(MaterialPageRoute(builder: (_) => const ChangePasswordPage()));
+      'change-password',
+      (settings) => MaterialPageRoute<bool>(
+        settings: settings,
+        builder: (_) => const ChangePasswordPage(),
+      ),
+    );
 
     if (!context.mounted || changed != true) return;
 

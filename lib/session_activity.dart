@@ -72,7 +72,9 @@ class SessionActivity {
   }) : _clock = clock ?? DateTime.now,
        _resumeRequest = resumeRequest ?? _requestResume;
 
-  static const _storage = FlutterSecureStorage();
+  static const _storage = FlutterSecureStorage(
+    webOptions: WebOptions(useSessionStorage: true),
+  );
 
   static const _renewInterval = Duration(seconds: 15);
 
@@ -95,7 +97,7 @@ class SessionActivity {
 
   bool get _persistent =>
       storeOnDevice ??
-      (!kIsWeb && defaultTargetPlatform == TargetPlatform.android);
+      (kIsWeb || defaultTargetPlatform == TargetPlatform.android);
 
   String? get token => _stamp?.token ?? _pendingToken;
 

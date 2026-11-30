@@ -1,3 +1,6 @@
+import 'app_navigation.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:camera/camera.dart' hide XFile;
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +22,9 @@ import 'results_page.dart';
 import 'logout_confirmation_dialog.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  final int? webTab;
+
+  const DashboardPage({super.key, this.webTab});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -54,10 +59,22 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   void initState() {
     super.initState();
+    _selectedIndex = widget.webTab ?? 0;
     ApiClient.profileRevision.addListener(_profileChanged);
     Favorites.refresh();
     ScanHistory.refresh();
     _refreshRecommendations();
+  }
+
+  @override
+  void didUpdateWidget(covariant DashboardPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    final tab = widget.webTab;
+
+    if (tab != null && tab != _selectedIndex) {
+      _selectTab(tab, fromRouter: true);
+    }
   }
 
   void _profileChanged() {
@@ -104,7 +121,12 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  void _selectTab(int index) {
+  void _selectTab(int index, {bool fromRouter = false}) {
+    if (!fromRouter &&
+        AppNavigation.web?.selectSection('user', index) == true) {
+      return;
+    }
+
     if (index == 2 || index == 3) {
       ScanHistory.refresh();
     }
@@ -129,6 +151,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
     if (!mounted) return;
 
+    if (AppNavigation.signOut()) return;
+
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => const LoginPage()),
@@ -144,8 +168,44 @@ class _DashboardPageState extends State<DashboardPage> {
         throw Exception('No camera found on this device');
       }
 
+      // Prefer rear cameras on mobile devices and
+      // front-facing webcams on desktop browsers.
+      final mobileDevice =
+          defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS;
+
+      final preferredDirection = mobileDevice
+          ? CameraLensDirection.back
+          : CameraLensDirection.front;
+
+      CameraDescription? preferredCamera;
+
+      for (final camera in cameras) {
+        if (camera.lensDirection == preferredDirection) {
+          preferredCamera = camera;
+          break;
+        }
+      }
+
+      // Some browsers do not report lens direction.
+      // Use descriptive device labels as a fallback.
+      if (preferredCamera == null) {
+        final pattern = mobileDevice
+            ? RegExp(r'\b(back|rear|environment|world)\b', caseSensitive: false)
+            : RegExp(r'\b(front|user|facetime)\b', caseSensitive: false);
+
+        for (final camera in cameras) {
+          if (pattern.hasMatch(camera.name)) {
+            preferredCamera = camera;
+            break;
+          }
+        }
+      }
+
+      final selectedCamera = preferredCamera ?? cameras.first;
+
       final controller = CameraController(
-        cameras.first,
+        selectedCamera,
         ResolutionPreset.medium,
         enableAudio: false,
       );
@@ -316,6 +376,8 @@ class _DashboardPageState extends State<DashboardPage> {
         });
       });
 
+      AppNavigation.web?.selectSection('user', 0);
+
       await _refreshRecommendations(historyIds: scanResult.historyIds);
 
       if (!mounted) return;
@@ -340,10 +402,14 @@ class _DashboardPageState extends State<DashboardPage> {
       return;
     }
 
-    Navigator.push(
+    final selected = List<String>.of(_ingredients);
+
+    AppNavigation.push<void>(
       context,
-      MaterialPageRoute(
-        builder: (context) => ResultsPage(ingredients: List.of(_ingredients)),
+      'recommendations',
+      (settings) => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => ResultsPage(ingredients: List.of(selected)),
       ),
     );
   }
