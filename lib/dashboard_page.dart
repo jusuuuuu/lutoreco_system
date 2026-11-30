@@ -51,6 +51,7 @@ class _DashboardPageState extends State<DashboardPage> {
   bool _scanning = false;
   bool _hasScannedOnce = false;
   String? _scanError;
+  bool _noIngredientsDetected = false;
   bool _dragging = false;
 
   CameraController? _cameraController;
@@ -247,6 +248,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
       setState(() {
         _scanError = null;
+        _noIngredientsDetected = false;
         _pickedPhotos.add(
           PickedPhoto(bytes: bytes, filename: 'camera_scan.jpg'),
         );
@@ -302,6 +304,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
     setState(() {
       _scanError = null;
+      _noIngredientsDetected = false;
       _pickedPhotos.addAll(loaded);
     });
 
@@ -331,6 +334,7 @@ class _DashboardPageState extends State<DashboardPage> {
     if (_pickedPhotos.isEmpty) {
       setState(() {
         _scanError = null;
+        _noIngredientsDetected = false;
         _ingredients
           ..clear()
           ..addAll(_manualIngredients);
@@ -343,6 +347,7 @@ class _DashboardPageState extends State<DashboardPage> {
     setState(() {
       _scanning = true;
       _scanError = null;
+      _noIngredientsDetected = false;
     });
 
     try {
@@ -356,6 +361,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
       setState(() {
         _scanning = false;
+        _noIngredientsDetected = detectedMap.isEmpty;
         _hasScannedOnce = true;
         _selectedIndex = 0; // Switch to Home so user sees detected ingredients
         _ingredients
@@ -553,6 +559,71 @@ class _DashboardPageState extends State<DashboardPage> {
         });
         await _refreshRecommendations();
       },
+    );
+  }
+
+  Widget _noDetectionCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.search_off_rounded, color: AppColors.primary, size: 26),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'No ingredients detected',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.text,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'The scan is complete, but we could not '
+                  'recognize any supported ingredients '
+                  'in your photos.',
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                    color: AppColors.textSoft,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Try taking a clearer photo with good '
+                  'lighting, upload another image, or '
+                  'add ingredients manually.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.5,
+                    color: AppColors.textSoft,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: _addIngredient,
+                    icon: const Icon(Icons.add_rounded, size: 18),
+                    label: const Text('Add ingredient manually'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -886,6 +957,9 @@ class _DashboardPageState extends State<DashboardPage> {
                 if (_scanError != null) ...[
                   _scanErrorCard(),
                   const SizedBox(height: 12),
+                ] else if (_noIngredientsDetected) ...[
+                  _noDetectionCard(),
+                  const SizedBox(height: 12),
                 ],
                 if (_cameraController != null &&
                     _cameraController!.value.isInitialized)
@@ -918,6 +992,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             _recommendationFailed = false;
                             _loadingDishes = false;
                             _scanError = null;
+                            _noIngredientsDetected = false;
                             _hasScannedOnce = true;
                           });
                         },
@@ -1079,6 +1154,9 @@ class _DashboardPageState extends State<DashboardPage> {
               else ...[
                 if (_scanError != null) ...[
                   _scanErrorCard(),
+                  const SizedBox(height: 12),
+                ] else if (_noIngredientsDetected) ...[
+                  _noDetectionCard(),
                   const SizedBox(height: 12),
                 ],
                 if (_cameraController != null &&
