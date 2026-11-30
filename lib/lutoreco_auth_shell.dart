@@ -15,14 +15,15 @@ class LutoRecoAuthShell extends StatelessWidget {
     required this.child,
   });
 
-  static const Color _warmBrown = Color(0xFF97452F);
-  static const Color _warmOrange = Color(0xFFB76B49);
+  static const _ink = Color(0xFF263B24);
+  static const _cream = Color(0xFFFFF9F2);
+  static const _copper = Color(0xFFFFD5B2);
 
   Color get _panelStart =>
-      AppColors.blendColors(_warmBrown, const Color(0xFF653528));
+      AppColors.blendColors(const Color(0xFF354B29), const Color(0xFF101C18));
 
   Color get _panelEnd =>
-      AppColors.blendColors(_warmOrange, const Color(0xFF8C4B35));
+      AppColors.blendColors(const Color(0xFF233A24), const Color(0xFF1C2C25));
 
   // ============================================
   // LUTORECO LOGO
@@ -43,10 +44,18 @@ class LutoRecoAuthShell extends StatelessWidget {
           child: const LutoLogo(size: 26, withCircle: false),
         ),
         const SizedBox(width: 10),
-        const Text(
-          'LutoReco',
+        const Text.rich(
+          TextSpan(
+            text: 'Luto',
+            children: [
+              TextSpan(
+                text: 'Reco',
+                style: TextStyle(color: _copper),
+              ),
+            ],
+          ),
           style: TextStyle(
-            color: Colors.white,
+            color: _cream,
             fontSize: 19,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
@@ -64,23 +73,24 @@ class LutoRecoAuthShell extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFE8D9),
+        color: const Color(0xFFFFE0C2),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.auto_awesome, color: _warmBrown, size: 13),
+          const Icon(Icons.auto_awesome, color: _ink, size: 13),
           const SizedBox(width: 6),
           Text(
-            isRegistration
-                ? 'START YOUR KITCHEN JOURNEY'
-                : 'YOUR KITCHEN COMPANION',
+            isRegistration ? 'Maligayang pagdating!' : 'Tara, magluto tayo!',
             style: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1,
-              color: _warmBrown,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              fontFamily: 'Georgia',
+              fontFamilyFallback: ['Noto Serif', 'serif'],
+              fontStyle: FontStyle.italic,
+              letterSpacing: 0.1,
+              color: _ink,
             ),
           ),
         ],
@@ -101,10 +111,10 @@ class LutoRecoAuthShell extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.16),
+              color: _copper.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, size: 18, color: Colors.white),
+            child: Icon(icon, size: 18, color: _copper),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -139,51 +149,45 @@ class LutoRecoAuthShell extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          // Decorative circles
-          // IgnorePointer prevents decorations
-          // from interfering with interactions.
+          // Local recipe photography with a contrast-preserving overlay.
           Positioned.fill(
             child: IgnorePointer(
               child: Stack(
-                clipBehavior: Clip.hardEdge,
+                fit: StackFit.expand,
                 children: [
-                  Positioned(
-                    top: -95,
-                    right: -80,
-                    child: Container(
-                      width: desktop ? 300 : 230,
-                      height: desktop ? 300 : 230,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.13),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
+                  Image.asset(
+                    'assets/images/dishes/chicken_adobo.jpg',
+                    key: const ValueKey('auth-culinary-photo'),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, error, stack) => const SizedBox.expand(),
                   ),
-                  Positioned(
-                    bottom: desktop ? 45 : -90,
-                    right: desktop ? 20 : -80,
-                    child: Container(
-                      width: desktop ? 170 : 220,
-                      height: desktop ? 170 : 220,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: -70,
-                    left: -95,
-                    child: Container(
-                      width: 235,
-                      height: 235,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFDBA176).withValues(alpha: 0.21),
-                        shape: BoxShape.circle,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          const Color(0xE6172519),
+                          const Color(0xC218281C),
+                          const Color(0xB01A2A1F),
+                        ],
+                        stops: const [0, 0.52, 1],
                       ),
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 16,
+            right: 12,
+            child: IgnorePointer(
+              child: CustomPaint(
+                size: Size(desktop ? 136 : 92, desktop ? 136 : 92),
+                painter: const _CulinarySprigPainter(),
               ),
             ),
           ),
@@ -205,6 +209,22 @@ class LutoRecoAuthShell extends StatelessWidget {
                   SizedBox(height: compact ? 12 : 23),
 
                 if (!compact) ...[_heroBadge(), const SizedBox(height: 22)],
+                if (compact) ...[
+                  Text(
+                    isRegistration
+                        ? 'Maligayang pagdating!'
+                        : 'Tara, magluto tayo!',
+                    style: const TextStyle(
+                      color: _copper,
+                      fontSize: 13,
+                      fontFamily: 'Georgia',
+                      fontFamilyFallback: ['Noto Serif', 'serif'],
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
 
                 Text(
                   isRegistration
@@ -270,11 +290,15 @@ class LutoRecoAuthShell extends StatelessWidget {
 
                   Text(
                     isRegistration
-                        ? 'Made for every home cook.'
-                        : 'Good food starts with what you have.',
+                        ? 'Lutong may pagmamahal.'
+                        : 'Sarap ng lutong bahay.',
                     style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 15,
+                      fontFamily: 'Georgia',
+                      fontFamilyFallback: ['Noto Serif', 'serif'],
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w500,
+                      color: _copper,
                     ),
                   ),
                 ],
@@ -305,13 +329,13 @@ class LutoRecoAuthShell extends StatelessWidget {
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.accentSoft,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   Icons.restaurant_menu,
                   size: 16,
-                  color: AppColors.onPrimary,
+                  color: AppColors.accent,
                 ),
               ),
 
@@ -320,7 +344,7 @@ class LutoRecoAuthShell extends StatelessWidget {
               Text(
                 isRegistration ? 'Create your account' : 'Sign in to LutoReco',
                 style: TextStyle(
-                  color: AppColors.primary,
+                  color: AppColors.accent,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
@@ -406,4 +430,59 @@ class LutoRecoAuthShell extends StatelessWidget {
       ),
     );
   }
+}
+
+// Static botanical line art without additional assets.
+class _CulinarySprigPainter extends CustomPainter {
+  const _CulinarySprigPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+
+    canvas.scale(size.width / 100, size.height / 100);
+
+    final ink = Paint()
+      ..color = const Color(0x66FFD5B2)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+
+    final stem = Path()
+      ..moveTo(25, 90)
+      ..quadraticBezierTo(60, 60, 78, 8);
+
+    canvas.drawPath(stem, ink);
+
+    final veinInk = Paint()
+      ..color = const Color(0x38FFD5B2)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.7
+      ..strokeCap = StrokeCap.round;
+
+    for (var i = 0; i < 4; i++) {
+      final x = 36.0 + i * 10;
+      final y = 76.0 - i * 16;
+      final side = i.isEven ? -1.0 : 1.0;
+
+      final leaf = Path()
+        ..moveTo(x, y)
+        ..quadraticBezierTo(x + side * 22, y - 2, x + side * 16, y - 26)
+        ..quadraticBezierTo(x - side * 3, y - 18, x, y)
+        ..close();
+
+      canvas.drawPath(leaf, ink);
+
+      final vein = Path()
+        ..moveTo(x, y)
+        ..quadraticBezierTo(x + side * 9, y - 11, x + side * 16, y - 26);
+
+      canvas.drawPath(vein, veinInk);
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _CulinarySprigPainter oldDelegate) => false;
 }

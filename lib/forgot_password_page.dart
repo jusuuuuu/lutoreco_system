@@ -243,6 +243,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       hintText: hint,
       prefixIcon: Icon(icon),
       suffixIcon: suffix,
+      filled: true,
+      fillColor: AppColors.background,
     );
   }
 
@@ -254,14 +256,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: AppColors.chip,
+            color: AppColors.accentSoft,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Icon(
             _codeRequested
                 ? Icons.verified_user_outlined
                 : Icons.lock_reset_rounded,
-            color: AppColors.primary,
+            color: AppColors.accent,
             size: 32,
           ),
         ),
@@ -404,10 +406,13 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       child: ElevatedButton(
         onPressed: _loading ? null : onPressed,
         child: _loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
-                child: CircularProgressIndicator(strokeWidth: 2.5),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: AppColors.primary,
+                ),
               )
             : Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
       ),

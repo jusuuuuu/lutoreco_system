@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:lutoreco_system/main.dart';
+import 'package:lutoreco_system/app_theme.dart';
+import 'package:lutoreco_system/lutoreco_auth_shell.dart';
 
 void main() {
   setUp(() {
@@ -25,7 +27,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome! 👋'), findsOneWidget);
+    expect(find.text('Welcome to LutoReco'), findsOneWidget);
     expect(find.text("Let's cook"), findsOneWidget);
     expect(find.text('Create an account'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
@@ -41,7 +43,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome! 👋'), findsOneWidget);
+    expect(find.text('Welcome to LutoReco'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);
@@ -55,11 +57,53 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome! 👋'), findsOneWidget);
+    expect(find.text('Welcome to LutoReco'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
 
     expect(tester.takeException(), isNull);
   });
+
+  for (final dark in [false, true]) {
+    testWidgets(
+      'Registration branding renders in ${dark ? "dark" : "light"} mode',
+      (tester) async {
+        await setScreenSize(
+          tester,
+          dark ? const Size(320, 568) : const Size(1280, 900),
+        );
+
+        AppColors.setDark(dark);
+
+        addTearDown(() => AppColors.setDark(false));
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.current,
+            home: LutoRecoAuthShell(
+              isRegistration: true,
+              onSwitch: () {},
+              child: const Text('Registration form placeholder'),
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+
+        expect(find.text('Maligayang pagdating!'), findsOneWidget);
+
+        expect(
+          find.byKey(const ValueKey('auth-culinary-photo')),
+          findsOneWidget,
+        );
+
+        expect(find.text('Registration form placeholder'), findsOneWidget);
+
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
 
   testWidgets('LutoReco validates empty login fields', (
     WidgetTester tester,

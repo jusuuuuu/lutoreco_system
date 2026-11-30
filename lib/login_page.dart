@@ -195,7 +195,7 @@ class _LoginPageState extends State<LoginPage> {
       suffixIcon: suffix,
       suffixIconConstraints: const BoxConstraints(minWidth: 54, minHeight: 44),
       filled: true,
-      fillColor: AppColors.surface,
+      fillColor: AppColors.background,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       border: normalBorder,
       enabledBorder: normalBorder,
@@ -270,7 +270,7 @@ class _LoginPageState extends State<LoginPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Welcome! 👋',
+            'Welcome to LutoReco',
             style: TextStyle(
               fontSize: 27,
               fontWeight: FontWeight.w800,
@@ -375,12 +375,12 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               child: _loading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 22,
                       height: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.4,
-                        color: Colors.white,
+                        color: AppColors.primary,
                       ),
                     )
                   : const Row(

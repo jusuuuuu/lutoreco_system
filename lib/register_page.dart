@@ -297,10 +297,18 @@ class _RegisterPageState extends State<RegisterPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          Icons.mark_email_unread_outlined,
-          size: 42,
-          color: AppColors.primary,
+        Container(
+          width: 58,
+          height: 58,
+          decoration: BoxDecoration(
+            color: AppColors.chip,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Icon(
+            Icons.mark_email_unread_outlined,
+            size: 30,
+            color: AppColors.primary,
+          ),
         ),
         const SizedBox(height: 20),
         Text(
@@ -462,7 +470,7 @@ class _RegisterPageState extends State<RegisterPage> {
       suffixIcon: suffix,
       suffixIconConstraints: const BoxConstraints(minWidth: 48, minHeight: 44),
       filled: true,
-      fillColor: AppColors.surface,
+      fillColor: AppColors.background,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       border: normalBorder,
       enabledBorder: normalBorder,
@@ -690,7 +698,7 @@ class _RegisterPageState extends State<RegisterPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Let's get cooking",
+            'Create your LutoReco account',
             style: TextStyle(
               fontSize: 27,
               fontWeight: FontWeight.w800,
@@ -793,12 +801,12 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ),
               child: _loading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 22,
                       height: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.4,
-                        color: Colors.white,
+                        color: AppColors.primary,
                       ),
                     )
                   : const Row(
