@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -23,7 +22,7 @@ class AndroidCaptchaCheckbox extends StatefulWidget {
 
 class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
   static const double _normalHeight = 132;
-  static const double _challengeHeight = 540;
+  static const double _challengeHeight = 720;
 
   WebViewController? _controller;
 
@@ -129,14 +128,18 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
   void _updateLayout(String state, int generation) {
     if (!_isCurrent(generation)) return;
 
-    if (state != 'ready' && state != 'challenge') {
+    final parts = state.split(':');
+    if (parts.length != 2 ||
+        (parts.first != 'ready' && parts.first != 'challenge')) {
       return;
     }
+    final measured = double.tryParse(parts.last);
+    if (measured == null || !measured.isFinite) return;
 
     _loadingTimer?.cancel();
 
-    final height = state == 'challenge' && !_verified
-        ? _challengeHeight
+    final height = parts.first == 'challenge' && !_verified
+        ? measured.clamp(360.0, 1200.0).toDouble()
         : _normalHeight;
 
     if (_height == height && !_loading) return;
@@ -207,120 +210,79 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
                 (function () {
                   if (window.__lutoCaptchaInline) return;
                   window.__lutoCaptchaInline = true;
-
-                  // Style only LutoReco's surrounding page.
-                  // Do not modify Google's CAPTCHA contents.
-                  const style =
-                    document.createElement('style');
-
+                  const style = document.createElement('style');
                   style.textContent = `
-                    body {
-                      margin: 0;
-                      padding: 4px 0;
-                      background: #ffffff;
-                    }
-
-                    .container {
-                      width: 100%;
-                      max-width: 420px;
-                      margin: 0 auto;
-                    }
-
-                    .container > .brand,
-                    .container > h2,
-                    .container > p {
-                      display: none;
-                    }
-
-                    .captcha-wrapper {
-                      margin: 4px auto;
-                    }
-
-                    #status {
-                      margin: 6px 4px;
-                      font-size: 11px;
-                      line-height: 1.3;
+                    html, body { margin: 0; padding: 0; overflow: hidden;
+                      background: #ffffff; }
+                    .container { width: 100%; max-width: 420px;
+                      margin: 4px auto; }
+                    .container > .brand, .container > h2, .container > p {
+                      display: none; }
+                    .captcha-wrapper { margin: 4px auto; }
+                    .g-recaptcha { transform-origin: top center; }
+                    #status { margin: 6px 4px; font-size: 11px; line-height: 1.3; }
+                    iframe[data-luto-challenge] {
+                      position: fixed !important;
+                      left: 50% !important; top: 8px !important;
+                      margin: 0 !important;
+                      transform: translateX(-50%) scale(var(--luto-scale, 1)) !important;
+                      transform-origin: top center !important;
                     }
                   `;
-
                   document.head.appendChild(style);
 
+                  // Observe only the outer iframe and its ancestors.
+                  // Never read or alter the cross-origin challenge contents.
                   function visible(frame) {
                     if (!frame) return false;
+                    for (let node = frame; node; node = node.parentElement) {
+                      const css = window.getComputedStyle(node);
+                      if (css.display === 'none' || css.visibility === 'hidden' ||
+                          Number(css.opacity) === 0 ||
+                          parseFloat(css.top) < -3000 ||
+                          parseFloat(css.left) < -3000) return false;
+                    }
+                    return frame.offsetWidth > 0 && frame.offsetHeight > 0;
+                  }
 
-                    for (
-                      let node = frame;
-                      node;
-                      node = node.parentElement
-                    ) {
-                      const css =
-                        window.getComputedStyle(node);
-
-                      if (
-                        css.display === 'none' ||
-                        css.visibility === 'hidden' ||
-                        Number(css.opacity) === 0
-                      ) {
-                        return false;
+                  let previous = '';
+                  function report() {
+                    const frames = Array.from(document.querySelectorAll('iframe'));
+                    const challenge = frames.find(frame =>
+                      (frame.src || '').includes('/bframe') && visible(frame));
+                    for (const frame of frames) {
+                      if (frame !== challenge && frame.hasAttribute('data-luto-challenge')) {
+                        frame.removeAttribute('data-luto-challenge');
+                        frame.style.removeProperty('--luto-scale');
                       }
                     }
-
-                    const rect =
-                      frame.getBoundingClientRect();
-
-                    return (
-                      rect.width > 0 &&
-                      rect.height > 0 &&
-                      rect.right > 0 &&
-                      rect.left < window.innerWidth &&
-                      rect.bottom > 0
-                    );
-                  }
-
-                  let previousState = '';
-
-                  function reportLayout() {
-                    const frames = Array.from(
-                      document.querySelectorAll('iframe')
-                    );
-
-                    const challenge = frames.some(
-                      frame =>
-                        (frame.src || '').includes(
-                          '/bframe'
-                        ) && visible(frame)
-                    );
-
-                    const checkbox = frames.some(
-                      frame =>
-                        (frame.src || '').includes(
-                          '/anchor'
-                        ) && visible(frame)
-                    );
-
-                    const state = challenge
-                      ? 'challenge'
-                      : checkbox
-                        ? 'ready'
-                        : 'waiting';
-
-                    if (
-                      state !== previousState &&
-                      window.LutoCaptchaLayout
-                    ) {
-                      previousState = state;
-
-                      window.LutoCaptchaLayout
-                        .postMessage(state);
+                    let state = '';
+                    if (challenge) {
+                      const scale = Math.min(1, Math.max(0.1,
+                        (window.innerWidth - 12) / challenge.offsetWidth));
+                      challenge.setAttribute('data-luto-challenge', '');
+                      challenge.style.setProperty('--luto-scale', String(scale));
+                      state = 'challenge:' + Math.ceil(challenge.offsetHeight * scale + 24);
+                    } else {
+                      const checkbox = frames.find(frame =>
+                        (frame.src || '').includes('/anchor') && visible(frame));
+                      if (checkbox) {
+                        const widget = document.querySelector('.g-recaptcha');
+                        if (widget) {
+                          const scale = Math.min(1, (window.innerWidth - 4) / checkbox.offsetWidth);
+                          widget.style.transform = 'scale(' + scale + ')';
+                        }
+                        state = 'ready:132';
+                      }
+                    }
+                    if (state && state !== previous && window.LutoCaptchaLayout) {
+                      previous = state;
+                      window.LutoCaptchaLayout.postMessage(state);
                     }
                   }
-
-                  reportLayout();
-
-                  window.setInterval(
-                    reportLayout,
-                    200
-                  );
+                  report();
+                  window.addEventListener('resize', report);
+                  window.setInterval(report, 100);
                 })();
               ''');
             } catch (_) {
@@ -444,9 +406,8 @@ class _AndroidCaptchaCheckboxState extends State<AndroidCaptchaCheckbox> {
               child: WebViewWidget(
                 key: ValueKey(_generation),
                 controller: controller,
-                gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
-                  Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new),
-                },
+                // With the default empty recognizer set, taps reach Google
+                // while vertical drags can be handled by the Flutter page.
               ),
             ),
           ),

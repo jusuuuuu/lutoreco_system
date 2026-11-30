@@ -6,6 +6,8 @@ import 'app_theme.dart';
 import 'dashboard_page.dart';
 import 'favorites.dart';
 import 'login_page.dart';
+import 'pending_registration.dart';
+import 'register_page.dart';
 import 'scan_history.dart';
 
 class SessionGate extends StatefulWidget {
@@ -21,6 +23,7 @@ class _SessionGateState extends State<SessionGate> {
   late Future<AuthUser?> _restoration;
 
   bool _discarding = false;
+  PendingRegistration? _pendingRegistration;
 
   @override
   void initState() {
@@ -35,6 +38,8 @@ class _SessionGateState extends State<SessionGate> {
     if (user != null) {
       Favorites.clear();
       ScanHistory.clear();
+    } else if (PendingRegistration.enabled) {
+      _pendingRegistration = await PendingRegistration.load();
     }
 
     if (mounted) {
@@ -175,6 +180,10 @@ class _SessionGateState extends State<SessionGate> {
         final user = snapshot.data;
 
         if (user == null || ApiClient.currentUser == null) {
+          final pending = _pendingRegistration;
+          if (PendingRegistration.enabled && pending != null) {
+            return RegisterPage(initialPending: pending);
+          }
           return const LoginPage();
         }
 

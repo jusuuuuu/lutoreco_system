@@ -3,12 +3,15 @@ import 'package:flutter/services.dart';
 
 import 'api_client.dart';
 import 'otp_resend_cooldown.dart';
+import 'pending_registration.dart';
 import 'app_theme.dart';
 import 'login_page.dart';
 import 'lutoreco_auth_shell.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
+  final PendingRegistration? initialPending;
+
+  const RegisterPage({super.key, this.initialPending});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -29,10 +32,44 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _loading = false;
   final _otpController = TextEditingController();
   String? _challengeId;
+  PendingRegistration? _pending;
 
   late final OtpResendCooldown _resendCooldown = OtpResendCooldown(() {
     if (mounted) setState(() {});
   });
+
+  @override
+  void initState() {
+    super.initState();
+    if (!PendingRegistration.enabled) return;
+    final initial = widget.initialPending;
+    if (initial != null) {
+      _applyPending(initial);
+    } else {
+      _loading = true;
+      _restorePending();
+    }
+  }
+
+  Future<void> _restorePending() async {
+    final pending = await PendingRegistration.load();
+    if (!mounted) return;
+    if (pending != null) _applyPending(pending);
+    setState(() => _loading = false);
+  }
+
+  void _applyPending(PendingRegistration pending) {
+    setState(() {
+      _pending = pending;
+      _challengeId = pending.challengeId;
+      _usernameController.text = pending.username;
+      _emailController.text = pending.email;
+      _passwordController.clear();
+      _confirmController.clear();
+      _otpController.clear();
+    });
+    _resendCooldown.start(deadline: pending.retryAt);
+  }
 
   @override
   void dispose() {
@@ -174,6 +211,33 @@ class _RegisterPageState extends State<RegisterPage> {
     FocusScope.of(context).unfocus();
     setState(() => _loading = true);
     try {
+      if (PendingRegistration.enabled) {
+        final pending = _pending;
+        final next = pending != null
+            ? await pending.resend()
+            : await PendingRegistration.request(
+                username: _usernameController.text,
+                email: _emailController.text,
+                password: _passwordController.text,
+              );
+        var saved = true;
+        try {
+          await next.save();
+        } catch (_) {
+          saved = false;
+        }
+        if (!mounted) return;
+        _applyPending(next);
+        final message = next.codeSent
+            ? 'Verification code sent. Check your email.'
+            : 'Registration restored. Use the latest code or resend when available.';
+        _showMessage(
+          saved
+              ? message
+              : '$message Keep this screen open; secure recovery storage was unavailable.',
+        );
+        return;
+      }
       final challenge = await ApiClient.register(
         username: _usernameController.text,
         email: _emailController.text,
@@ -206,12 +270,22 @@ class _RegisterPageState extends State<RegisterPage> {
     setState(() => _loading = true);
     try {
       await ApiClient.verifyRegistration(challengeId: challenge, otp: code);
+      if (PendingRegistration.enabled) {
+        try {
+          await PendingRegistration.clear();
+        } catch (_) {
+          // Account creation succeeded; a local storage failure must not undo it.
+        }
+      }
       if (!mounted) return;
+      _pending = null;
+      _challengeId = null;
       _passwordController.clear();
       _confirmController.clear();
       _otpController.clear();
+      if (PendingRegistration.enabled) setState(() => _loading = false);
       _showMessage('Account created! Please log in with your credentials.');
-      _goToLogin();
+      await _goToLogin();
     } catch (e) {
       if (mounted) _showMessage(e.toString().replaceFirst('Exception: ', ''));
     } finally {
@@ -263,7 +337,7 @@ class _RegisterPageState extends State<RegisterPage> {
           onSubmitted: (_) => _verifyCode(),
         ),
         Text(
-          'Code expires in 5 minutes.',
+          'Codes expire after 5 minutes. If expired, request another code.',
           style: TextStyle(color: AppColors.textSoft),
         ),
         const SizedBox(height: 20),
@@ -283,21 +357,59 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Text(_resendCooldown.label),
         ),
         TextButton(
-          onPressed: _loading
-              ? null
-              : () {
-                  setState(() {
-                    _challengeId = null;
-                    _otpController.clear();
-                  });
-                },
+          onPressed: _loading ? null : _editDetails,
           child: const Text('Edit registration details'),
         ),
+        if (PendingRegistration.enabled)
+          TextButton(
+            onPressed: _loading ? null : _goToLogin,
+            child: const Text('Cancel registration'),
+          ),
       ],
     );
   }
 
-  void _goToLogin() {
+  Future<void> _editDetails() async {
+    if (_loading) return;
+    if (PendingRegistration.enabled) {
+      setState(() => _loading = true);
+      try {
+        await PendingRegistration.clear();
+      } catch (_) {
+        if (mounted) {
+          setState(() => _loading = false);
+          _showMessage('Unable to clear saved registration. Try again.');
+        }
+        return;
+      }
+      if (!mounted) return;
+    }
+    setState(() {
+      _pending = null;
+      _challengeId = null;
+      _otpController.clear();
+      _loading = false;
+    });
+    if (PendingRegistration.enabled) _resendCooldown.dispose();
+  }
+
+  Future<void> _goToLogin() async {
+    if (PendingRegistration.enabled && _challengeId != null) {
+      if (_loading) return;
+      setState(() => _loading = true);
+      try {
+        await PendingRegistration.clear();
+      } catch (_) {
+        if (mounted) {
+          setState(() => _loading = false);
+          _showMessage('Unable to clear saved registration. Try again.');
+        }
+        return;
+      }
+      if (!mounted) return;
+      setState(() => _loading = false);
+    }
+    if (!mounted) return;
     FocusScope.of(context).unfocus();
     final navigator = Navigator.of(context);
 
@@ -736,10 +848,13 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     Theme.of(context);
-    return LutoRecoAuthShell(
+    final page = LutoRecoAuthShell(
       isRegistration: true,
       onSwitch: _goToLogin,
       child: _challengeId == null ? _registerForm() : _otpForm(),
     );
+    return PendingRegistration.enabled
+        ? PopScope(canPop: !_loading, child: page)
+        : page;
   }
 }

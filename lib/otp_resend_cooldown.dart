@@ -25,12 +25,14 @@ class OtpResendCooldown {
   String get label =>
       active ? 'Resend code in ${secondsRemaining}s' : 'Resend code';
 
-  void start() {
+  void start({DateTime? deadline}) {
     _timer?.cancel();
+    _timer = null;
 
-    _deadline = DateTime.now().add(const Duration(seconds: 60));
+    _deadline = deadline ?? DateTime.now().add(const Duration(seconds: 60));
 
     onTick();
+    if (!active) return;
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!active) {

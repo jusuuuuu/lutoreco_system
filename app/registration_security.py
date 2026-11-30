@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import logging
+import math
 import os
 import re
 import secrets
@@ -88,7 +89,23 @@ def account_exists(db, email, username):
     )).first() is not None
 
 
-def send_registration_code(db: Session, username, email, password_hash):
+def _pending_response(row, now, *, code_sent=False):
+    retry = max(now, row['sent_at'] + timedelta(seconds=60))
+    window_end = row['window_started'] + timedelta(hours=1)
+    if row['send_count'] >= 5 and window_end > now:
+        retry = max(retry, window_end)
+    return {
+        'status': 'otp_required',
+        'challenge_id': row['challenge_id'],
+        'expires_in': max(0, math.ceil((row['expires_at'] - now).total_seconds())),
+        'retry_after': max(0, math.ceil((retry - now).total_seconds())),
+        'code_sent': code_sent,
+    }
+
+
+def send_registration_code(db: Session, username, email, password_hash,
+                           *, resume_pending=False, password=None,
+                           resend_challenge=None):
     if len(email) > 254 or '\r' in email or '\n' in email:
         raise HTTPException(400, 'Please enter a valid email address.')
     lock(db, 'luto-otp-email:' + email)
@@ -98,14 +115,27 @@ def send_registration_code(db: Session, username, email, password_hash):
         WHERE email = :email FOR UPDATE'''), {'email': email}).mappings().first()
     now = datetime.now(timezone.utc)
     start, count = now, 0
+    if resend_challenge is not None:
+        if not row or row['challenge_id'] != resend_challenge:
+            raise HTTPException(400, 'Registration no longer pending. Edit registration details.')
+        username = row['username']
+        password_hash = row['password_hash']
     if row:
+        if resume_pending and password is not None and row['username'] == username:
+            from .password_security import verify_password
+            if verify_password(password, row['password_hash']):
+                return _pending_response(row, now)
+        if resend_challenge is not None:
+            pending = _pending_response(row, now)
+            if pending['retry_after'] > 0:
+                return pending
         if now < row['sent_at'] + timedelta(seconds=60):
             raise HTTPException(429, 'Please wait 60 seconds before requesting another code.')
         if now < row['window_started'] + timedelta(hours=1):
             start, count = row['window_started'], row['send_count']
         if count >= 5:
             raise HTTPException(429, 'Too many codes requested. Try again later.')
-    challenge = secrets.token_urlsafe(32)
+    challenge = resend_challenge or secrets.token_urlsafe(32)
     code = f'{secrets.randbelow(1000000):06d}'
     digest = otp_digest(challenge, code)
     send_mail(email, code)
@@ -126,7 +156,31 @@ def send_registration_code(db: Session, username, email, password_hash):
         'now': now, 'start': start, 'count': count+1,
     })
     db.commit()
-    return {'status': 'otp_required', 'challenge_id': challenge, 'expires_in': 300}
+    return _pending_response({
+        'challenge_id': challenge,
+        'expires_at': now + timedelta(minutes=5),
+        'sent_at': now,
+        'window_started': start,
+        'send_count': count + 1,
+    }, now, code_sent=True)
+
+
+class ResendRegistrationRequest(BaseModel):
+    challenge_id: str
+
+
+def resend_registration_code(db: Session, body: ResendRegistrationRequest):
+    if not re.fullmatch(r'[A-Za-z0-9_-]{43}', body.challenge_id):
+        raise HTTPException(400, 'Invalid registration request.')
+    row = db.execute(text('''SELECT email, username, password_hash
+        FROM lutoreco.pending_registration WHERE challenge_id=:challenge'''),
+        {'challenge': body.challenge_id}).mappings().first()
+    if not row:
+        raise HTTPException(400, 'Registration no longer pending. Edit registration details.')
+    return send_registration_code(
+        db, row['username'], row['email'], row['password_hash'],
+        resend_challenge=body.challenge_id,
+    )
 
 
 def verify_registration_code(db: Session, body: VerifyRequest):

@@ -694,7 +694,12 @@ class _DashboardPageState extends State<DashboardPage> {
             borderRadius: BorderRadius.circular(8),
             child: SizedBox(
               height: 280,
-              child: CameraPreview(_cameraController!),
+              child: !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+                  ? ColoredBox(
+                      color: Colors.black,
+                      child: Center(child: CameraPreview(_cameraController!)),
+                    )
+                  : CameraPreview(_cameraController!),
             ),
           ),
           const SizedBox(height: 12),

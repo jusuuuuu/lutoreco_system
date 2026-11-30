@@ -430,6 +430,7 @@ class RegisterRequest(BaseModel):
     username: str
     email: str
     password: str
+    resume_pending: bool = False
 
 
 class LoginRequest(BaseModel):
@@ -507,8 +508,15 @@ def register_user(body: RegisterRequest, db: Session = Depends(get_db)):
         )
 
     return security.send_registration_code(
-        db, username, email, _hash_password(password)
+        db, username, email, _hash_password(password),
+        resume_pending=body.resume_pending, password=password,
     )
+
+
+@app.post("/api/auth/register/resend")
+def resend_registration(body: security.ResendRegistrationRequest,
+                        db: Session = Depends(get_db)):
+    return security.resend_registration_code(db, body)
 
 
 @app.post("/api/auth/register/verify")
