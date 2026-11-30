@@ -345,9 +345,17 @@ class _AppThemeTransitionState extends State<AppThemeTransition> {
     return ValueListenableBuilder<bool>(
       valueListenable: AppColors.darkMode,
       builder: (context, dark, child) {
+        final reduceMotion =
+            MediaQuery.maybeOf(context)?.disableAnimations ??
+            WidgetsBinding
+                .instance
+                .platformDispatcher
+                .accessibilityFeatures
+                .disableAnimations;
+
         return TweenAnimationBuilder<double>(
           tween: Tween<double>(end: dark ? 1.0 : 0.0),
-          duration: AppColors.transitionDuration,
+          duration: reduceMotion ? Duration.zero : AppColors.transitionDuration,
           curve: Curves.easeInOutCubic,
           builder: (context, progress, child) {
             AppColors._transitionProgress = progress;

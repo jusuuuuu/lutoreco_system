@@ -3,6 +3,7 @@ import 'app_navigation.dart';
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'dish_grid_layout.dart';
 import 'dish_image.dart';
 import 'dish_data.dart';
 import 'favorites.dart';
@@ -199,12 +200,11 @@ class DishGrid extends StatelessWidget {
     Theme.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
-        final twoColumns = compact ? width >= 300 && readable : width >= 360;
-
-        final columns = width >= 560 ? 3 : (twoColumns ? 2 : 1);
+        final columns = dishGridColumnCount(
+          width: constraints.maxWidth,
+          compact: MediaQuery.sizeOf(context).width < 600,
+          scaledTextSize: MediaQuery.textScalerOf(context).scale(14),
+        );
         final rows = <Widget>[];
 
         for (var i = 0; i < results.length; i += columns) {

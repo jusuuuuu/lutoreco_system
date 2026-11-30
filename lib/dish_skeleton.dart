@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'dish_grid_layout.dart';
 
 /// Loading placeholder for the dish cards.
 /// It uses the same columns as DishGrid (3 on wide screens, 2 or 1 on small
@@ -27,11 +28,25 @@ class _DishSkeletonGridState extends State<DishSkeletonGrid>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
+    );
     _pulse = Tween<double>(
       begin: 0.45,
       end: 1.0,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
+    if (reduceMotion) {
+      _controller.stop();
+      _controller.value = 1.0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
   }
 
   @override
@@ -96,12 +111,11 @@ class _DishSkeletonGridState extends State<DishSkeletonGrid>
     return LayoutBuilder(
       builder: (context, constraints) {
         // Same rule as DishGrid in dish_card.dart
-        final width = constraints.maxWidth;
-        final compact = MediaQuery.sizeOf(context).width < 600;
-        final readable = MediaQuery.textScalerOf(context).scale(14) <= 17;
-        final twoColumns = compact ? width >= 300 && readable : width >= 360;
-
-        final columns = width >= 560 ? 3 : (twoColumns ? 2 : 1);
+        final columns = dishGridColumnCount(
+          width: constraints.maxWidth,
+          compact: MediaQuery.sizeOf(context).width < 600,
+          scaledTextSize: MediaQuery.textScalerOf(context).scale(14),
+        );
         final rows = <Widget>[];
 
         for (var i = 0; i < widget.count; i += columns) {
