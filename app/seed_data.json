@@ -1100,7 +1100,7 @@
     {
       "name": "Pinakbet Tagalog",
       "description": null,
-      "category": "Vegetables & Tofu",
+      "category": "Vegetables",
       "main_ingredient": "squash",
       "meal_times": [
         "Lunch",
@@ -1129,7 +1129,7 @@
     {
       "name": "Ginisang Munggo",
       "description": null,
-      "category": "Vegetables & Tofu",
+      "category": "Vegetables",
       "main_ingredient": "mung beans",
       "meal_times": [
         "Lunch",
@@ -1157,7 +1157,7 @@
     {
       "name": "Ginisang Sayote",
       "description": null,
-      "category": "Vegetables & Tofu",
+      "category": "Vegetables",
       "main_ingredient": "sayote",
       "meal_times": [
         "Lunch",
@@ -1184,7 +1184,7 @@
     {
       "name": "Tokwa’t Baboy",
       "description": null,
-      "category": "Vegetables & Tofu",
+      "category": "Vegetables",
       "main_ingredient": "pork",
       "meal_times": [
         "Lunch",

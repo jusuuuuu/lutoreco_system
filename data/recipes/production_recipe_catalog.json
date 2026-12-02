@@ -974,7 +974,7 @@
   {
     "dish_id": 39,
     "dish_name": "Ginisang Munggo",
-    "category": "Vegetables & Tofu",
+    "category": "Vegetables",
     "main_ingredient": "mung beans",
     "ingredients_raw": [
       "Beans & Proteins:",
@@ -1004,7 +1004,7 @@
   {
     "dish_id": 40,
     "dish_name": "Ginisang Sayote",
-    "category": "Vegetables & Tofu",
+    "category": "Vegetables",
     "main_ingredient": "sayote",
     "ingredients_raw": [
       "Vegetables & Protein:",
@@ -1031,7 +1031,7 @@
   {
     "dish_id": 41,
     "dish_name": "Tokwa’t Baboy",
-    "category": "Vegetables & Tofu",
+    "category": "Vegetables",
     "main_ingredient": "pork",
     "ingredients_raw": [
       "Tofu & Pork:",
