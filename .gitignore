@@ -108,3 +108,6 @@ build/
 # Temporary files
 *.log
 *.tmp
+
+# Local model evaluation and research outputs
+/evaluation_reports/
