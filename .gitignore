@@ -95,12 +95,6 @@ uploads/
 lutoreco_*_backup*/
 lutoreco_*_backups*/
 
-# Completed installation scripts
-/lutoreco_admin_upgrade.py
-/lutoreco_captcha_otp_install.py
-/lutoreco_profile_upgrade.py
-/lutoreco_recipe_display_upgrade.py
-
 # Flutter generated files
 .dart_tool/
 build/
