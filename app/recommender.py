@@ -1,3 +1,4 @@
+
 import re
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -39,13 +40,20 @@ _STOP_UNITS = {
 def _steps(procedure) -> list[str]:
     if not procedure or not procedure.instructions:
         return []
-    return [s.strip() for s in procedure.instructions.splitlines() if s.strip()]
+    return [
+        s.strip()
+        for s in procedure.instructions.splitlines()
+        if s.strip()
+    ]
 
 
 def _normalize_term(text: str) -> str:
     cleaned = re.sub(r"\(.*?\)", " ", text.lower())
     cleaned = re.sub(r"[^a-z\s]", " ", cleaned)
-    tokens = [t for t in cleaned.split() if t not in _STOP_UNITS and len(t) > 1]
+    tokens = [
+        t for t in cleaned.split()
+        if t not in _STOP_UNITS and len(t) > 1
+    ]
     phrase = " ".join(tokens).strip()
     return canonical(_ALIASES.get(phrase, phrase))
 
@@ -53,31 +61,38 @@ def _normalize_term(text: str) -> str:
 def _build_dish_document(dish: models.Dish) -> str:
     parts: list[str] = []
 
-    # Weight the primary ingredient 3x so dishes centered on the user's main ingredient rank highest
+    # Weight the primary ingredient 3x.
     if dish.main_ingredient:
         main_clean = _normalize_term(dish.main_ingredient)
         if main_clean:
             parts.extend([main_clean] * 3)
 
-    # Include full raw recipe ingredients (cleaned of measurements) for secondary ingredient matching
+    # Include full recipe ingredients for similarity scoring.
     if dish.ingredients_raw:
         for raw_item in dish.ingredients_raw:
             norm = _normalize_term(str(raw_item))
             if norm:
                 parts.append(norm)
 
-    # Fallback to linked procedure ingredients if ingredients_raw is empty
+    # Fallback to linked procedure ingredients.
     if not parts and dish.procedure and dish.procedure.ingredients:
         for ing in dish.procedure.ingredients:
-            parts.append(_normalize_term(ing.ingredient_name))
+            parts.append(
+                _normalize_term(ing.ingredient_name)
+            )
 
     return " ".join(parts)
 
 
-def recommend(db: Session, ingredients: list[str], history_id: int | None = None):
+def recommend(
+    db: Session,
+    ingredients: list[str],
+    history_id: int | None = None,
+):
     cleaned_inputs = sorted(
         set(filter(None, map(canonical, ingredients)))
     )
+
     if not cleaned_inputs:
         return []
 
@@ -85,7 +100,10 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
 
     dishes = (
         db.query(models.Dish)
-        .options(selectinload(models.Dish.procedure).selectinload(models.Procedure.ingredients))
+        .options(
+            selectinload(models.Dish.procedure)
+            .selectinload(models.Procedure.ingredients)
+        )
         .all()
     )
 
@@ -95,13 +113,24 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
         if not dish.procedure:
             continue
 
-        matched = matched_ingredients(
-            dish,
-            have,
+        # A dish is eligible only when its designated
+        # main ingredient is present in the user's
+        # confirmed ingredient list.
+        main = canonical(dish.main_ingredient)
+
+        if not main or main not in have:
+            continue
+
+        # The main ingredient is authoritative.
+        # Secondary ingredients contribute to coverage
+        # and ranking, but cannot independently qualify
+        # a dish for recommendation.
+        matched = (
+            matched_ingredients(dish, have)
+            | frozenset({main})
         )
 
-        if matched:
-            candidates.append((dish, matched))
+        candidates.append((dish, matched))
 
     if not candidates:
         return []
@@ -114,12 +143,18 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
     ]
 
     # Content-Based Filtering via TF-IDF + Cosine Similarity
-    vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
+    vectorizer = TfidfVectorizer(
+        ngram_range=(1, 2),
+        stop_words="english",
+    )
+
     try:
         tfidf_matrix = vectorizer.fit_transform(corpus)
+
         query_vector = vectorizer.transform(
             [" ".join(cleaned_inputs)]
         )
+
         similarities = cosine_similarity(
             query_vector,
             tfidf_matrix,
@@ -132,6 +167,7 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
         similarities = [0.0] * len(candidates)
 
     results: list[DishResultOut] = []
+
     for (dish, matched), raw_sim in zip(
         candidates,
         similarities,
@@ -142,12 +178,21 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
         )
 
         tracked_names = (
-            [i.ingredient_name for i in dish.procedure.ingredients]
+            [
+                i.ingredient_name
+                for i in dish.procedure.ingredients
+            ]
             if dish.procedure and dish.procedure.ingredients
-            else ([dish.main_ingredient] if dish.main_ingredient else [])
+            else (
+                [dish.main_ingredient]
+                if dish.main_ingredient
+                else []
+            )
         )
+
         missing = [
-            name for name in tracked_names
+            name
+            for name in tracked_names
             if canonical(name) not in matched
         ]
 
@@ -191,7 +236,8 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
         )
     )
 
-    # Save top recommendations to history if history_id is provided
+    # Save recommendations to history
+    # if history_id is provided.
     if history_id is not None:
         for r in results:
             db.add(
@@ -201,6 +247,7 @@ def recommend(db: Session, ingredients: list[str], history_id: int | None = None
                     match_score=round(r.score * 100, 2),
                 )
             )
+
         db.commit()
 
     return results
